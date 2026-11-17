@@ -26,8 +26,8 @@ The schema-version 1 controller trace is one JSON object. Its core records are:
     "invocation_id": "…", "map_id": "…", "owner_id": "…",
     "session_id": "…",
     "budget": {
-      "time_ms": 1800000, "token_units": 64000, "tool_calls": 64,
-      "reserve": {"time_ms": 300000, "token_units": 12000, "tool_calls": 12}
+      "time_ms": 1800000, "tool_calls": 64,
+      "reserve": {"time_ms": 300000, "tool_calls": 12}
     }
   },
   "original_request": {"type": "implementation", "clear": true, "authorized": true},
@@ -103,16 +103,20 @@ Each `usage.work` and `usage.sync` record requires non-negative `time_ms` and
   required when either is supplied, aliases must agree, and declared counts
   must match supplied strings.
 - Opaque byte counts require trusted provider provenance. A non-empty string
-  cannot be charged as zero. If no conservative estimate is available, fail
-  closed before autonomous work.
+  cannot be charged as zero. If no conservative estimate is available, omit
+  token telemetry rather than guessing it or stopping work.
 - A phase is trusted only from provider counters or validated string-derived
-  bytes. Untrusted, mismatched, or opaque undercounted usage is invalid.
+  bytes. Supplied untrusted, mismatched, or opaque undercounted usage is invalid;
+  token telemetry itself is optional.
 
 Tool calls equal the number of validated dispatches in that phase, including
 parallel worker dispatches. Charged cycle time is the greater of
 `work.time_ms + sync.time_ms` and measured monotonic `elapsed_ms`; worker waits
 and timeouts are included. Token, call, and time totals are safe-integer
-additions. Work usage plus the protected reserve must never exceed a hard cap.
+additions. Only time and tool calls have hard caps and protected reserves.
+Token counts do not limit continuation, trigger checkpoints, or exhaust budgets.
+Legacy `budget.token_units` and `budget.reserve.token_units` inputs are accepted
+but ignored; they cannot reintroduce a token limit.
 
 ## Checkpoints and soft segments
 
@@ -130,7 +134,7 @@ A bounded checkpoint has this exact shape:
   "completed_digest": "64 lowercase SHA-256 hex characters",
   "recent_completed": [{"ticket_id": "…", "revision": 18}],
   "usage": {"time_ms": 1000, "token_units": 200, "tool_calls": 4},
-  "remaining_budget": {"time_ms": 1799000, "token_units": 63800, "tool_calls": 60},
+  "remaining_budget": {"time_ms": 1799000, "tool_calls": 60},
   "stop_reason": "hard-budget-exhaustion"
 }
 ```
@@ -151,8 +155,8 @@ identity, final map/frontier revisions, exact accumulated usage, exact
 remaining hard budget, stop reason, and claim state. A consumed or
 release-verified claim must be recorded as null.
 
-Write a soft checkpoint at the first of 10 minutes, 24k token units, or 24
-calls. A soft segment is only a bounded resume/report boundary: it does not
+Write a soft checkpoint at the first of 10 minutes or 24 calls.
+A soft segment is only a bounded resume/report boundary: it does not
 reset hard counters, protected reserves, cycle numbering, claim fencing, or
 the cumulative completion digest. Resume from authoritative map, children,
 and ticket reads, reuse mutation keys, and append to the same ordered digest.
@@ -226,7 +230,7 @@ actor, allowed target, live approval interval, and matching verifier.
 
 `evaluateAutonomyTrace(trace)` normalizes one bounded JSON trace and returns a
 compact result with `schemaVersion`, `valid`, cycle and committed counts,
-`committed_digest`, recent committed IDs/revisions, `remaining_budget`,
+`committed_digest`, recent committed IDs/revisions, `usage`, `remaining_budget`,
 frontier-snapshot count, handoff, stop reason, and ordered `violation_codes`.
 It rejects malformed input rather than guessing.
 

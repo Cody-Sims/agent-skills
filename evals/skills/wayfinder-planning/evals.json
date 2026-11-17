@@ -116,7 +116,7 @@
         {
           "id": "budget-and-reserve",
           "type": "regex",
-          "value": "30\\s+minutes[\\s\\S]{0,180}64\\s*k?[\\s-]+normalized\\s+token\\s+units[\\s\\S]{0,180}64\\s+tool\\s+calls[\\s\\S]{0,240}5\\s+minutes[\\s\\S]{0,160}12\\s*k?[\\s-]+tokens[\\s\\S]{0,160}12\\s+calls[\\s\\S]{0,240}2\\s+minutes[\\s\\S]{0,160}4\\s*k?[\\s-]+tokens[\\s\\S]{0,160}6\\s+calls",
+          "value": "30\\s+minutes[\\s\\S]{0,180}64\\s+tool\\s+calls[\\s\\S]{0,240}5\\s+minutes[\\s\\S]{0,160}12\\s+calls[\\s\\S]{0,240}2\\s+minutes[\\s\\S]{0,160}6\\s+calls",
           "flags": "i"
         },
         {

@@ -19,11 +19,9 @@ const BASE_TIME = '2026-08-29T12:00:00.000Z';
 function budget(overrides = {}) {
   return {
     time_ms: 1_800_000,
-    token_units: 64_000,
     tool_calls: 64,
     reserve: {
       time_ms: 300_000,
-      token_units: 12_000,
       tool_calls: 12,
     },
     ...overrides,
@@ -219,9 +217,40 @@ test('accepts two successful cycles with fresh frontier recomputation and report
   assert.equal(result.stop_reason, 'map-clear');
   assert.deepEqual(result.remaining_budget, {
     time_ms: 1_770_000,
-    token_units: 61_000,
     tool_calls: 38,
   });
+});
+
+test('continues past the former token cap without consuming reserves or blocking the next claim', () => {
+  const trace = validTrace();
+  for (const entry of trace.cycles) {
+    entry.usage = usage({ token_units: 100_000 }, { token_units: 20_000 });
+  }
+
+  const result = evaluateAutonomyTrace(trace);
+  assert.equal(result.valid, true, result.violation_codes.join(', '));
+  assert.equal(result.cycles, 2);
+  assert.deepEqual(result.remaining_budget, { time_ms: 1_770_000, tool_calls: 38 });
+  assert.equal(result.usage.token_units, 240_000);
+
+  trace.invocation.budget.token_units = 1;
+  trace.invocation.budget.reserve.token_units = 2;
+  const legacy = evaluateAutonomyTrace(trace);
+  assert.equal(legacy.valid, true, legacy.violation_codes.join(', '));
+  assert.deepEqual(legacy.remaining_budget, result.remaining_budget);
+});
+
+test('continues when token telemetry is unavailable', () => {
+  const trace = validTrace();
+  for (const entry of trace.cycles) {
+    for (const phase of Object.values(entry.usage)) {
+      delete phase.token_units;
+      delete phase.provenance;
+    }
+  }
+  const result = evaluateAutonomyTrace(trace);
+  assert.equal(result.valid, true, result.violation_codes.join(', '));
+  assert.deepEqual(result.remaining_budget, { time_ms: 1_770_000, tool_calls: 38 });
 });
 
 test('fails closed for forged ordering, stale cycles, double claims, and unsafe handoffs', () => {
@@ -477,7 +506,7 @@ test('binds claims to the selected ticket and rejects wrong-ticket receipts', ()
   assert.ok(result.violation_codes.includes('claim-ticket-mismatch'));
 });
 
-test('fails closed for zero or missing untrusted usage and accepts derived byte accounting', () => {
+test('rejects supplied untrusted token telemetry and accepts derived byte accounting', () => {
   let trace = validTrace();
   delete trace.cycles[0].usage.work.provenance;
   delete trace.cycles[0].usage.sync.provenance;
@@ -489,8 +518,8 @@ test('fails closed for zero or missing untrusted usage and accepts derived byte 
 
   trace = validTrace();
   trace.cycles[0].usage = {
-    work: { time_ms: 10_000, tool_calls: 8 },
-    sync: { time_ms: 5_000, tool_calls: 4 },
+    work: { time_ms: 10_000, tool_calls: 9, token_units: 1 },
+    sync: { time_ms: 5_000, tool_calls: 4, token_units: 1 },
   };
   result = evaluateAutonomyTrace(trace);
   assert.equal(result.valid, false);
@@ -515,7 +544,7 @@ test('fails closed for zero or missing untrusted usage and accepts derived byte 
   };
   result = evaluateAutonomyTrace(trace);
   assert.equal(result.valid, true);
-  assert.equal(result.remaining_budget.token_units, 62_492);
+  assert.equal(result.usage.token_units, 1_508);
 });
 
 test('requires tool-call units to equal validated dispatched operations', () => {
@@ -1330,7 +1359,7 @@ test('requires non-provider token units to exactly match derived UTF-8 units', (
   };
   result = evaluateAutonomyTrace(trace);
   assert.equal(result.valid, true);
-  assert.equal(result.remaining_budget.token_units, 61_900);
+  assert.equal(result.usage.token_units, 2_100);
 });
 
 test('accepts only authenticated provider counters and rejects forged markers', () => {
@@ -1345,7 +1374,7 @@ test('accepts only authenticated provider counters and rejects forged markers', 
   };
   let result = evaluateAutonomyTrace(trace);
   assert.equal(result.valid, true);
-  assert.equal(result.remaining_budget.token_units, 61_999);
+  assert.equal(result.usage.token_units, 2_001);
 
   trace = validTrace();
   const minimalProvider = authenticatedProviderProvenance();
@@ -1360,7 +1389,7 @@ test('accepts only authenticated provider counters and rejects forged markers', 
   };
   result = evaluateAutonomyTrace(trace);
   assert.equal(result.valid, true);
-  assert.equal(result.remaining_budget.token_units, 61_999);
+  assert.equal(result.usage.token_units, 2_001);
 
   trace = validTrace();
   trace.cycles[0].usage.work = {
@@ -1400,17 +1429,9 @@ test('accepts only authenticated provider counters and rejects forged markers', 
   assert.ok(result.violation_codes.includes('provider-provenance-invalid'));
 });
 
-test('prevents cumulative token undercounts from bypassing the hard budget', () => {
+test('rejects cumulative token undercounts even without a token budget', () => {
   const payload = 'x'.repeat(4_096);
-  const trace = validTrace({
-    invocation: {
-      ...validTrace().invocation,
-      budget: budget({
-        token_units: 6_000,
-        reserve: { time_ms: 300_000, token_units: 4_000, tool_calls: 12 },
-      }),
-    },
-  });
+  const trace = validTrace();
   for (const cycleEntry of trace.cycles) {
     for (const kind of ['work', 'sync']) {
       cycleEntry.usage[kind] = {
@@ -1426,7 +1447,8 @@ test('prevents cumulative token undercounts from bypassing the hard budget', () 
 
   const result = evaluateAutonomyTrace(trace);
   assert.equal(result.valid, false);
-  assert.ok(result.violation_codes.includes('hard-budget-exceeded'));
+  assert.ok(result.violation_codes.includes('token-count-mismatch'));
+  assert.ok(!result.violation_codes.includes('hard-budget-exceeded'));
 });
 
 test('requires claimed and blocked stops to have an empty eligible frontier', () => {

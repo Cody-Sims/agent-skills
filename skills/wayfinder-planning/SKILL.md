@@ -3,7 +3,7 @@ name: wayfinder-planning
 description: "Navigates Wayfinder decision maps, fog of war, and frontier tickets with bounded, claim-first autonomous loops. Use when charting, resuming, or replanning multi-session uncertainty; not for static specifications, approved-spec task breakdown, agent execution, Git/PR delivery, or durable architecture recording."
 license: MIT
 metadata:
-  version: "2.1.2"
+  version: "2.2.0"
   author: "Cody-Sims and contributors"
   tier: "experimental"
 ---
@@ -109,12 +109,15 @@ while each cycle is safe, within hard budgets, and has no substantive stop.
 ## Budgets, reserves, checkpoints, and resume
 
 Budgets are invocation inputs, not tracker content. The default hard budget is
-**30 minutes**, **64k normalized token units (64,000)**, and **64 tool calls**.
-Preserve the protected reserve of **5 minutes, 12k tokens, and 12 calls** for
+**30 minutes** and **64 tool calls**.
+Preserve the protected reserve of **5 minutes and 12 calls** for
 progress, reconciliation, block, release, read-fence, checkpoint, and report
-operations. The minimum admissible reserve is **2 minutes, 4k tokens, and 6
-calls**. A hard cap that cannot preserve this minimum returns
+operations. The minimum admissible reserve is **2 minutes and 6 calls**.
+A hard cap that cannot preserve this minimum returns
 `budget-insufficient-for-safe-sync` before a claim.
+
+Token counts are optional telemetry, not work limits. Do not invent a token or
+context-window budget, reserve, checkpoint trigger, or stopping condition.
 
 Ordinary research, source browsing, new frontier selection, and new claims may
 use only the allowance outside the protected reserve. At a reserve boundary,
@@ -123,7 +126,7 @@ durably block pending work, release and verify a claim, write a bounded
 checkpoint, and report truthfully. Hard budget exhaustion is not a successful
 resolution.
 
-Soft-checkpoint at the first of 10 minutes, 24k token units, or 24 calls; never
+Soft-checkpoint at the first of 10 minutes or 24 calls; never
 reset/increase hard caps, reserves, cycle order, or completion digest. Resume
 internally from authoritative map/children/ticket within the same budgets when
 no substantive stop applies; reuse stable keys, never repeat completed mutations.

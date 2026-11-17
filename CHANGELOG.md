@@ -38,6 +38,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Remove Wayfinder's token caps, token reserves, and token-based checkpoint
+  triggers. Token usage is optional telemetry, not an autonomous-work limit;
+  preserve time/call safeguards and claim-recovery requirements.
 - Added partial-write state reconciliation to test-first implementation and
   debugging, verified skill-loading and messaging capability contracts for
   workers, schema-aware resumable task ledgers, and whole-range delivery

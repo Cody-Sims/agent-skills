@@ -120,12 +120,16 @@ test('Wayfinder has no default ticket cap and does not ask for generic continuat
   );
 });
 
-test('Wayfinder defines default budgets, protected reserves, and a minimum reserve', () => {
+test('Wayfinder keeps time and call safeguards without token-budget instructions', () => {
   expectMatch(SKILL, /30\s+minutes/i, 'SKILL.md must set a 30-minute default budget');
-  expectMatch(SKILL, /64\s*k(?:ilo)?[\s-]+normalized\s+token\s+units/i, 'SKILL.md must set a 64k normalized-token default budget');
   expectMatch(SKILL, /64\s+tool\s+calls/i, 'SKILL.md must set a 64-call default budget');
-  expectMatch(SKILL, /5\s+minutes[\s\S]{0,120}12\s*k(?:ilo)?[\s-]+tokens?[\s\S]{0,120}12\s+calls/i, 'SKILL.md must set protected reserves');
-  expectMatch(SKILL, /2\s+minutes[\s\S]{0,120}4\s*k(?:ilo)?[\s-]+tokens?[\s\S]{0,120}6\s+calls/i, 'SKILL.md must set minimum reserves');
+  expectMatch(SKILL, /5\s+minutes[\s\S]{0,120}12\s+calls/i, 'SKILL.md must set protected reserves');
+  expectMatch(SKILL, /2\s+minutes[\s\S]{0,120}6\s+calls/i, 'SKILL.md must set minimum reserves');
+  expectAbsent(
+    `${SKILL}\n${AUTONOMY_REFERENCE}`,
+    /\b\d[\d,]*\s*k?\s+(?:normalized\s+)?token(?:s|\s+units)?\b/i,
+    'Wayfinder must not prescribe numeric token caps, reserves, or checkpoint triggers',
+  );
 });
 
 test('Wayfinder preserves reserve for safe progress and reporting operations', () => {

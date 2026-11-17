@@ -136,17 +136,14 @@ const PROVIDER_PROVENANCE_KEYS = new Set([
 export const AUTONOMY_DEFAULTS = Object.freeze({
   hard: Object.freeze({
     time_ms: 1_800_000,
-    token_units: 64_000,
     tool_calls: 64,
   }),
   reserve: Object.freeze({
     time_ms: 300_000,
-    token_units: 12_000,
     tool_calls: 12,
   }),
   minimumReserve: Object.freeze({
     time_ms: 120_000,
-    token_units: 4_000,
     tool_calls: 6,
   }),
   inputBytes: 1_048_576,
@@ -356,6 +353,9 @@ function normalizeBudget(input) {
     'invocation.budget',
     new Set(['time_ms', 'token_units', 'tool_calls', 'reserve']),
   );
+  if (budgetInput.token_units !== undefined) {
+    positiveInteger(budgetInput.token_units, 'invocation.budget.token_units');
+  }
   const hard = {};
   for (const key of Object.keys(AUTONOMY_DEFAULTS.hard)) {
     hard[key] = budgetInput[key] === undefined
@@ -368,6 +368,9 @@ function normalizeBudget(input) {
     'invocation.budget.reserve',
     new Set(['time_ms', 'token_units', 'tool_calls']),
   );
+  if (reserveInput.token_units !== undefined) {
+    positiveInteger(reserveInput.token_units, 'invocation.budget.reserve.token_units');
+  }
   const reserve = {};
   for (const key of Object.keys(AUTONOMY_DEFAULTS.reserve)) {
     reserve[key] = reserveInput[key] === undefined
@@ -715,7 +718,8 @@ function normalizeUsagePhase(value, path) {
   }
   const trusted = (hasTokenUnits && trustedTelemetry)
     || (hasStrings && derivedTokenUnits !== null)
-    || (opaqueBytes && trustedTelemetry);
+    || (opaqueBytes && trustedTelemetry)
+    || (!hasTokenUnits && !hasBytes && !hasStrings && provenance === undefined);
   return {
     time_ms: time,
     token_units: trustedTelemetry && hasTokenUnits
@@ -1086,17 +1090,18 @@ function normalizeCheckpoint(value) {
     };
     });
   }
-  function checkpointUsage(entry, path) {
-    exactKeys(entry, path, new Set(['time_ms', 'token_units', 'tool_calls']), [
-      'time_ms',
-      'token_units',
-      'tool_calls',
-    ]);
-    return {
+  function checkpointUsage(entry, path, telemetry = false) {
+    exactKeys(entry, path, new Set(['time_ms', 'token_units', 'tool_calls']),
+      telemetry ? ['time_ms', 'token_units', 'tool_calls'] : ['time_ms', 'tool_calls']);
+    const result = {
       time_ms: nonNegativeInteger(entry.time_ms, `${path}.time_ms`),
-      token_units: nonNegativeInteger(entry.token_units, `${path}.token_units`),
       tool_calls: nonNegativeInteger(entry.tool_calls, `${path}.tool_calls`),
     };
+    if (entry.token_units !== undefined) {
+      const units = nonNegativeInteger(entry.token_units, `${path}.token_units`);
+      if (telemetry) result.token_units = units;
+    }
+    return result;
   }
   return {
     invocation_id: meaningfulString(value.invocation_id, 'stop.checkpoint.invocation_id'),
@@ -1110,7 +1115,7 @@ function normalizeCheckpoint(value) {
     completed_count: completedCount,
     completed_digest: completedDigest,
     recent_completed: recentCompleted,
-    usage: checkpointUsage(value.usage, 'stop.checkpoint.usage'),
+    usage: checkpointUsage(value.usage, 'stop.checkpoint.usage', true),
     remaining_budget: checkpointUsage(
       value.remaining_budget,
       'stop.checkpoint.remaining_budget',
@@ -1764,8 +1769,12 @@ function checkCheckpoint(normalized, totalUsage, committedTickets, violations) {
     addViolation(violations, 'checkpoint-mismatch');
   }
   for (const key of Object.keys(totalUsage)) {
-    if (checkpoint.usage[key] !== totalUsage[key]
-        || checkpoint.remaining_budget[key] !== expectedRemaining[key]) {
+    if (checkpoint.usage[key] !== totalUsage[key]) {
+      addViolation(violations, 'checkpoint-mismatch');
+    }
+  }
+  for (const key of Object.keys(hard)) {
+    if (checkpoint.remaining_budget[key] !== expectedRemaining[key]) {
       addViolation(violations, 'checkpoint-mismatch');
     }
   }
@@ -1877,7 +1886,7 @@ function checkCycles(normalized, violations) {
   });
 
   const { hard, reserve } = normalized.invocation.budget;
-  for (const key of Object.keys(totalUsage)) {
+  for (const key of Object.keys(hard)) {
     if (totalUsage[key] > hard[key]) addViolation(violations, 'hard-budget-exceeded');
     const protectedUsage = safeAdd(workUsage[key], reserve[key]);
     if (protectedUsage === null || protectedUsage > hard[key]) {
@@ -2054,6 +2063,7 @@ export function evaluateAutonomyTrace(input) {
     committed_digest: completedDigest(committedEntries),
     committed_tickets: recentCommitted.map((entry) => entry.ticket_id),
     committed_revisions: recentCommitted.map((entry) => entry.revision),
+    usage: totalUsage,
     remaining_budget: remainingBudget,
     frontier_snapshots: normalized.frontier_snapshots.length,
     handoff: clone(normalized.handoff),
