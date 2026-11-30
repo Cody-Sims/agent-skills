@@ -38,6 +38,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Strengthen depth, anti-early-stopping, zero-silent-deferral, and parallel
+  fan-out across `code-review` (1.2.0, with conditional
+  `references/exhaustive-audit.md`), `systematic-debugging` (1.3.0),
+  `codebase-exploration` (1.2.0), `planning-and-task-breakdown` (1.3.0),
+  `parallel-worktree-delivery` (1.3.0), `security-review` (1.2.0), and
+  `verification-before-completion` (1.2.0). Bump `feature-delivery` (1.4.0),
+  `safe-refactor` (1.5.0), and `release-readiness` (1.4.0) pack bindings.
 - Remove Wayfinder's token caps, token reserves, and token-based checkpoint
   triggers. Token usage is optional telemetry, not an autonomous-work limit;
   preserve time/call safeguards and claim-recovery requirements.

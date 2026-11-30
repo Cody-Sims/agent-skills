@@ -113,7 +113,7 @@
     {
       "name": "code-review",
       "description": "Reviews diffs for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing a PR, patch, or staged/unstaged changes for merge readiness; stays read-only, unlike implementation or dedicated vulnerability audits.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -188,15 +188,16 @@
       },
       "path": "skills/code-review",
       "skillFile": "skills/code-review/SKILL.md",
-      "sha256": "9591fb8c4096ee8bad2a38a396a2b9bc6e9b1ff1629a7f5b180040c266add623",
+      "sha256": "204c0a522750cece669e28d22a382a0f9e515b60dfb7ade24b026c34d8a2beee",
       "resources": [
+        "references/exhaustive-audit.md",
         "references/review-checklist.md"
       ]
     },
     {
       "name": "codebase-exploration",
       "description": "Maps unfamiliar code and locates change sites, scoped instructions, relevant tests, and validation commands. Use when onboarding, tracing an unknown change site, or explaining repository structure; not for a known-file edit with sufficient context. Stays read-only.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -271,7 +272,7 @@
       },
       "path": "skills/codebase-exploration",
       "skillFile": "skills/codebase-exploration/SKILL.md",
-      "sha256": "427cca86c77ad25c3bbc704a676d36bde7ea591109957bab9683fd525c06c571",
+      "sha256": "2f3cda88e6d22bb38e0aa50122081aa9ba597855dd1a0ba7f74a8c8da5fd9926",
       "resources": [
         "references/exploration-playbook.md"
       ]
@@ -636,7 +637,7 @@
     {
       "name": "parallel-worktree-delivery",
       "description": "Executes multi-agent Git worktree fleets with exclusive ownership, dependency waves, serialized integration, and merge gates. Use when delivering independent streams on separate branches/worktrees; not for task planning alone, one small change, or GitHub-hosted cloud agents.",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -727,7 +728,7 @@
       },
       "path": "skills/parallel-worktree-delivery",
       "skillFile": "skills/parallel-worktree-delivery/SKILL.md",
-      "sha256": "366f661b9a28e38c6415c061bc926505c0e7c5dbe9ae530ea958b0a07d67adc2",
+      "sha256": "0fef42e56dee06d2441cc113d393b0b405d451c265aa94fd50747a28af0b0478",
       "resources": [
         "references/fleet-setup.md",
         "references/integration-playbook.md"
@@ -736,7 +737,7 @@
     {
       "name": "planning-and-task-breakdown",
       "description": "Plans approved multi-step work as verifiable outcomes with dependencies, file ownership, and safe parallel boundaries. Use when breaking down an agreed spec, sequencing delivery, or coordinating parallel tasks; not for unresolved requirements or a small direct edit.",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -811,7 +812,7 @@
       },
       "path": "skills/planning-and-task-breakdown",
       "skillFile": "skills/planning-and-task-breakdown/SKILL.md",
-      "sha256": "d780146ff80281369e292adad3c9807c4f28a646499d38f874fdea286e587b6e",
+      "sha256": "a926403109a42f83ae9fe38553483a08f4171f5119a3f049a9a024bed1755db4",
       "resources": [
         "assets/plan-template.md",
         "references/operational-ledger.md"
@@ -1072,7 +1073,7 @@
     {
       "name": "security-review",
       "description": "Reviews code changes and components for exploitable vulnerabilities using STRIDE, trust-boundary tracing, and evidence-ranked findings. Use when auditing security, threat modeling, or hardening endpoints and integrations against authorization, injection, SSRF, secrets, supply-chain, or prompt-injection risks; not for ordinary correctness review or skill authoring.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1148,7 +1149,7 @@
       },
       "path": "skills/security-review",
       "skillFile": "skills/security-review/SKILL.md",
-      "sha256": "7b086e35ffeba24bf3f04d18c3b73f759c2ff925f1465ea14f172d91c83c978b",
+      "sha256": "bc8f6a45033fe63bbe67d8dd5d62fea20fd245fb8287de55b91c4e677a43f06f",
       "resources": [
         "references/secrets-and-dependencies.md",
         "references/threat-checklist.md"
@@ -1625,7 +1626,7 @@
     {
       "name": "systematic-debugging",
       "description": "Diagnoses failures by reproducing exact errors, testing one hypothesis at a time, and fixing the root cause. Use when a bug, failing test/build, crash, exception, wrong output, or intermittent failure needs tracing; not for reviewing a patch or auditing already-green tests.",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1701,7 +1702,7 @@
       },
       "path": "skills/systematic-debugging",
       "skillFile": "skills/systematic-debugging/SKILL.md",
-      "sha256": "2e71d807a3044996ead5fdfac154606bd4d5e5d1121a2adc7e4bcee3a6f29ec8",
+      "sha256": "354e4ae3e93101243ad027d166ecfc2b495b79e01a064e77c07af1e7c4172935",
       "resources": [
         "references/flaky-tests.md",
         "references/root-cause-tracing.md"
@@ -1794,7 +1795,7 @@
     {
       "name": "verification-before-completion",
       "description": "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before reporting work done, fixed, passing, working, or ready, including subagent results; evidence must match the current state and claimed scope.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1870,7 +1871,7 @@
       },
       "path": "skills/verification-before-completion",
       "skillFile": "skills/verification-before-completion/SKILL.md",
-      "sha256": "941cd18bcf225fa376ba03e1e58d246e7e080c08d784c8bcb2e61c7075bf36d7",
+      "sha256": "6d39419d4acf90776969455b6fba9a6cfbf19452fe9451db52bc424a7956fd9c",
       "resources": []
     },
     {
@@ -2188,12 +2189,12 @@
   "packs": [
     {
       "name": "feature-delivery",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "description": "Carries an agreed feature from requirements through implementation review, documentation, and completion verification.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.1.0"
+          "version": "1.2.0"
         },
         {
           "name": "documentation-maintenance",
@@ -2201,7 +2202,7 @@
         },
         {
           "name": "planning-and-task-breakdown",
-          "version": "1.2.1"
+          "version": "1.3.0"
         },
         {
           "name": "requirements-and-spec-writing",
@@ -2213,7 +2214,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.1.0"
+          "version": "1.2.0"
         }
       ],
       "handoffs": [
@@ -2256,12 +2257,12 @@
     },
     {
       "name": "release-readiness",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "description": "Coordinates correctness, security, documentation, and final evidence checks before release-related Git work.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.1.0"
+          "version": "1.2.0"
         },
         {
           "name": "documentation-maintenance",
@@ -2273,11 +2274,11 @@
         },
         {
           "name": "security-review",
-          "version": "1.1.1"
+          "version": "1.2.0"
         },
         {
           "name": "verification-before-completion",
-          "version": "1.1.0"
+          "version": "1.2.0"
         }
       ],
       "handoffs": [
@@ -2315,16 +2316,16 @@
     },
     {
       "name": "safe-refactor",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Guides a behavior-preserving refactor from codebase mapping and tests through review and completion verification.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.1.0"
+          "version": "1.2.0"
         },
         {
           "name": "codebase-exploration",
-          "version": "1.1.1"
+          "version": "1.2.0"
         },
         {
           "name": "refactoring-and-dead-code-removal",
@@ -2332,7 +2333,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.1.0"
+          "version": "1.2.0"
         }
       ],
       "handoffs": [

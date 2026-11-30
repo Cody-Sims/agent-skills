@@ -3,7 +3,7 @@ name: systematic-debugging
 description: "Diagnoses failures by reproducing exact errors, testing one hypothesis at a time, and fixing the root cause. Use when a bug, failing test/build, crash, exception, wrong output, or intermittent failure needs tracing; not for reviewing a patch or auditing already-green tests."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -39,9 +39,15 @@ an evidence-backed explanation; diagnostic probes are allowed.
    [root-cause tracing](references/root-cause-tracing.md) when stack analysis,
    instrumentation, history/input bisection, or differential diagnosis is needed.
 5. Correct the proven origin. Do not swallow errors, clamp bad state, add blind
-   retries, or special-case the observed input to hide the symptom. Remove
-   diagnostic instrumentation when finished. Add a regression test and show it
-   fails without the fix for the expected reason, then passes with the fix.
+   retries, or special-case the observed input to hide the symptom. Once the
+   defect pattern is confirmed, run parallel scoped searches across the codebase
+   for sibling instances of the same root cause; fix in-scope siblings or
+   explicitly list out-of-scope occurrences instead of leaving identical bugs
+   behind. If the bug exposes a systemic bad paradigm, add or propose a durable
+   guard (lint rule, invariant test, or scoped repository instruction update)
+   when authorized. Remove diagnostic instrumentation when finished. Add a
+   regression test and show it fails without the fix for the expected reason,
+   then passes with the fix.
 6. Rerun the exact reproduction, then affected surrounding tests and required
    repository gates. Combine compatible selectors rather than repeating full
    suites after each probe. For flakes, report bounded runs/seeds and residual

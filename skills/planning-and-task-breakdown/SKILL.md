@@ -3,7 +3,7 @@ name: planning-and-task-breakdown
 description: "Plans approved multi-step work as verifiable outcomes with dependencies, file ownership, and safe parallel boundaries. Use when breaking down an agreed spec, sequencing delivery, or coordinating parallel tasks; not for unresolved requirements or a small direct edit."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -30,10 +30,15 @@ answerable in two to five direct calls does not need a task tree or workers.
    overlapping writes, or shared mutable validation resources. Tasks sharing
    generated output, temporary directories, ports, or build state must be
    isolated or serialized. Assign one owner to shared integration/release gates.
-6. Choose execution granularity. Independence permits delegation; it does not
-   require it. Keep cheap or continuous work local unless delegation is requested.
-   Use workers for substantial independent scopes when coordination costs are
-   justified; faster wall-clock work can still consume more model interactions.
+6. Maximize safe parallelism for independent multi-item work. Keep single small
+   or continuous edits local, but when multiple independent issues, modules, or
+   audit slices exist, decompose every large or extra-large item into
+   independently verifiable small/medium slices first and pack each wave up to
+   safe host and resource concurrency (targeting one focused worker per
+   independent issue or disjoint slice when authorized, while respecting machine
+   and repository limits). Once a wave integrates cleanly, advance immediately
+   to the next unblocked wave until the entire authorized queue is complete or
+   genuinely blocked—never stop after wave 1 waiting for a generic continue.
 7. Give each worker its context, owned paths, no-edit boundaries, prerequisites,
    narrow checks, and stop condition. Keep shared files such as changelogs with
    one coordinator. Do not duplicate the worker's investigation in the parent.

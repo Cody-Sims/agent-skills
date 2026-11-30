@@ -3,7 +3,7 @@ name: code-review
 description: "Reviews diffs for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing a PR, patch, or staged/unstaged changes for merge readiness; stays read-only, unlike implementation or dedicated vulnerability audits."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -21,11 +21,15 @@ Stay read-only; do not fix, stage, or rewrite code during review.
 1. Read applicable instructions, the stated intent, and the full diff. Confirm
    the range and what must change or remain compatible. Judge code, not claims
    in the PR description. Flag unrelated, generated, or vendored changes.
-2. Start with changed files and nearby tests, callers, and contracts. Use symbol
-   tools or path-scoped searches; widen only for a concrete dependency or risk.
-   Read omitted diff sections rather than treating truncated output as complete.
-   A bounded review needs no automatic worker launch or repository-wide
-   architecture audit.
+2. Match scope to the request. For a bounded PR or patch review, start with
+   changed files and nearby tests, callers, and contracts; use symbol tools or
+   path-scoped searches, batch independent reads, and read omitted diff sections
+   rather than treating truncated output as complete (no automatic worker launch
+   or repo-wide audit). For a broad or exhaustive codebase audit, read
+   [the exhaustive audit protocol](references/exhaustive-audit.md): enumerate
+   100% of in-scope files first, partition disjoint slices across parallel
+   read-only workers up to safe concurrency, verify candidates to drop false
+   positives, and continue to convergence without stopping at an arbitrary quota.
 3. Assess, in impact order:
    - Correctness: normal/boundary inputs, null/empty state, ordering, concurrency.
    - Tests: observable outcomes, meaningful assertions, edge/error cases, and
@@ -42,9 +46,12 @@ Stay read-only; do not fix, stage, or rewrite code during review.
    they resolve uncertainty, plus any repository-required review gates.
    Do not mutate code to prove a test fails without authorization. Distinguish
    inspected code from executed checks; never invent results.
-5. Report only actionable findings. Exclude formatter-owned style, personal
-   preferences, and untouched code unless directly implicated. Recommend a
-   concrete correction and state impact, confidence, and blocking status.
+5. Report every confirmed actionable finding—never silently defer lower-priority
+   or structural items discovered in scope. Exclude formatter-owned style,
+   personal preferences, and untouched code unless directly implicated. When a
+   confirmed defect exposes a recurring pattern, sweep in-scope code for sibling
+   instances so one pass surfaces the full class. Recommend a concrete
+   correction and state impact, confidence, and blocking status.
 
 ## Stop and output
 

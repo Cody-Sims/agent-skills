@@ -3,7 +3,7 @@ name: codebase-exploration
 description: "Maps unfamiliar code and locates change sites, scoped instructions, relevant tests, and validation commands. Use when onboarding, tracing an unknown change site, or explaining repository structure; not for a known-file edit with sufficient context. Stays read-only."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -24,15 +24,20 @@ local orientation into a full repository audit.
    nearest tests. Learn the local conventions and preservation requirements.
    Map unrelated boundaries only when the user requests a repository-wide map.
 4. Prefer code intelligence, then scoped file discovery and text search. Batch
-   independent reads; request matching paths before contents, and ranges before
-   full large files. Reuse confirmed absence within the same unchanged scope;
-   retry only after new evidence or a relevant filesystem change. Missing required
-   guidance is a blocker, not permission to ignore it. A denied read is not absence:
-   never retry it through another tool. Widen only for a concrete evidence gap.
-5. Keep a single continuous trace local. Delegate only substantial independent
-   questions, not work answerable in two to five direct calls. Give each worker
-   a question, scope, stop condition, and compact evidence contract. Consume its
-   report instead of repeating the same exploration.
+   all independent reads, searches, and symbol lookups in the same turn; only
+   serialize when a call depends on a prior result. Request matching paths
+   before contents, and ranges before full large files. Reuse confirmed absence
+   within the same unchanged scope; retry only after new evidence or a relevant
+   filesystem change. Missing required guidance is a blocker, not permission to
+   ignore it. A denied read is not absence: never retry it through another tool.
+   Widen only for a concrete evidence gap.
+5. Keep a single continuous trace local. For multi-area or repository-wide
+   exploration, enumerate the full target inventory first, partition disjoint
+   scopes across parallel read-only workers up to safe concurrency in one
+   dispatch turn, and give each worker a question, scope, stop condition, and
+   compact `path:line` evidence contract. Consume worker reports instead of
+   repeating the same exploration; do not delegate work answerable in two to
+   five direct calls.
 6. Stop when the question is answered or the edit site, dependent call sites,
    relevant tests, and validation commands are known. Report any unresolved
    gap rather than inventing an architecture or continuing an open-ended scan.

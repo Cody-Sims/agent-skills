@@ -52,7 +52,7 @@ file hash. Full-catalog commands remain the default. Packs use deterministic
 exact-version forms:
 
 ```bash
-npm run install:pack -- feature-delivery@1.3.1
+npm run install:pack -- feature-delivery@1.4.0
 npm run install:pack -- shadow-architecture-suite@1.1.1
 npm run check:pack -- feature-delivery
 npm run uninstall:pack -- feature-delivery
@@ -70,7 +70,7 @@ human-approved decision, then check for drift after decisions and implementation
 are updated. Invoke `shadow-architecture` independently when the task only needs
 to record or maintain current-state decisions.
 
-`safe-refactor@1.4.0` uses a passing baseline and any needed characterization
+`safe-refactor@1.5.0` uses a passing baseline and any needed characterization
 before behavior-preserving changes. It no longer requires a failing
 new-behavior test; defects and changed behavior belong in a separate tested
 workflow.

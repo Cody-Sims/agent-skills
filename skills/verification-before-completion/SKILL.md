@@ -3,7 +3,7 @@ name: verification-before-completion
 description: "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before reporting work done, fixed, passing, working, or ready, including subagent results; evidence must match the current state and claimed scope."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -33,7 +33,15 @@ Verify the final relevant state without rerunning unchanged checks ceremonially.
 6. For delegated work, inspect actual artifacts and recorded command output/exit
    status. Do not trust only a completion message. Verify shared integration
    separately; serialize gates that write the same generated or temporary state.
-7. Widen or repeat checks for failures, integration risk, changed tested state,
+7. **Verify completeness before stopping.** Re-read the original request and
+   confirm every requested sub-item, target area, in-scope open issue, and
+   surfaced finding is resolved or explicitly reported as blocked. Never stop
+   after the first pass, a single wave, or an arbitrary quota (such as 50 or
+   100 items) while actionable in-scope work remains, and never silently defer
+   lower-priority or structural findings discovered during execution. When UI,
+   push, issue closure, or deployment is in scope, verify the actual rendered,
+   pushed, or deployed state and confirm no regressions to existing behavior.
+8. Widen or repeat checks for failures, integration risk, changed tested state,
    or required gates, not merely a new handoff. Preserve every required case and
    assertion; disclose pre-existing or unavailable checks rather than hiding them.
 

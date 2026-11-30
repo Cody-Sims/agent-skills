@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "name": "feature-delivery-composition",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "source": {
-    "registrySha256": "bd53588070631f866105729d3b442e181286870b62d981a5c8509b042ab51b0d",
-    "memberTreeSha256": "f9dc4fc44ab11685fe76272d7573b46e20bf204583a2bdd698d9cd01e37044b5",
+    "registrySha256": "0043dbdd7f5e6eab474350b95f8896803d08949017ea60ce2a1d0d3b6c70df4f",
+    "memberTreeSha256": "d069228ce7ff2bafcbdaa74696f47f2c3b5c7726d46e58e4c2f5d532a91f6c94",
     "suitePath": "evals/packs/feature-delivery.json"
   },
   "pack": {
     "name": "feature-delivery",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "members": [
       {
         "name": "code-review",
-        "version": "1.1.0"
+        "version": "1.2.0"
       },
       {
         "name": "documentation-maintenance",
@@ -21,7 +21,7 @@
       },
       {
         "name": "planning-and-task-breakdown",
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       {
         "name": "requirements-and-spec-writing",
@@ -33,7 +33,7 @@
       },
       {
         "name": "verification-before-completion",
-        "version": "1.1.0"
+        "version": "1.2.0"
       }
     ],
     "handoffs": [

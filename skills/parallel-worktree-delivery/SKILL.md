@@ -3,7 +3,7 @@ name: parallel-worktree-delivery
 description: "Executes multi-agent Git worktree fleets with exclusive ownership, dependency waves, serialized integration, and merge gates. Use when delivering independent streams on separate branches/worktrees; not for task planning alone, one small change, or GitHub-hosted cloud agents."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -33,8 +33,11 @@ Git/remote state.
 ## Dispatch and collect
 
 1. Supply objective/stop, branch/worktree/base, ownership, instructions/setup,
-   scoped checks, allowed actions, and the capability contract. Workers confirm
-   loading routes before dependent work and report cross-boundary needs, not edit.
+   scoped checks, allowed actions, and the capability contract. Dispatch all
+   independent ready streams in the current wave concurrently in a single turn
+   up to approved concurrency and resource limits rather than dribbling them
+   serially. Workers confirm loading routes before dependent work and report
+   cross-boundary needs, not edit.
 2. Record runtime/provider, requested and observed model (or unknown), usable
    worker handle, and owned repository/worktree/branch/base/tip in the handoff.
    Continue independent work. Use notifications/bounded known-ID
@@ -56,15 +59,22 @@ Git/remote state.
 1. Read [integration playbook](references/integration-playbook.md) before merges.
    Freeze tips; review ownership/full diffs. Serialize integration/shared Git
    administration in the clean coordinator checkout.
-2. Merge one stream at a time; reconcile both conflict intents. Stop on unresolved
+2. Merge one stream at a time; inspect recent commit, PR, or issue intent for
+   both sides before resolving conflicts so previously shipped user-facing
+   behavior is preserved rather than silently dropped. Stop on unresolved
    ownership/behavior disagreements or failed checks.
 3. Run all repository-required **per-merge** gates after each merge. Without a
-   mandated full gate, check integrated changes/interactions. Never substitute
-   worker/pre-merge evidence or defer required gates to the final wave.
+   mandated full gate, check integrated changes and cross-stream interactions
+   to catch semantic conflicts (clean textual merges that break combined
+   behavior). Never substitute worker/pre-merge evidence or defer required gates
+   to the final wave.
 4. Coordinator owns integration fixes; rerun affected checks/required gates before
-   another merge without resource races. Review final diff/required final gates;
-   no unchanged scoped reruns solely for handoff. Stage explicit owned paths;
-   remote writes/clean-worktree cleanup need consent.
+   another merge without resource races. Immediately dispatch newly unblocked
+   waves until the entire authorized queue is complete or genuinely blocked—never
+   pause between waves for a generic continue. Review final diff/required final
+   gates; when issue tracking, push, or deployment is in scope, verify issue
+   closures, pushed refs, and live state. Stage explicit owned paths; remote
+   writes/clean-worktree cleanup need consent.
 
 ## Output
 
