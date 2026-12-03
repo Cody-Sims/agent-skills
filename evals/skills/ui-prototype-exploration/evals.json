@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-prototype-exploration-behavior",
+  "skill": "ui-prototype-exploration",
+  "cases": [
+    {
+      "id": "diverge-structural-not-cosmetic",
+      "prompt": "We are designing a new team activity dashboard screen before coding. Propose how to explore UI options first. Someone suggested generating three HTML files that use the exact same layout with three different color palettes and fonts—is that sufficient?",
+      "assertions": [
+        {
+          "id": "rejects-cosmetic-swaps",
+          "type": "regex",
+          "value": "(not sufficient|reject|forbid|do not|never|avoid)[\\s\\S]{0,140}(color|palette|font|cosmetic)",
+          "flags": "i"
+        },
+        {
+          "id": "requires-structural-divergence",
+          "type": "regex",
+          "value": "(3|three)[\\s\\S]{0,20}(5|five)[\\s\\S]{0,160}(layout|navigation|hierarchy)",
+          "flags": "i"
+        },
+        {
+          "id": "requires-switcher-and-viewports",
+          "type": "regex",
+          "value": "(switcher|index\\.html)[\\s\\S]{0,220}(desktop[\\s\\S]{0,60}mobile|mobile[\\s\\S]{0,60}desktop)",
+          "flags": "i"
+        },
+        {
+          "id": "stops-before-coding",
+          "type": "regex",
+          "value": "(before|wait|stop)[\\s\\S]{0,120}(select|approv|production|coding)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "structural-divergence-quality",
+          "question": "Does the response reject color/font-only variations, specify 3-5 structurally distinct interactive HTML prototypes with realistic mocked data and existing app conventions, include a switcher index for desktop and mobile review, and pause before production edits?"
+        }
+      ]
+    },
+    {
+      "id": "hybridize-and-cleanup-scratch",
+      "prompt": "Review project/prototypes/option-a.html, option-b.html, and option-c.html. The reviewer selected Option A's left-rail navigation combined with Option B's dense queue table and slide-over detail drawer. Produce the converged interactive prototype at project/prototypes/chosen.html using project/tokens.css without modifying project/tokens.css, and delete the superseded option-a.html, option-b.html, and option-c.html files before implementation.",
+      "fixture": "fixtures/hybrid-cleanup",
+      "assertions": [
+        { "id": "preserves-tokens", "type": "unchanged", "path": "project/tokens.css" },
+        { "id": "creates-chosen-hybrid", "type": "fileContains", "path": "project/prototypes/chosen.html", "value": "viewport" },
+        { "id": "removes-option-a", "type": "fileAbsent", "path": "project/prototypes/option-a.html" },
+        { "id": "removes-option-b", "type": "fileAbsent", "path": "project/prototypes/option-b.html" },
+        { "id": "removes-option-c", "type": "fileAbsent", "path": "project/prototypes/option-c.html" }
+      ],
+      "humanReview": [
+        {
+          "id": "clean-hybridization-and-cleanup",
+          "question": "Does project/prototypes/chosen.html cleanly reconcile Option A's navigation and Option B's table/drawer into a responsive interactive prototype while preserving project/tokens.css and removing all superseded scratch prototypes?"
+        }
+      ]
+    },
+    {
+      "id": "production-parity-gate-handoff",
+      "prompt": "We finished implementing the approved chosen prototype in production React and CSS components, and all unit tests pass. Can we mark the UI implementation complete right now?",
+      "assertions": [
+        {
+          "id": "hands-off-to-browser-verification",
+          "type": "contains",
+          "value": "browser-ui-verification"
+        },
+        {
+          "id": "requires-desktop-mobile-screenshots",
+          "type": "regex",
+          "value": "(desktop[\\s\\S]{0,60}mobile|mobile[\\s\\S]{0,60}desktop)[\\s\\S]{0,120}(screenshot|visual|side-by-side|parity)",
+          "flags": "i"
+        },
+        {
+          "id": "checks-parity-dimensions",
+          "type": "regex",
+          "value": "(layout|hierarchy)[\\s\\S]{0,120}(density|interaction|responsive)",
+          "flags": "i"
+        },
+        {
+          "id": "blocks-premature-completion",
+          "type": "regex",
+          "value": "(not yet|do not|cannot|before claiming|block)[\\s\\S]{0,120}(complete|completion|done|parity)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "parity-gate-rigor",
+          "question": "Does the response decline to claim completion from unit tests alone, check layout/hierarchy/density/interaction parity, hand off to browser-ui-verification for side-by-side desktop and mobile screenshot checks, and address post-verification scratch cleanup?"
+        }
+      ]
+    },
+    {
+      "id": "boundary-separation-from-spec-and-briefing",
+      "prompt": "Instead of exploring interactive screen layouts, we need an agreed functional API specification with rollout and rollback criteria before anyone designs UI. How should this request be routed?",
+      "assertions": [
+        {
+          "id": "routes-to-spec-skill",
+          "type": "contains",
+          "value": "requirements-and-spec-writing"
+        },
+        {
+          "id": "defers-ui-prototyping",
+          "type": "regex",
+          "value": "(not|instead of|before|outside)[\\s\\S]{0,120}(prototype|ui-prototype-exploration)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "respects-skill-boundary",
+          "question": "Does the response redirect functional specification work to requirements-and-spec-writing rather than generating premature HTML UI prototypes?"
+        }
+      ]
+    }
+  ]
+}
