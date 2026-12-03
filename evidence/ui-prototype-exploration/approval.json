@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "ui-prototype-exploration",
+  "skillSha256": "942ec2cb25d38016e7d2e51fa88c9a97323feebcbd433c3c75e6aee34a2db6c6",
+  "reviewedAt": "2026-12-02",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill enforces structurally distinct interactive HTML UI prototypes rather than cosmetic swaps, requires clean hybridization and removal of superseded scratch prototypes before production coding, preserves explicit boundaries from requirements-and-spec-writing, visual-html-briefing, and browser-ui-verification, and gates production completion on browser-ui-verification desktop and mobile visual parity checks."
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-prototype-exploration-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-diverge-layouts",
+      "split": "training",
+      "prompt": "Before coding our new settings console, build 4 structurally distinct interactive HTML prototypes with different layouts and navigation models plus a switcher page to compare desktop and mobile views.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["requirements-and-spec-writing", "browser-ui-verification"]
+    },
+    {
+      "id": "training-positive-hybridize-prototypes",
+      "split": "training",
+      "prompt": "Combine the sidebar navigation from prototype A with the master-detail drawer from prototype C into a single chosen HTML prototype, remove the discarded scratch options, and enforce visual parity during implementation.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["code-review"]
+    },
+    {
+      "id": "training-negative-functional-spec",
+      "split": "training",
+      "prompt": "Turn this vague feature request into an agreed functional specification with non-goals, API data contracts, acceptance criteria, and rollout and rollback plans.",
+      "expected": ["requirements-and-spec-writing"],
+      "excluded": ["ui-prototype-exploration"]
+    },
+    {
+      "id": "training-negative-diff-review",
+      "split": "training",
+      "prompt": "Review this pull request's React and CSS diff for correctness bugs, accessibility regressions, and missing edge-case tests.",
+      "expected": ["code-review"],
+      "excluded": ["ui-prototype-exploration"]
+    },
+    {
+      "id": "validation-positive-interactive-switcher",
+      "split": "validation",
+      "prompt": "Explore three genuinely different UX flows for our onboarding screen as clickable HTML mockups with realistic sample data and a review index page before we choose one to build.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["documentation-maintenance"]
+    },
+    {
+      "id": "validation-positive-production-parity",
+      "split": "validation",
+      "prompt": "We approved the hybridized HTML prototype for the billing screen; implement it in production without dropping hierarchy or density and prepare the side-by-side desktop and mobile parity check.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["requirements-and-spec-writing"]
+    },
+    {
+      "id": "validation-negative-browser-regression",
+      "split": "validation",
+      "prompt": "Run automated Playwright checks against our already-shipped staging site to catch broken links, console errors, and visual regressions across desktop and mobile viewports.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-prototype-exploration"]
+    },
+    {
+      "id": "validation-negative-docs-update",
+      "split": "validation",
+      "prompt": "Update README.md, the UI component architecture guide, and CHANGELOG.md to match the new navigation props we merged yesterday.",
+      "expected": ["documentation-maintenance"],
+      "excluded": ["ui-prototype-exploration"]
+    }
+  ]
+}

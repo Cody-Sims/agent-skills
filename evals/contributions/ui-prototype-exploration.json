@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "skill": "ui-prototype-exploration",
+  "expertiseSources": [
+    {
+      "type": "specification",
+      "reference": "skills/ui-prototype-exploration/references/prototype-parity-checklist.md",
+      "summary": "Defines structural UI prototype differentiation criteria, realistic desktop/mobile switcher requirements, scratch cleanup rules, and the production visual-parity handoff to browser-ui-verification."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow prevents shipping unvetted UI layouts directly into production code, rejects misleading cosmetic-only prototype variants, requires removal of superseded scratch prototype files before implementation so throwaway artifacts do not leak into tracked commits, and enforces side-by-side desktop and mobile visual parity verification via browser-ui-verification before claiming completion. This requests a safety exception for experimental entry, not measured behavior uplift; comparison evidence remains required before promotion."
+  }
+}
