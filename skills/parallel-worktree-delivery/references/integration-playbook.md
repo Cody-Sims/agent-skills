@@ -3,6 +3,14 @@
 Read only for authorized integration. Use a clean coordinator-owned checkout;
 never switch the live primary checkout just to obtain the integration branch.
 
+## Contents
+
+- [Merge one branch at a time](#merge-one-branch-at-a-time)
+- [Conflict handling](#conflict-handling)
+- [Cross-cutting integration fixes](#cross-cutting-integration-fixes)
+- [Validation resources](#validation-resources)
+- [Rolling backfill and straggler handling](#rolling-backfill-and-straggler-handling)
+
 ## Merge one branch at a time
 
 1. Verify checkout identity, clean status, intended base, and submitted worker tip.
@@ -43,15 +51,43 @@ use with worker checks. A worktree or dependency symlink alone does not isolate
 these resources. Never mutate shared dependencies while checks are using them;
 bound concurrent CPU-heavy jobs and report resource-related failures accurately.
 
-## Wave sequencing checks
+## Rolling backfill and straggler handling
 
-Before starting the next wave, answer:
+Rolling slot backfill keeps workers moving without relaxing serialized
+integration. Merge each verified stream tip one at a time and run every
+repository-required per-merge gate on the resulting candidate. As soon as a
+merge passes its gates or an approved concurrency slot frees, backfill the slot
+immediately rather than waiting on a rigid wave barrier.
 
-1. Did every merge and integration fix pass its required gates on the resulting
-   candidate, with any scoped-check rationale recorded?
-2. Are all shared documents conflict-free and coherent?
-3. Did any stream request a cross-boundary change that should become the next
-   wave's explicit ownership?
-4. Is the live primary checkout still untouched unless its owner consented?
-5. Are required final gates complete, with no redundant reruns of unchanged checks
-   unless repository policy requires them?
+Before dispatching any backfilled stream, verify all of the following:
+
+1. Every prerequisite stream merged cleanly and passed its required per-merge
+   gates on the current integration base; branch the new worktree from that
+   updated tip.
+2. The candidate stream's owned paths are strictly disjoint from **every**
+   still-running, slow, timed-out, or unavailable active worker's owned files
+   and from pending coordinator-owned shared-file edits. Refuse to dispatch any
+   overlapping stream while another owner holds those paths.
+3. Shared documents are conflict-free and coherent, and any cross-boundary change
+   requested by a completed stream is assigned explicit ownership before
+   dispatch.
+4. Validation resources remain isolated or serialized against active workers and
+   coordinator merge gates, and the live primary checkout stays untouched unless
+   its owner consented.
+5. Routine backfilled workers receive the compact 3-5 line inline mandatory gate
+   contract (subagents do not inherit parent skills), reserving explicit
+   verified skill loads for specialized domain tasks.
+
+When a straggler slows down, times out, or becomes unaddressable:
+
+- Continue merging already-verified completed streams serially and backfilling
+  free slots with unblocked, file-disjoint work.
+- Preserve the straggler's checkout ownership; never merge an unverified tip,
+  reassign its files, or launch a replacement writer.
+- Keep only streams that depend on or overlap the straggler blocked; resolve the
+  straggler through bounded known-ID waits, an authorized durable handoff, or
+  explicit escalation if it blocks remaining queue progress.
+
+Before closing delivery, confirm all required final gates passed on the final
+integrated candidate with no redundant reruns of unchanged checks unless
+repository policy requires them.

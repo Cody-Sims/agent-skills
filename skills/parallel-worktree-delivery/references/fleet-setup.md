@@ -9,6 +9,8 @@ Read only for authorized worktree setup or worker dispatch.
 - [Worktree creation](#worktree-creation)
 - [Share ignored prerequisites deliberately](#share-ignored-prerequisites-deliberately)
 - [Ownership partitioning](#ownership-partitioning)
+- [Rolling slot backfill and stragglers](#rolling-slot-backfill-and-stragglers)
+- [Worker skill contract](#worker-skill-contract)
 - [Worker prompt template](#worker-prompt-template)
 
 ## Preconditions
@@ -103,6 +105,53 @@ Keep shared manifests/indexes/changelogs with the coordinator. If section-level
 exceptions are necessary, name exact sections/lines and serialize edits; workers
 report all cross-boundary needs rather than broadening their own scope.
 
+## Rolling slot backfill and stragglers
+
+Treat concurrency slots as a rolling pool rather than a rigid wave barrier.
+Whenever a worker completes or a straggler slows down while free slots remain
+within approved concurrency and resource budgets, immediately evaluate the ready
+queue and dispatch the next eligible stream.
+
+A queued stream is eligible for rolling backfill only when all three invariants
+hold:
+
+1. **Dependencies satisfied:** every prerequisite stream has merged into the
+   integration branch and passed its required per-merge gates; create the new
+   worktree from the updated integration tip, not a stale base.
+2. **Strict file disjointness across all active workers:** the candidate's owned
+   paths do not overlap any path owned by ANY still-running, slow, timed-out, or
+   unavailable active worker, nor any pending coordinator-owned shared-file edit.
+3. **Resource isolation:** writable dependencies, caches, build outputs,
+   databases, ports, and CPU-heavy checks remain isolated or serialized with all
+   currently active workers and coordinator merge gates.
+
+Straggler timeout and unblock handling:
+
+1. Do not hold unrelated concurrency slots idle while waiting on one slow or
+   timed-out straggler; backfill free slots with unblocked, file-disjoint work.
+2. Preserve the straggler's live checkout ownership. Never launch a duplicate
+   writer, reassign its owned files, or edit its worktree while it is running or
+   unaddressable.
+3. Track the straggler with notifications, bounded known-ID waits, or an
+   authorized durable handoff. Keep streams that depend on or overlap the
+   straggler blocked until its tip is frozen, verified, and merged, or until the
+   straggler is explicitly escalated.
+
+## Worker skill contract
+
+Subagents execute in isolated contexts and do not inherit parent-loaded skills.
+Choose between an inline gate contract and an explicit skill load based on task
+specialization:
+
+| Stream profile | Propagation mechanism | Rules |
+|---|---|---|
+| Routine worker (standard feature, bugfix, test, or scoped refactor) | Compact 3-5 line inline mandatory gate checklist embedded directly in the worker prompt | Covers exclusive owned paths, pre-fix failing check/test (or passing baseline for pure refactors), scoped validation with exact outputs, root-cause fix with zero silent deferral, and required handoff identity/format. Avoids forcing 3-4 heavy skill reloads per worker. |
+| Specialized domain worker (security audit, architecture-graph maintenance, specialized migration, or custom tool protocol) | Explicit worker skill load (advertised native name or verified repository source path) | Use only when required domain procedures, schemas, scripts, or tool protocols cannot be faithfully captured in 3-5 lines. Complete the capability preflight before dispatch, require worker route confirmation before dependent work, and block if unsupported rather than installing globally or expanding permissions. |
+
+Keep inline checklists terse and concrete—do not paste full skill bodies into
+worker prompts. When a specialized domain skill is required, combine its
+verified route with the worker's ownership and handoff lines.
+
 ## Worker prompt template
 
 ```text
@@ -111,17 +160,24 @@ $integration_branch. Complete $objective; stop at $acceptance_or_budget.
 Own only $ownership; do not edit other files or spawn additional workers.
 Report required cross-boundary changes unless explicitly authorized here.
 Allowed Git/remote actions: $actions. Dependency/resource setup: $setup.
-Required skills: $required_names_and_exact_native_or_source_routes.
+Mandatory inline gate contract (subagents do not inherit parent skills):
+- Ownership: touch only $ownership; report cross-boundary needs instead of editing.
+- Verification discipline: establish a pre-fix failing check/test (or passing
+  baseline for behavior-preserving refactors), then run $scoped_checks without
+  racing coordinator gates or shared outputs.
+- Completeness: fix the root cause; no silent deferral, placeholders, or hidden skips.
+- Handoff: report changed paths, commit tip, exact check commands/results,
+  conflicts, blockers, and identity (runtime/provider; requested/observed model
+  or unknown; usable handle/message capability; repo/worktree/branch/base/tip).
+Specialized skills (only when required by domain procedure):
+$required_names_and_exact_native_or_source_routes_or_none.
 Capability contract: $verified_contexts_tools_and_messaging_limits.
 Current permitted message handles/relationships: $messageable_handles_or_none.
-Confirm the supported loading route in this checkout/runtime before dependent
-work. Do not retry unavailable names, install globally, or expand permissions;
-report blocked requirements. Follow-up: $supported_handle_operation_or_handoff.
+If specialized skills are listed, confirm the supported loading route in this
+checkout/runtime before dependent work. Do not retry unavailable names, install
+globally, or expand permissions; report blocked requirements.
+Follow-up: $supported_handle_operation_or_handoff.
 Do not message result-only workers or use broad recipient scopes.
-Run $scoped_checks; do not run coordinator gates or race shared outputs.
-Report changed paths, commit tip, exact check/results, conflicts, and blockers.
-Handoff identity: runtime/provider; requested/observed model or unknown; usable
-worker handle/message capability; repository/worktree/branch/base/frozen tip.
 If read-only tools cannot persist artifacts or task state, return inline evidence;
 the coordinator owns persistence and bookkeeping. Do not broaden permissions.
 ```

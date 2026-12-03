@@ -3,7 +3,7 @@ name: parallel-worktree-delivery
 description: "Executes multi-agent Git worktree fleets with exclusive ownership, dependency waves, serialized integration, and merge gates. Use when delivering independent streams on separate branches/worktrees; not for task planning alone, one small change, or GitHub-hosted cloud agents."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -20,8 +20,9 @@ Git/remote state.
    live work.
 2. Bound streams/concurrency/time/cost to approved resources. Delegate substantial
    independent work only; honor requested runtime/model, invent no controls.
-3. Assign separate branches/worktrees and exclusive files; sequence dependencies
-   in waves. Coordinator owns shared files; exact-section exceptions serialize writes.
+3. Assign separate branches/worktrees and exclusive files; order streams by
+   dependency so any unblocked, file-disjoint stream can backfill freed slots.
+   Coordinator owns shared files; exact-section exceptions serialize writes.
 4. Before delegation, complete the capability preflight in
    [fleet setup](references/fleet-setup.md): resolve required skills to supported
    native names or authorized source paths and record actual messaging limits.
@@ -33,22 +34,31 @@ Git/remote state.
 ## Dispatch and collect
 
 1. Supply objective/stop, branch/worktree/base, ownership, instructions/setup,
-   scoped checks, allowed actions, and the capability contract. Dispatch all
-   independent ready streams in the current wave concurrently in a single turn
-   up to approved concurrency and resource limits rather than dribbling them
-   serially. Workers confirm loading routes before dependent work and report
-   cross-boundary needs, not edit.
-2. Record runtime/provider, requested and observed model (or unknown), usable
+   scoped checks, allowed actions, and the capability contract. Fill approved
+   concurrency/resource slots in a single turn with independent ready streams,
+   then use **rolling slot backfill**: as soon as any slot frees or a straggler
+   slows down, immediately dispatch the next unblocked stream whose owned paths
+   are strictly disjoint from every still-running worker (never overlapping a
+   straggler's files).
+2. Subagents run in isolated contexts and do not inherit parent skills. For
+   routine workers, embed a compact 3-5 line inline mandatory gate checklist
+   (owned paths, pre-fix failing check/test, scoped validation,
+   root-cause/no-silent-deferral, handoff format) instead of forcing 3-4 heavy
+   skill reloads; reserve explicit native/source skill loads for specialized
+   domain tasks. Workers confirm required loading routes before dependent work
+   and report cross-boundary needs rather than editing.
+3. Record runtime/provider, requested and observed model (or unknown), usable
    worker handle, and owned repository/worktree/branch/base/tip in the handoff.
-   Continue independent work. Use notifications/bounded known-ID
-   waits, not tight polling/discovery or duplicate workers. Collect paths/commits,
-   exact checks/results, conflicts, and boundary requests.
-3. Session/task IDs from history are not necessarily addressable worker IDs.
+   Continue independent work without letting a slow or timed-out straggler stall
+   unrelated disjoint slots. Use notifications/bounded known-ID waits, not tight
+   polling/discovery or duplicate workers. Collect paths/commits, exact
+   checks/results, conflicts, and boundary requests.
+4. Session/task IDs from history are not necessarily addressable worker IDs.
    Confirm the runtime's visible handle and message capability before contacting
    an external or resumed worker. On an unavailable handle, preserve its checkout
    ownership and use a durable handoff or report blocked; do not repeatedly send,
    spawn a replacement owner, or infer that its files are free to edit.
-4. Send only to explicit known message-capable handles. Deduplicate recipients
+5. Send only to explicit known message-capable handles. Deduplicate recipients
    and batch within the host-reported limit; do not hardcode a provider cap or
    use broad scopes to bypass it. One-shot workers are result-only unless the
    host explicitly supports follow-up. Unknown capabilities are blockers, not
@@ -69,15 +79,16 @@ Git/remote state.
    behavior). Never substitute worker/pre-merge evidence or defer required gates
    to the final wave.
 4. Coordinator owns integration fixes; rerun affected checks/required gates before
-   another merge without resource races. Immediately dispatch newly unblocked
-   waves until the entire authorized queue is complete or genuinely blocked—never
-   pause between waves for a generic continue. Review final diff/required final
-   gates; when issue tracking, push, or deployment is in scope, verify issue
-   closures, pushed refs, and live state. Stage explicit owned paths; remote
-   writes/clean-worktree cleanup need consent.
+   another merge without resource races. As merges land or slots free, continue
+   rolling backfill of unblocked disjoint streams until the entire authorized
+   queue is complete or genuinely blocked—never wait on a wave barrier or pause
+   for a generic continue while disjoint work is ready. Review final diff/required
+   final gates; when issue tracking, push, or deployment is in scope, verify
+   issue closures, pushed refs, and live state. Stage explicit owned paths;
+   remote writes/clean-worktree cleanup need consent.
 
 ## Output
 
-Return waves/ownership, worker IDs/integrated tips, per-merge checks/results,
-conflicts/fixes, and pending work/blockers. No transcript dump; distinguish local
-integration from remote delivery.
+Return stream schedule/ownership, worker IDs/integrated tips, per-merge
+checks/results, conflicts/fixes, and pending work/blockers. No transcript dump;
+distinguish local integration from remote delivery.
