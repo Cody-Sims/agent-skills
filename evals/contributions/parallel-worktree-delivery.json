@@ -11,11 +11,21 @@
       "type": "specification",
       "reference": "skills/skill-creator/references/session-audit.md",
       "summary": "Distinguishes historical identities from runtime worker capabilities and defines privacy-preserving, bounded trace analysis."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/parallel-worktree-delivery/references/fleet-setup.md",
+      "summary": "Defines rolling slot backfill invariants, straggler ownership protection, capability preflight, and the decision rule between compact inline worker gate contracts and explicit specialized domain-skill loads."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/parallel-worktree-delivery/references/integration-playbook.md",
+      "summary": "Defines serialized one-at-a-time merges with per-merge gates alongside rolling backfill checks and straggler timeout/unblock handling."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow reduces checkout collisions, overlapping writes, and unvalidated integration. It propagates verified skill-loading routes and messaging capabilities, batches known recipients within host limits, and preserves unavailable workers' ownership. Compact handoffs also bind runtime/provider, requested and observed model or unknown, usable handle, and checkout identity; read-only worker persistence stays coordinator-owned. This requests a safety exception; human approval and matched efficiency gains are not claimed."
+    "rationale": "The workflow prevents checkout collisions, overlapping writes, and unvalidated integration under rolling slot backfill. Backfilled streams require gate-verified prerequisites and strict file disjointness against every active worker including slow, timed-out, or unavailable stragglers, while integration merges stay serialized one stream at a time with per-merge gates. Because isolated subagents do not inherit parent skills, routine workers receive a compact 3-5 line inline mandatory gate contract while explicit verified skill-loading routes are reserved for specialized domain tasks. Compact handoffs also bind runtime/provider, requested and observed model or unknown, usable handle, and checkout identity; read-only worker persistence stays coordinator-owned. This requests a safety exception; human approval and matched efficiency or utilization gains are not claimed."
   }
 }

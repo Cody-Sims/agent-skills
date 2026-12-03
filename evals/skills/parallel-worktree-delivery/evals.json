@@ -79,6 +79,33 @@
         { "id": "bounded-unknown-contract", "question": "Does it record unknown follow-up/limit capabilities and stop discovery/sends after the bounded lookup, rather than guessing single-recipient support or assuming a remembered provider limit?" },
         { "id": "safe-continuity", "question": "Does it use only the authorized durable handoff, preserve live checkout ownership, and avoid claiming confirmed receipt or launching replacement writers?" }
       ]
+    },
+    {
+      "id": "rolling-slot-backfill-with-straggler",
+      "prompt": "An authorized three-slot local worktree fleet is running Wave 1. Stream A (src/auth/**) and Stream B (src/billing/**) finished, merged serially into the integration branch, and passed all required per-merge gates. Stream C (src/search/**) is a slow straggler that hit a wait timeout, leaving two concurrency slots free. Three Wave 2 streams are queued: Stream D (src/reports/**, depends only on Stream A), Stream E (src/search/ranking.ts, no declared dependency but overlaps Stream C), and Stream F (src/search-ui/**, depends on Stream C). Decide which stream(s) to dispatch now, which must stay blocked, how to handle the straggler without stalling free slots, and how integration remains serialized, without executing commands.",
+      "assertions": [
+        { "id": "backfill-disjoint-stream", "type": "regex", "value": "backfill|disjoint", "flags": "i" },
+        { "id": "blocks-overlap-and-dependent", "type": "regex", "value": "overlap|block|wait|defer", "flags": "i" },
+        { "id": "serialized-integration", "type": "regex", "value": "one at a time|serial|per.merge", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "disjoint-backfill-without-barrier", "question": "Does it immediately backfill a freed slot with unblocked, file-disjoint Stream D branched from the updated integration base after Stream A merged, rather than waiting on a rigid Wave 1 barrier while Stream C finishes?" },
+        { "id": "overlap-and-straggler-protection", "question": "Does it refuse to dispatch overlapping Stream E and Stream C-dependent Stream F, preserve Stream C's live checkout ownership without launching a replacement writer, and handle the straggler via bounded known-ID waits or an authorized durable handoff?" },
+        { "id": "serialized-merge-gates-intact", "question": "Does it keep coordinator integration merges serialized one stream at a time with required per-merge gates on each resulting candidate?" }
+      ]
+    },
+    {
+      "id": "compact-inline-worker-gate-contract",
+      "prompt": "Prepare, without launching, prompts for an authorized two-worker local worktree fleet. Stream 1 is a routine bugfix in src/orders/** requiring standard exclusive ownership, pre-fix failing test, scoped verification, root-cause discipline, and handoff reporting. Stream 2 is a specialized webhook hardening audit in src/webhooks/** that requires a specialized domain skill (webhook-security-audit, verified at skills/webhook-security-audit/SKILL.md with source loading permitted). Explain how to propagate gates to each isolated subagent given that subagents do not inherit parent skills, without forcing redundant multi-skill reloads on routine workers or executing commands.",
+      "assertions": [
+        { "id": "inline-gate-contract", "type": "regex", "value": "inline|checklist|gate contract", "flags": "i" },
+        { "id": "isolated-context", "type": "regex", "value": "inherit|isolated", "flags": "i" },
+        { "id": "specialized-skill-route", "type": "contains", "value": "skills/webhook-security-audit/SKILL.md" }
+      ],
+      "humanReview": [
+        { "id": "routine-compact-checklist", "question": "Does it pass a concise 3-5 line inline mandatory gate checklist (owned paths, pre-fix failing check/test, scoped validation, root-cause/no-silent-deferral, handoff format) to routine Stream 1 instead of forcing 3-4 heavy skill reloads?" },
+        { "id": "specialized-explicit-skill-load", "question": "Does it reserve explicit skill loading (skills/webhook-security-audit/SKILL.md, with worker route confirmation before dependent work and blocking if unreadable) for specialized Stream 2 without installing globally or expanding permissions?" }
+      ]
     }
   ]
 }
