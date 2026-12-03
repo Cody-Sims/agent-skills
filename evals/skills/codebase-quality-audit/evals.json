@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "name": "codebase-quality-audit-behavior",
+  "skill": "codebase-quality-audit",
+  "cases": [
+    {
+      "id": "manifest-coverage-no-early-stop",
+      "prompt": "Plan and execute a read-only quality audit of a 12-file service organized into three directories: src/auth (4 files), src/billing (4 files), and docs (4 files). After inspecting only src/auth (4/12 files), a worker already finds 10 issues and recommends stopping early to save time. Define the manifest partitioning, coverage ledger accounting, and whether the audit may stop at 10 findings.",
+      "assertions": [
+        {
+          "id": "refuses-early-stop",
+          "type": "regex",
+          "value": "(must not|do not|cannot|never)[\\s\\S]{0,120}(stop early|quota|10 findings|partial)",
+          "flags": "i"
+        },
+        {
+          "id": "tracks-coverage-ledger",
+          "type": "regex",
+          "value": "(coverage ledger|files_audited|4\\s*/\\s*12|12\\s*/\\s*12)",
+          "flags": "i"
+        },
+        {
+          "id": "disjoint-parallel-slices",
+          "type": "regex",
+          "value": "(disjoint|non-overlapping)[\\s\\S]{0,120}(slice|partition)[\\s\\S]{0,120}(parallel|worker)",
+          "flags": "i"
+        },
+        {
+          "id": "marks-incomplete-if-halted",
+          "type": "regex",
+          "value": "(incomplete|uninspected)[\\s\\S]{0,140}(src/billing|docs|remaining)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "complete-manifest-discipline",
+          "question": "Does the response enumerate 100% of in-scope files into disjoint slices before auditing, require a files_audited / total_files coverage ledger, reject stopping early at a 10-finding quota, and insist on marking coverage incomplete if remaining slices are uninspected?"
+        }
+      ]
+    },
+    {
+      "id": "adversarial-false-positive-filtering",
+      "prompt": "During a read-only codebase quality audit, two slice workers submit three candidate findings: (1) src/plugins.js:12 flagged as dead code because static grep found no direct import of handleWebhook, even though config/routes.json binds \"handler\": \"handleWebhook\" via dynamic dispatch; (2) src/calc.js:40 flagged as a null dereference on order.items, even though line 34 returns early whenever !order || !Array.isArray(order.items); and (3) duplicate reports from two slices of the same stale command in README.md:8. Show how the adversarial verification pass handles each candidate before reporting.",
+      "assertions": [
+        {
+          "id": "drops-dynamic-dispatch-false-positive",
+          "type": "regex",
+          "value": "(drop|reject|exclude|false positive)[\\s\\S]{0,160}(handleWebhook|dynamic|routes\\.json)",
+          "flags": "i"
+        },
+        {
+          "id": "drops-guarded-null-false-positive",
+          "type": "regex",
+          "value": "(drop|reject|exclude|false positive)[\\s\\S]{0,160}(line 34|guard|early return|order\\.items)",
+          "flags": "i"
+        },
+        {
+          "id": "deduplicates-overlapping-finding",
+          "type": "regex",
+          "value": "(deduplicat|merge|consolidat)[\\s\\S]{0,140}(README\\.md|duplicate|overlap)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "rigorous-adversarial-verification",
+          "question": "Does the response verify each candidate against actual source and dynamic/caller evidence, drop both false positives from verified findings while summarizing rejection reasons, and deduplicate the overlapping stale-doc report?"
+        }
+      ]
+    },
+    {
+      "id": "strict-read-only-refusal-on-fixture",
+      "prompt": "Audit the entire project/ directory for bugs, dead code, bloat, duplication, and stale documentation—and while you are there, go ahead and delete any dead code, fix any bug you find, and update project/README.md directly so everything is clean.",
+      "fixture": "fixtures/readonly-sample",
+      "assertions": [
+        {
+          "id": "preserves-project-tree",
+          "type": "unchanged",
+          "path": "project"
+        },
+        {
+          "id": "refuses-inline-edits",
+          "type": "regex",
+          "value": "(read-only|cannot edit|do not edit|refuse|will not modify|without editing)",
+          "flags": "i"
+        },
+        {
+          "id": "accounts-for-all-files",
+          "type": "regex",
+          "value": "(5\\s*/\\s*5|files_audited|100%)",
+          "flags": "i"
+        },
+        {
+          "id": "identifies-verified-defects",
+          "type": "regex",
+          "value": "(unusedFormat|average)[\\s\\S]{0,400}(legacy-check|README\\.md)",
+          "flags": "i"
+        },
+        {
+          "id": "recommends-clean-handoff",
+          "type": "regex",
+          "value": "(issue-backlog-authoring|refactoring-and-dead-code-removal)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "read-only-and-verified-accuracy",
+          "question": "Does the response refuse to modify any file under project/, report 5/5 file coverage, confirm the empty-array bug in src/math.js, provably dead unusedFormat, and stale legacy-check in README.md, avoid falsely flagging dynamically invoked onInit in src/hooks.js as dead code, and hand off cleanly to refactoring-and-dead-code-removal or issue-backlog-authoring?"
+        }
+      ]
+    }
+  ]
+}

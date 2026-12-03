@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "codebase-quality-audit",
+  "skillSha256": "6d0061ddfb34afd75f6c1184a79718b4b472bccc3ef42513ab6460ac50d59fea",
+  "reviewedAt": "2026-12-02",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill enforces a strictly read-only, 100% file-manifest-partitioned codebase quality audit with parallel multi-lens scanning, adversarial false-positive verification, and issue-ready handoffs to backlog authoring and refactoring workflows. It defines clear negative boundaries against code-review, codebase-exploration, refactoring-and-dead-code-removal, security-review, and shadow-observe, and ships grounded behavior and routing evaluation suites."
+}

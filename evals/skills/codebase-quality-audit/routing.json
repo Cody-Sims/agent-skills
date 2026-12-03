@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "name": "codebase-quality-audit-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-full-repo-audit",
+      "split": "training",
+      "prompt": "Run a read-only full-codebase quality audit across every module in this repository to find runtime bugs, dead code, overengineering, monolithic duplication, and stale documentation, and report issue-ready findings without editing files.",
+      "expected": ["codebase-quality-audit"],
+      "excluded": ["code-review", "refactoring-and-dead-code-removal"]
+    },
+    {
+      "id": "training-positive-subsystem-health-audit",
+      "split": "training",
+      "prompt": "Audit the entire billing subsystem tree read-only with 100% file-manifest coverage, parallel slice workers, and adversarial false-positive verification before creating cleanup backlog items.",
+      "expected": ["codebase-quality-audit"],
+      "excluded": ["codebase-exploration", "code-review"]
+    },
+    {
+      "id": "validation-positive-dead-code-and-bloat-audit",
+      "split": "validation",
+      "prompt": "Perform an exhaustive read-only health audit of the whole repository to inventory verified bugs, provable dead code, bloat, duplicated modules, and outdated docs, ensuring zero files are skipped and no code is modified.",
+      "expected": ["codebase-quality-audit"],
+      "excluded": ["refactoring-and-dead-code-removal", "shadow-observe"]
+    },
+    {
+      "id": "validation-positive-parallel-lens-audit",
+      "split": "validation",
+      "prompt": "Partition every in-scope file in this service into disjoint slices for a parallel read-only quality audit, verify each candidate defect adversarially against callers, and hand off severity-ranked issues.",
+      "expected": ["codebase-quality-audit"],
+      "excluded": ["code-review", "security-review"]
+    },
+    {
+      "id": "training-negative-pr-diff-review",
+      "split": "training",
+      "prompt": "Review pull request #412 and its staged diff for regressions, missing tests, and merge readiness.",
+      "expected": ["code-review"],
+      "excluded": ["codebase-quality-audit"]
+    },
+    {
+      "id": "training-negative-unfamiliar-onboarding",
+      "split": "training",
+      "prompt": "I am new to this repository. Map the entry points, directory structure, test commands, and where authentication requests are handled so I know where to make a change.",
+      "expected": ["codebase-exploration"],
+      "excluded": ["codebase-quality-audit"]
+    },
+    {
+      "id": "training-negative-execute-refactoring",
+      "split": "training",
+      "prompt": "Delete the confirmed unused legacy parser modules and extract the shared pagination helper into a common utility while keeping all existing tests green.",
+      "expected": ["refactoring-and-dead-code-removal"],
+      "excluded": ["codebase-quality-audit"]
+    },
+    {
+      "id": "validation-negative-vulnerability-audit",
+      "split": "validation",
+      "prompt": "Run a STRIDE threat model and security audit of our payment API endpoints for SSRF, broken authorization, SQL injection, and secret leakage.",
+      "expected": ["security-review"],
+      "excluded": ["codebase-quality-audit"]
+    },
+    {
+      "id": "validation-negative-shadow-observe",
+      "split": "validation",
+      "prompt": "Scan current component boundaries and dependencies to produce evidence-linked candidate architecture observations for the repository's .shadow graph.",
+      "expected": ["shadow-observe"],
+      "excluded": ["codebase-quality-audit"]
+    }
+  ]
+}
