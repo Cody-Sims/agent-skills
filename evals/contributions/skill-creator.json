@@ -5,12 +5,12 @@
     {
       "type": "specification",
       "reference": "skills/skill-creator/references/session-audit.md",
-      "summary": "Provides original audit guidance grounded in the Agent Skills authoring specification and conflicting primary 2026 instruction-file studies, with explicit evidence and measurement limits."
+      "summary": "Provides original audit, privacy-preserving per-model skill telemetry, and repeated-ask workflow harvesting guidance grounded in the Agent Skills authoring specification, conflicting primary 2026 instruction-file studies, and explicit evidence, sanitization, and measurement limits."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "Explicit read-only audit mode cannot edit, install, publish, or alter authentication. The bounded event projection uses authorized files, finite budgets, context-aware deduplication, private-payload redaction, and separate transport/shell/unknown outcomes without inferring intended test reds. References preserve description bounds, comparisons use the actual target runtime, and delivery gates cover the unpublished range. Parser tests and generic fixtures do not establish matched uplift or completed human approval."
+    "rationale": "Explicit read-only audit mode cannot edit, install, publish, or alter authentication. The bounded raw-event and per-model skill-telemetry helpers enforce authorized explicit inputs, symlink rejection, finite budgets, allowlist-only skill bucketing (__other__), strict model normalization, and private-payload redaction so prompts, paths, session IDs, secrets, and unlisted skills are never emitted. Repeated-ask workflow harvesting stays proposal-only with >=3 distinct-session recurrence, artifact classification, catalog deduplication, strict sanitization before public issues, and validate -> reinstall -> verify receipt post-edit verification. Parser tests and generic fixtures do not establish matched uplift or completed human approval."
   }
 }

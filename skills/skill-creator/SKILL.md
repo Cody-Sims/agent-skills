@@ -3,7 +3,7 @@ name: skill-creator
 description: "Authors, audits, and repairs Agent Skills with clear triggers, concise workflows, progressive disclosure, and valid frontmatter. Use when creating or editing SKILL.md, improving skill efficiency or routing, or fixing skill validation; not for application features or tool-interface design."
 license: MIT
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -78,6 +78,8 @@ and its observed problem. Ask only for missing consequential scope.
   repetitive work, or research-backed workflow optimization.
 - [Event-audit helper](scripts/session-event-audit.mjs): run, rather than read,
   only for authorized raw-log analysis when indexed evidence is insufficient.
+- [Skill-telemetry helper](scripts/session-skill-telemetry.mjs): run, rather
+  than read, for privacy-preserving per-model skill load and resource counts.
 
 ## Output
 
