@@ -11,6 +11,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow prevents false-green tests, weakened assertions, unbounded CPU checks, and unnoticed build churn. Negative controls match the actual target: behavior, CI/configuration, or build purity, rather than requiring irrelevant production mutations. An independent synthetic reset oracle distinguishes a real counter assertion from the original weak test. This requests a safety exception for validation integrity, not model uplift or completed human approval."
+    "rationale": "The workflow prevents false-green tests, weakened assertions, unbounded CPU checks, unnoticed build churn, and accidental deletion of real invariant guards when auditing or pruning slow/redundant tests for CI speed. Negative controls match the actual target: behavior, CI/configuration, build purity, or preserved behavioral coverage before removing or merging tests, rather than requiring irrelevant production mutations. An independent synthetic reset oracle distinguishes a real counter assertion from the original weak test. This requests a safety exception for validation integrity, not model uplift or completed human approval."
   }
 }

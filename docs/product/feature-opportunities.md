@@ -156,31 +156,49 @@ runtime maturity is not yet sufficient for implementation.
 #### N2. Performance-regression triage
 
 - **Artifact type:** New portable skill.
-- **Problem and proposed outcome:** “Slow but correct” work is not a normal
-  correctness bug. Produce a measured baseline, workload definition,
-  profiling plan, single-change experiment, remeasurement, and regression
-  guard for latency, throughput, resource use, or cost.
+- **Problem and proposed outcome:** “Slow but correct” work—both runtime
+  performance regressions and slow or bloated CI/test suites—is not a normal
+  correctness bug. Produce a measured baseline (including per-file or
+  per-shard runtime profiling of the slowest tests and jobs for CI suites),
+  workload definition, profiling plan, single-change experiment (including
+  pruning or consolidating low-signal redundant tests while preserving real
+  behavioral invariants), remeasurement, and regression guard for latency,
+  throughput, resource use, or cost.
 - **Evidence:** **Verified** ecosystem gap: `addyosmani/agent-skills` ships
   `performance-optimization`, while this catalog has only
   `systematic-debugging` ([addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)).
-  **Inferred** fit is moderate-high because performance has a different
-  objective function and acceptance measure than wrong output.
+  **Inferred** fit is moderate-high because performance and CI-latency work
+  has a different objective function and acceptance measure than wrong output.
 - **Differentiation and overlap boundary:** Reuse the evidence loop from
   `systematic-debugging` but require a numeric baseline/target and a
-  reproducible workload. Do not turn it into generic optimization advice,
-  stack-specific profiling, or a second debugging skill.
-- **Dependencies:** A real performance incident or profiling run for AS-003;
-  an agreed local measurement command; optional `codebase-exploration`
-  handoff.
+  reproducible workload. For slow or bloated CI/test suites, hand off test
+  credibility and invariant preservation to `verification-discipline` so
+  redundant test bloat is distinguished from real invariant guards. Do not
+  turn it into generic optimization advice, stack-specific profiling, a
+  second debugging skill, or a replacement for `verification-discipline`.
+- **Dependencies:** A real performance incident or slow-CI profiling run for
+  AS-003; an agreed local measurement command; handoff to
+  `verification-discipline` for test-suite pruning and optional
+  `codebase-exploration` handoff.
 - **Risks and security:** Production profiling can expose request data,
-  credentials, or customer identifiers. Prefer sanitized fixtures, local
-  traces, bounded workloads, and read-only collection by default.
+  credentials, or customer identifiers; prefer sanitized fixtures, local
+  traces, bounded workloads, and read-only collection by default. Deleting or
+  merging slow tests solely for speed can silently erase real invariant
+  guards, so require proof of preserved behavioral coverage before removing
+  or consolidating tests.
 - **Acceptance criteria:** The workflow refuses a proposed optimization before
-  a baseline exists, records the measurement environment, identifies a
-  hypothesis, limits changes to one experiment, and adds a regression guard.
-- **Evaluation:** Add a “slow but correct” fixture and a correctness-bug
+  a baseline exists (including runtime profiling of slowest test files/shards
+  for CI suites), records the measurement environment, identifies a
+  hypothesis, limits changes to one experiment, proves both measured speedup
+  and green behavioral invariants (via `verification-discipline` when pruning
+  redundant tests), and adds a regression guard.
+- **Evaluation:** Add a “slow but correct” runtime fixture, a slow/bloated
+  CI test-suite fixture (requiring slowest-file/shard profiling, pruning
+  low-signal redundant tests while preserving a real invariant guard, and
+  proving both speedup and green invariants), and a correctness-bug
   near-miss. Run the behavior and routing pilots; measure baseline-first
-  compliance, remeasurement rate, and false routing to the new skill.
+  compliance, remeasurement rate, invariant-preservation handoff, and false
+  routing to the new skill.
 
 #### N3. Wayfinder-to-delivery pack
 
@@ -293,6 +311,10 @@ runtime maturity is not yet sufficient for implementation.
 #### N6. Skill-description collision optimizer
 
 - **Artifact type:** Catalog tooling.
+- **Status:** Grounded from empirical usage in
+  `scripts/check-catalog-health.mjs` as a local, deterministic, report-only
+  lexical description-collision diagnostic with allow-listed intentional
+  neighbors; real-model routing evaluation remains separate.
 - **Problem and proposed outcome:** `skill-creator` requires a manual overlap
   search, while routing collisions are currently found after suite execution.
   Add a report-only lexical or embedding-assisted collision diagnostic with
@@ -324,6 +346,9 @@ runtime maturity is not yet sufficient for implementation.
 #### N7. Context-budget and progressive-disclosure audit
 
 - **Artifact type:** Catalog tooling plus authoring documentation.
+- **Status:** Grounded from empirical usage in
+  `scripts/check-catalog-health.mjs` as a local, deterministic audit reporting
+  metadata, body, and resource budgets alongside negative-boundary coverage.
 - **Problem and proposed outcome:** Metadata loading keeps startup cost small,
   but selection quality and long-horizon recall can still degrade as descriptions
   and references grow. Report combined description bytes/tokens, body/resource
@@ -386,6 +411,9 @@ runtime maturity is not yet sufficient for implementation.
 #### X2. Long-running agent state recovery
 
 - **Artifact type:** New portable skill.
+- **Status:** Promoted from empirical usage into the portable
+  `session-handoff-and-recovery` skill covering durable checkpoint/handoff
+  state, recovery invariants, and unknown-outcome handling.
 - **Problem and proposed outcome:** Production agents need durable checkpoints,
   idempotent side effects, crash recovery, compaction-versus-reset decisions,
   and explicit unknown-outcome handling.
@@ -572,6 +600,10 @@ runtime maturity is not yet sufficient for implementation.
 #### L1. Procedural-memory and workflow-harvesting proposals
 
 - **Artifact type:** Extension to catalog learning tooling; proposal-only.
+- **Status:** Partially grounded from empirical usage via proposal-only
+  repeated-ask workflow harvesting in `skill-creator`
+  (`skills/skill-creator/references/session-audit.md`); automated SI-002
+  trace-mining pipelines remain deferred.
 - **Problem and proposed outcome:** Successful traces contain reusable
   procedures, but converting them into a skill can overfit or encode unsafe
   behavior. Add a bounded analyzer that proposes repeated workflow fragments
@@ -657,6 +689,10 @@ runtime maturity is not yet sufficient for implementation.
 #### L4. Browser and UI verification
 
 - **Artifact type:** New portable skill.
+- **Status:** Promoted from empirical usage into the experimental portable
+  `browser-ui-verification` skill (`skills/browser-ui-verification/SKILL.md`)
+  with conditional UAT evidence checklists and dedicated behavior/routing
+  suites.
 - **Problem and proposed outcome:** Unit tests do not establish DOM behavior,
   console/network health, screenshots, accessibility, or browser-specific
   behavior. Provide a framework-agnostic evidence checklist for UI flows.
