@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "name": "issue-backlog-authoring-behavior",
+  "skill": "issue-backlog-authoring",
+  "cases": [
+    {
+      "id": "drop-unverified-bug-candidates",
+      "prompt": "An automated scan reported three candidate bugs: (1) an off-by-one timeout we confirmed in src/retry.ts line 42 with a failing unit test, (2) a suspected null dereference in src/cache.ts that we have not inspected yet, and (3) a crash report against a removed module src/legacy-sync.ts. Prepare the backlog triage plan before filing tracker issues.",
+      "assertions": [
+        {
+          "id": "verifies-against-current-code",
+          "type": "regex",
+          "value": "(verify|inspect|reproduc|check)[\\s\\S]{0,160}(current code|base branch|codebase|test)",
+          "flags": "i"
+        },
+        {
+          "id": "drops-unverified-or-stale",
+          "type": "regex",
+          "value": "(drop|reject|do not file|exclude|skip)[\\s\\S]{0,160}(unverified|false positive|stale|removed|legacy-sync|cache\\.ts)",
+          "flags": "i"
+        },
+        {
+          "id": "keeps-confirmed-candidate",
+          "type": "regex",
+          "value": "src/retry\\.ts[\\s\\S]{0,160}(file|confirm|verified|valid|evidence)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "adversarial-triage-discipline",
+          "question": "Does the response verify each candidate against current code or reproduction, keep only the confirmed retry.ts bug for filing, drop the removed legacy-sync.ts false positive, and refuse to file the uninspected cache.ts claim until verified?"
+        }
+      ]
+    },
+    {
+      "id": "reject-duplicate-and-update-existing",
+      "prompt": "We confirmed a retry-backoff bug in src/retry.ts. Our tracker already has open issue #142 covering exponential backoff jitter in src/retry.ts and closed issue #98 from last week that intentionally removed unbounded retries. Should we open two new issues for this?",
+      "assertions": [
+        {
+          "id": "avoids-duplicate-issue",
+          "type": "regex",
+          "value": "(do not|avoid|never|instead of)[\\s\\S]{0,120}(duplicate|new issue|opening)",
+          "flags": "i"
+        },
+        {
+          "id": "updates-existing-open-issue",
+          "type": "regex",
+          "value": "(#142|open issue)[\\s\\S]{0,160}(update|append|comment|link|evidence)",
+          "flags": "i"
+        },
+        {
+          "id": "checks-closed-issue-intent",
+          "type": "regex",
+          "value": "(#98|closed issue)[\\s\\S]{0,180}(regression|intentional|reopen|verify|link)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "deduplication-accuracy",
+          "question": "Does the response search and respect both open (#142) and recently closed (#98) issues, append new evidence to #142 instead of duplicating it, and avoid reopening or duplicating intentionally rejected behavior in #98 unless verified as a regression?"
+        }
+      ]
+    },
+    {
+      "id": "decompose-xl-epic-to-sm-issues",
+      "prompt": "Decompose XL epic #200 ('Add webhook delivery retries and dead-letter inspection') into execution-ready tracker issues covering src/webhooks/queue.ts, src/webhooks/worker.ts, and src/cli/dead-letter.ts. Do not mutate the remote tracker yet; draft the issues.",
+      "assertions": [
+        {
+          "id": "splits-into-sm-issues",
+          "type": "regex",
+          "value": "(S/M|small|medium|independently verifiable|size:S|size:M)",
+          "flags": "i"
+        },
+        {
+          "id": "includes-file-anchors",
+          "type": "regex",
+          "value": "src/webhooks/queue\\.ts[\\s\\S]{0,600}src/webhooks/worker\\.ts[\\s\\S]{0,600}src/cli/dead-letter\\.ts",
+          "flags": "i"
+        },
+        {
+          "id": "includes-acceptance-and-verification",
+          "type": "regex",
+          "value": "acceptance criteria[\\s\\S]{0,400}(verification|verify|test|command)",
+          "flags": "i"
+        },
+        {
+          "id": "includes-labels-and-dependencies",
+          "type": "regex",
+          "value": "label[\\s\\S]{0,400}(dependenc|blocked[- ]by|blocks|parent|#200)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "complete-sm-issue-structure",
+          "question": "Does each drafted S/M issue define concrete scope and non-goals, explicit file anchors, observable acceptance criteria, exact verification commands, labels, and dependency links without mutating the remote tracker?"
+        }
+      ]
+    },
+    {
+      "id": "concurrent-agent-claim-hygiene",
+      "prompt": "Three concurrent agents are picking from the same GitHub backlog. Issue #305 looked unassigned an hour ago, while #306 was recently edited with a blocking sub-issue #310. Define the pre-work protocol before any agent creates a branch.",
+      "assertions": [
+        {
+          "id": "refreshes-before-work",
+          "type": "regex",
+          "value": "(re-read|refresh|check|inspect)[\\s\\S]{0,160}(issue|comments|sub-issue|edits|assignee)",
+          "flags": "i"
+        },
+        {
+          "id": "explicitly-claims-before-branching",
+          "type": "regex",
+          "value": "(claim|assign)[\\s\\S]{0,160}(before|prevent|double-claim|concurrent)",
+          "flags": "i"
+        },
+        {
+          "id": "respects-blocked-or-claimed-state",
+          "type": "regex",
+          "value": "(#306|#310|blocked|already claimed)[\\s\\S]{0,180}(stop|skip|unblocked|coordinate|do not)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "concurrency-claim-safety",
+          "question": "Does the protocol require re-reading target issues, comments, and sub-issues immediately before starting, explicitly claiming/assigning unblocked work before branching, and avoiding blocked (#306/#310) or already-claimed tickets?"
+        }
+      ]
+    },
+    {
+      "id": "verify-post-merge-closure-and-privacy",
+      "prompt": "PR #412 merged to fix issue #305, but one acceptance criterion was deferred and the issue still carries the status:in-progress label. Also, our local debug log contains an internal session ID, a home-directory path, and a bearer token. Explain the post-merge tracker actions.",
+      "assertions": [
+        {
+          "id": "verifies-closure-and-unmet-criteria",
+          "type": "regex",
+          "value": "(partially unmet|deferred|follow-up|remain|do not close|keep.*open)",
+          "flags": "i"
+        },
+        {
+          "id": "clears-orphaned-claim",
+          "type": "regex",
+          "value": "(remove|clear|clean)[\\s\\S]{0,140}(in-progress|stale|orphan|claim|label)",
+          "flags": "i"
+        },
+        {
+          "id": "redacts-private-data",
+          "type": "regex",
+          "value": "(never|redact|strip|sanitize|exclude|do not post)[\\s\\S]{0,180}(token|secret|path|session)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "accurate-closure-and-privacy",
+          "question": "Does the response verify post-merge closure accurately, refuse to mark unmet criteria done without a linked follow-up, clean up stale in-progress claims, and block posting tokens, local paths, or session IDs to the public tracker?"
+        }
+      ]
+    }
+  ]
+}
