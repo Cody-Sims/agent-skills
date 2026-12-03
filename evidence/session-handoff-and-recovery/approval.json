@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "session-handoff-and-recovery",
+  "skillSha256": "6a469a35759d41e4599bb37500295f2b51ffe279e59f7536d289dd3abeecdccc",
+  "reviewedAt": "2026-12-02",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill defines a portable cross-session resume, live-state reconciliation, sibling-agent conflict prevention, and fail-closed external-outcome recovery workflow with a compact durable handoff template (assets/handoff-template.md). It cleanly separates cross-session handoff and recovery from formal Wayfinder decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), routine Git workflows (git-and-pr-workflow), and approved-spec decomposition (planning-and-task-breakdown), with focused behavior and routing evaluation suites."
+}

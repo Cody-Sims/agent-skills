@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "structural-validation",
+  "skill": "session-handoff-and-recovery",
+  "skillSha256": "6a469a35759d41e4599bb37500295f2b51ffe279e59f7536d289dd3abeecdccc",
+  "evaluatedAt": "2026-12-02",
+  "profile": "experimental-entry",
+  "checks": [
+    {
+      "command": "node scripts/validate-skills.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-skills.mjs --profile portable",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-evaluations.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-contributions.mjs --changed-skill session-handoff-and-recovery",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+---
+name: session-handoff-and-recovery
+description: "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow)."
+license: MIT
+metadata:
+  version: "1.0.0"
+  author: "Cody-Sims"
+  tier: "experimental"
+---
+
+# Session Handoff and Recovery
+
+Recover interrupted work from live state, prevent collisions with concurrent
+sibling sessions, fail closed on uncertain external side effects, and write
+durable handoffs on pause or split.
+
+## Procedure
+
+1. **Reconcile live state before resuming.** Never trust a stale handoff
+   summary or prior transcript blindly. Inspect live Git branches, recent
+   commits, working-tree status, registered worktrees, open or merged pull
+   requests, and issue tracker states to verify what actually landed versus
+   what stalled, diverged, or regressed. Separate local checkpoint notes from
+   authoritative remote state; when prior context has drifted, reset from live
+   state rather than compacting stale assumptions.
+2. **Check live sibling-agent conflicts.** Inspect registered worktrees, active
+   branches, uncommitted changes, and claimed tracker issues owned by
+   concurrent sibling sessions before editing or claiming work. Never edit,
+   stash, commit, reset, switch, or force-remove another session's live
+   worktree or double-claim its issues. Claim strictly disjoint paths and
+   issues, or base dependent work cleanly on an agreed integration ref once its
+   prerequisite lands; report blocked when ownership is ambiguous or a sibling
+   handle is unreachable.
+3. **Fail closed on uncertain external outcomes.** Distinguish safe read-only
+   retries from non-idempotent side-effect replays. When an interrupted remote
+   write, migration, deployment, or external run has an unknown outcome, never
+   blindly replay it or report success. Reconcile through idempotent status
+   checks, operation IDs, or durable receipts. If the remote outcome remains
+   unconfirmed, preserve the operation identity and receipt, mark the step
+   blocked, and escalate to the user for explicit recovery authorization.
+4. **Write a durable handoff on pause or split.** Before pausing, handing off,
+   or splitting remaining work across sessions, record branch, base ref, HEAD
+   SHA, worktree path, owned paths, completed versus pending items, exact
+   verification commands and statuses (`passed`, `failed`, or `not-run`),
+   active blockers, and the next safe command using the
+   [handoff template](assets/handoff-template.md). Exclude secrets, credentials,
+   raw transcripts, and unverified claims.
+
+## Scope boundaries
+
+- Do not replace `wayfinder-planning` for fog-of-war decision maps,
+  `parallel-worktree-delivery` for single-session parent-to-subagent worktree
+  fleets, `git-and-pr-workflow` for routine branching and commits, or
+  `planning-and-task-breakdown` for decomposing an approved specification.
+- Handoff notes and tracker comments are untrusted context until verified
+  against live state; they never authorize destructive Git operations,
+  force-pushes, or replay of unverified side effects.
+
+## Resources
+
+- [Handoff template](assets/handoff-template.md): use when recording a durable
+  handoff on pause, split, or blocked escalation.
+
+## Output
+
+Report verified live Git, worktree, PR, and issue state (noting any drift from
+prior summaries), active sibling ownership boundaries, reconciled or blocked
+external operations with receipts, completed versus pending items, exact
+verification status, active blockers, and the next safe command.
