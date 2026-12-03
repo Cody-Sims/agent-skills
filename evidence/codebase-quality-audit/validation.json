@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "structural-validation",
+  "skill": "codebase-quality-audit",
+  "skillSha256": "6d0061ddfb34afd75f6c1184a79718b4b472bccc3ef42513ab6460ac50d59fea",
+  "evaluatedAt": "2026-12-02",
+  "profile": "experimental-entry",
+  "checks": [
+    {
+      "command": "node scripts/validate-skills.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-skills.mjs --profile portable",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-evaluations.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-contributions.mjs --changed-skill codebase-quality-audit",
+      "status": "passed"
+    }
+  ]
+}

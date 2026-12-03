@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "skill": "codebase-quality-audit",
+  "expertiseSources": [
+    {
+      "type": "specification",
+      "reference": "skills/codebase-quality-audit/references/audit-rubric.md",
+      "summary": "Defines the 100% file-manifest coverage ledger contract, disjoint parallel slice partitioning, five-lens quality criteria, adversarial false-positive verification checklist, and severity/effort handoff rubric."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow enforces a strict read-only audit boundary that prevents unauthorized repository edits, requires 100% in-scope file-manifest coverage accounting to prevent silent partial-sampling blind spots, and mandates adversarial verification against actual source and callers to prevent false-positive dead-code deletions or speculative bug reports. This requests a safety exception for experimental entry rather than measured uplift; baseline comparison evidence remains required before promotion."
+  }
+}
