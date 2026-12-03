@@ -3,7 +3,7 @@ name: verification-discipline
 description: "Audits and hardens existing tests and CI gates against vacuous assertions, copied production logic, unbounded checks, unenforced invariants, and dirty builds. Use when investigating suspicious green tests, repairing test credibility, or enforcing validation; not for ordinary test-first features or routine completion checks."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -37,7 +37,13 @@ skip cases, or copy production logic to obtain green; failures are findings.
    work. Read
    [invariant and gate patterns](references/invariant-and-gate-patterns.md) for CI
    enforcement, timeouts, report-only adoption, or build purity.
-5. **Verify and stop.** Run the focused proof, then the relevant full gate on final
+5. **Preserve invariants when pruning slow tests.** When auditing or pruning
+   slow or bloated suites for CI speed, separate redundant test bloat from real
+   invariant guards. Before removing or merging a test, prove via Step 3 that
+   remaining checks still fail when the protected invariant breaks; never drop
+   unique behavioral coverage solely to cut runtime. Broad runtime profiling
+   and latency triage stay outside this skill.
+6. **Verify and stop.** Run the focused proof, then the relevant full gate on final
    state, not repeated unchanged gates. Return behavior, commands/results,
    mutation/red-green evidence, exposed bugs, timeout/report-only changes, and
    build cleanliness relative to baseline. Mark unrun/failed checks blocked;
