@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "browser-ui-verification",
+  "skillSha256": "8d452764b7d622ab2d98f765201d6f58093e3e3483ec1ea50a8228615e22aa41",
+  "reviewedAt": "2026-12-02",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill defines a framework-agnostic live browser and visual UAT workflow with explicit frontend and backend readiness checks, fail-closed handling when browser tooling or services are unavailable, desktop and mobile viewport overflow sweeps, console/network/accessibility telemetry capture, mandatory multimodal screenshot inspection, synthetic-account and isolated-context hygiene, and scratch-artifact cleanup. Progressive disclosure links references/uat-checklist.md conditionally, and behavior and routing suites separate live UI verification from general CLI completion checks, test-first implementation, debugging, and UI prototype exploration."
+}
