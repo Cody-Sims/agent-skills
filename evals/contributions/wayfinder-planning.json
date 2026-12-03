@@ -21,6 +21,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow prevents timezone-dependent lease authorization, cross-map leakage, unrecoverable pending actions, duplicate effects, unverified release, revision overflow, amplified traces, conflicting claims, malformed blocker graphs, and stale or partial synchronization. Mutable tracker content cannot authorize implementation, destructive actions, or privilege escalation. The source change adds reference navigation only; an interrupted-effect fixture does not establish real adapter recovery. This requests a safety exception; matched efficacy and current human approval remain unverified."
+    "rationale": "The workflow prevents timezone-dependent lease authorization, cross-map leakage, unrecoverable pending actions, duplicate effects, unverified release, revision overflow, amplified traces, conflicting claims, malformed blocker graphs, and stale or partial synchronization. Mutable tracker content cannot authorize implementation, destructive actions, or privilege escalation. Version 2.2.1 front-loads natural user-intent trigger vocabulary in the description without changing the autonomy or recovery contracts; an interrupted-effect fixture does not establish real adapter recovery. This requests a safety exception; matched efficacy and current human approval remain unverified."
   }
 }

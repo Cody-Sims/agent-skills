@@ -1,9 +1,9 @@
 ---
 name: wayfinder-planning
-description: "Navigates Wayfinder decision maps, fog of war, and frontier tickets with bounded, claim-first autonomous loops. Use when charting, resuming, or replanning multi-session uncertainty; not for static specifications, approved-spec task breakdown, agent execution, Git/PR delivery, or durable architecture recording."
+description: "Charts and resolves multi-session open questions, unknowns, research spikes, and decision maps (Wayfinder fog of war and frontier tickets). Use when an initiative is too ambiguous for a spec and needs bounded discovery across sessions; not for static specs, approved-spec task breakdown, coding, Git/PR delivery, or .shadow records."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   author: "Cody-Sims and contributors"
   tier: "experimental"
 ---

@@ -1574,10 +1574,13 @@
         "autonomous",
         "bounded",
         "decision-map",
+        "discovery",
         "fog-of-war",
         "frontier",
+        "open-questions",
         "resume",
         "sequential",
+        "spikes",
         "uncertainty"
       ],
       "inputs": [
@@ -1642,6 +1645,7 @@
       ],
       "conflictingSkills": [],
       "examplePrompts": [
+        "This initiative is too ambiguous for a spec yet—chart the open questions and research spikes we need to resolve across sessions before writing requirements.",
         "Chart this ambiguous multi-session effort as a Wayfinder map with fog of war and frontier decision tickets.",
         "Resume this Wayfinder map autonomously, resolve safe frontier work with a single live claim at a time, verify each atomic synchronization, preserve budgets and reserves, and stop only for substantive conditions.",
         "Replan this Wayfinder map after the latest decision and hand the cleared map to requirements-and-spec-writing."

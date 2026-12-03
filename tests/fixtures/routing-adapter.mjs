@@ -36,7 +36,7 @@ if (/current version of this external API|primary documentation.*authoritative U
 if (/existing CLI, direct MCP tools|agent integration.*CLI.*code-execution adapter|MCP setup exposes.*tools.*agent-facing interface|Benchmark direct MCP calls.*code-over-MCP|agent-facing wrapper.*SDK/i.test(request.prompt)) {
   selectedSkills = ['agent-tool-interface-design'];
 }
-if (/Wayfinder.*decision map|claim one.*frontier.*decision/i.test(request.prompt)) {
+if (/Wayfinder.*decision map|claim one.*frontier.*decision|too ambiguous for a spec.*open questions|open (?:design )?questions and research spikes.*across sessions/i.test(request.prompt)) {
   selectedSkills = ['wayfinder-planning'];
 }
 if (/pull request|staged patch/i.test(request.prompt)) selectedSkills = ['code-review'];

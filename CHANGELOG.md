@@ -56,6 +56,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Improve `wayfinder-planning` (`2.2.1`) routing description to front-load
+  user-intent vocabulary (multi-session open questions, unknowns, and research
+  spikes before writing a spec) while retaining Wayfinder/fog-of-war/frontier
+  terms and negative boundaries; add non-jargon positive and near-miss routing
+  cases to `evals/routing.json` and `evals/skills/wayfinder-planning/routing.json`.
+- Update `skill-creator` (`1.4.1`) to emphasize intent-first, non-jargon
+  descriptions, Level 1 catalog budget awareness, and non-jargon routing prompts,
+  and sync `DEFAULT_CANONICAL_SKILLS` in
+  `skills/skill-creator/scripts/session-skill-telemetry.mjs` to all 30 canonical
+  skills.
 - Harden `web-research-and-verification` (`1.2.0`, #6) with parallel search
   budgeting/backoff, non-retry open-access fallbacks for HTTP 403/406
   publishers, and an explicit pre-corroboration trigger for

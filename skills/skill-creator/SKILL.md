@@ -3,7 +3,7 @@ name: skill-creator
 description: "Authors, audits, and repairs Agent Skills with clear triggers, concise workflows, progressive disclosure, and valid frontmatter. Use when creating or editing SKILL.md, improving skill efficiency or routing, or fixing skill validation; not for application features or tool-interface design."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -36,13 +36,17 @@ and its observed problem. Ask only for missing consequential scope.
 2. Define capability, activating requests, inputs, stop condition, and output.
    Check catalog descriptions for overlap; extend an existing capability or make
    neighboring boundaries explicit. Read full neighbors only when needed.
-3. For a new or changed description, add at least three positive prompts and two
-   near-misses. Tighten false-positive triggers; add missing user vocabulary for
-   false negatives without broadening the capability.
-4. Front-load concrete trigger words in a concise third-person description with
-   an explicit "Use when" clause. Put routing signals here, not only in the body.
-   Keep explicit procedural steps for GPT-based agents; remove repeated rationale
-   and ceremony, not safety rules, acceptance criteria, or escalation conditions.
+3. For a new or changed description, add at least three positive prompts
+   (including natural user phrasing that does not name the skill or internal
+   jargon) and two near-misses. Tighten false-positive triggers; add missing
+   user vocabulary for false negatives without broadening the capability.
+4. Front-load user intent and concrete trigger words—not internal mechanics or
+   framework jargon—in a concise third-person description with an explicit
+   "Use when" clause and negative boundary so hosts match reliably even when
+   tight Level 1 catalog budgets shorten listings. Put routing signals here,
+   not only in the body. Keep explicit procedural steps for GPT-based agents;
+   remove repeated rationale and ceremony, not safety rules, acceptance
+   criteria, or escalation conditions.
 5. Keep the core workflow under 500 lines and roughly 5,000 tokens. Include only
    needed actions and clear stop/output contracts. Link conditional detail in
    `references/` directly from the skill; read it only for its stated condition.

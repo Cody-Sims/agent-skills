@@ -127,7 +127,7 @@ command surface.
 | `verification-before-completion` | Requires fresh command evidence before any claim that work is done, fixed, passing, or ready. |
 | `verification-discipline` | Hardens tests and CI so green results are meaningful through red-green proof, independent assertions, bounded expensive checks, report-only adoption, and build-purity checks. |
 | `visual-html-briefing` | Generates scannable, offline-safe single-file HTML briefings with inline CSS/SVG, secret redaction, clean output-path hygiene, verification results, and open decisions for 1-2 minute human review. |
-| `wayfinder-planning` | Navigates Wayfinder decision maps, fog of war, and frontier tickets through bounded autonomous decision loops that resolve frontier work one claim at a time, verify each atomic synchronization, and continue within budgets and substantive stop conditions. |
+| `wayfinder-planning` | Charts and resolves multi-session open questions, unknowns, research spikes, and Wayfinder decision maps through bounded autonomous loops that resolve frontier work one claim at a time, verify each atomic synchronization, and hand off cleanly to specs. |
 | `web-research-and-verification` | Answers questions that depend on current external information by detecting the version in use, preferring authoritative sources, corroborating, and citing URLs. |
 
 ## Session-event audit

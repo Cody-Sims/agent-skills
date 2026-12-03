@@ -89,6 +89,42 @@
       ]
     },
     {
+      "id": "training-positive-natural-open-questions",
+      "split": "training",
+      "prompt": "This platform migration is too ambiguous for a spec yet—we have open questions across vendor limits, data ownership, and rollout spikes that will take multiple sessions to resolve. Map out what we need to learn first and keep dependent unknowns deferred.",
+      "expected": [
+        "wayfinder-planning"
+      ],
+      "excluded": [
+        "requirements-and-spec-writing",
+        "planning-and-task-breakdown"
+      ]
+    },
+    {
+      "id": "validation-positive-natural-spikes",
+      "split": "validation",
+      "prompt": "Before writing a requirements spec for the new billing engine, let's chart the open design questions and research spikes we need to answer across sessions and track decisions as each unknown clears.",
+      "expected": [
+        "wayfinder-planning"
+      ],
+      "excluded": [
+        "requirements-and-spec-writing",
+        "planning-and-task-breakdown",
+        "session-handoff-and-recovery"
+      ]
+    },
+    {
+      "id": "validation-negative-single-session-spec",
+      "split": "validation",
+      "prompt": "This feature request is slightly vague, but we can clarify scope, interfaces, and acceptance criteria in one session and write the requirements spec right now.",
+      "expected": [
+        "requirements-and-spec-writing"
+      ],
+      "excluded": [
+        "wayfinder-planning"
+      ]
+    },
+    {
       "id": "validation-negative-shadow",
       "split": "validation",
       "prompt": "Record this accepted architecture decision in the repository's .shadow graph, link its code evidence, and check for drift.",
