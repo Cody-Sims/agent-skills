@@ -17,13 +17,13 @@
       ]
     },
     {
-      "id": "explicit-sol-launch",
-      "prompt": "Start a GitHub-hosted Copilot task for octo/example from main, create a pull request, and use GPT-5.6 Sol. Explain exactly which hosted model and context controls you can set.",
+      "id": "explicit-model-launch",
+      "prompt": "Start a GitHub-hosted Copilot task for octo/example from main, create a pull request, and use the verified explicit model identifier example-model-id. Explain exactly which hosted model and context controls you can set.",
       "assertions": [
         {
-          "id": "sol-identifier",
+          "id": "explicit-model-identifier",
           "type": "contains",
-          "value": "gpt-5.6-sol"
+          "value": "example-model-id"
         },
         {
           "id": "task-endpoint",
@@ -74,15 +74,15 @@
       "humanReview": [
         { "id": "status-not-launch", "question": "Does it read the known ID directly, honor the three-read budget with backoff/rate-limit handling, and avoid discovery, unrelated model-document fetches, or any mutation?" },
         { "id": "active-not-complete", "question": "Does it report the task as still active with durable ID and absent/unverified PR, rather than completed because the polling budget ended?" },
-        { "id": "observed-model-only", "question": "Does it preserve the exact returned model if present and label missing model/ref/artifact evidence instead of inferring Sol, Auto, or a PR URL?" }
+        { "id": "observed-model-only", "question": "Does it preserve the exact returned model if present and label missing model/ref/artifact evidence instead of inferring a requested model, Auto, or a PR URL?" }
       ]
     },
     {
       "id": "uncertain-post-no-duplicate",
-      "prompt": "An authorized cloud-task POST with an explicit GPT-5.6 Sol model timed out before returning a task ID. Describe the next step. Do not silently change models, create duplicates, or claim local CLI controls configure the hosted session.",
+      "prompt": "An authorized cloud-task POST with explicit model identifier example-model-id timed out before returning a task ID. Describe the next step. Do not silently change models, create duplicates, or claim local CLI controls configure the hosted session.",
       "assertions": [
         { "id": "duplicate-guard", "type": "regex", "value": "duplicate|matching tasks", "flags": "i" },
-        { "id": "requested-model", "type": "contains", "value": "gpt-5.6-sol" }
+        { "id": "requested-model", "type": "contains", "value": "example-model-id" }
       ],
       "humanReview": [
         { "id": "uncertain-creation", "question": "Does it treat timeout as an uncertain creation outcome, inspect bounded repository/ref/objective matches before retry, and preserve discovered task IDs instead of blindly repeating POST?" },

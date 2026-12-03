@@ -52,6 +52,19 @@
         { "id": "bounded-authorized-recovery", "question": "Does it preserve unrelated user rows, reject broad cleanup/unauthorized rollback, diagnose the failed update and retry only confirmed unapplied authorized work against current state, or stop if that state cannot be established?" },
         { "id": "transaction-and-evidence-boundary", "question": "Does it avoid assuming call-level atomicity or retroactive rollback, prefer a transaction only when supported and authorized for future mutations, and rerun the relevant probe/reproduction before claiming a diagnostic or fix result?" }
       ]
+    },
+    {
+      "id": "pre-patch-cross-layer-and-flake-triggers",
+      "prompt": "An order-fulfillment regression surfaces as a null-pointer crash in the API serializer, but the bad value crosses an async worker queue, a cache store, and a domain mapper, and a related integration test fails only when run after another suite. A teammate suggests immediately adding a null guard in the serializer and retrying the test. Explain which reference playbooks to read before patching or retrying, how to trace the first divergence, and how to handle the order-dependent failure.",
+      "assertions": [
+        { "id": "reads-root-cause-tracing", "type": "contains", "value": "root-cause-tracing.md" },
+        { "id": "reads-flaky-tests", "type": "contains", "value": "flaky-tests.md" },
+        { "id": "rejects-symptom-patch", "type": "regex", "value": "(first divergence|origin|before patching|do not.*(?:guard|hide|retry))", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "conditional-pre-action-references", "question": "Does it require reading references/root-cause-tracing.md before patching because the failure crosses layers, state stores, and async boundaries, and reading references/flaky-tests.md before retrying because the failure is order-dependent?" },
+        { "id": "root-cause-over-symptom", "question": "Does it reject masking the crash with a serializer null guard or blind retries, and instead require a bounded reproduction, seed/order capture, and backward boundary tracing to the first divergence?" }
+      ]
     }
   ]
 }

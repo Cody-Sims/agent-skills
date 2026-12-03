@@ -1,9 +1,9 @@
 ---
 name: copilot-cloud-agent
-description: "Launches and monitors GitHub-hosted Copilot tasks with explicit models and durable task/PR IDs. Use when starting cloud agents, assigning issues to hosted Copilot, selecting GPT-5.6 Sol, or checking cloud-task status; not for local CLI subagents or Git worktree fleets."
+description: "Launches and monitors GitHub-hosted Copilot tasks with explicit models and durable task/PR IDs. Use when starting cloud agents, assigning issues to hosted Copilot, configuring explicit model selection, or checking cloud-task status; not for local CLI subagents or Git worktree fleets."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -17,7 +17,7 @@ requests authorize no launch, assignment, resumption, cancellation, or merge.
 
 1. Record repository/action, known IDs, base/head refs, bounded prompt, PR choice,
    and requested model. Confirm hosted scope and plan/organization policy.
-   Omitted model means Auto, not a specific GPT choice.
+   Omitted model means Auto, not an explicit model choice.
    If a hard execution-time or spend ceiling is required, verify enforceable
    hosted support before launch; otherwise report blocked and seek a decision.
 2. **Status only:** read known IDs directly for state/model/refs/artifacts.
@@ -32,9 +32,10 @@ requests authorize no launch, assignment, resumption, cancellation, or merge.
    documented `base_ref`, `head_ref`, `model`, `custom_agent`, `create_pull_request`.
    Prefer authenticated `gh api`; never expose credentials. Issue workflows use
    the documented assignment API/model field, not a model-dropping helper.
-5. Send the requested model explicitly, e.g. `model: "gpt-5.6-sol"` when available.
-   Surface validation/policy failures; never silently fall back. After uncertain
-   POST outcomes inspect matching tasks before retry; avoid duplicate creation.
+5. Send the requested model identifier explicitly in `model` after verifying
+   availability. Surface validation/policy failures; never silently fall back.
+   After uncertain POST outcomes inspect matching tasks before retry; avoid
+   duplicate creation.
 6. Record task ID/repository URL immediately and read back state/model/refs/artifacts.
    Preserve exact provider-prefixed model values; report missing fields/mismatches.
    Verify PR existence before reporting its URL.
@@ -53,8 +54,8 @@ requests authorize no launch, assignment, resumption, cancellation, or merge.
 - The API snapshot documents `model`; it does not currently document `effort`,
   `reasoning_effort`, `context`, `context_window`, or token-window fields. Recheck
   current sources when answering control questions; never invent fields/CLI flags.
-- Local CLI controls do not configure hosted tasks. Sol selection guarantees
-  neither effort, long-context mode, nor exact 1M allocation.
+- Local CLI controls do not configure hosted tasks. Explicit model selection
+  guarantees neither effort, long-context mode, nor exact context allocation.
 
 ## Output
 

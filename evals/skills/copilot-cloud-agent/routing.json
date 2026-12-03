@@ -6,7 +6,7 @@
     {
       "id": "training-positive",
       "split": "training",
-      "prompt": "Launch a GitHub Copilot cloud agent on this repository with GPT-5.6 Sol and return the hosted task URL.",
+      "prompt": "Launch a GitHub Copilot cloud agent on this repository with an explicit model identifier and return the hosted task URL.",
       "expected": [
         "copilot-cloud-agent"
       ],
@@ -22,9 +22,21 @@
       "excluded": []
     },
     {
+      "id": "training-embedded-cloud-launch",
+      "split": "training",
+      "prompt": "Kick off a hosted Copilot coding-agent task on org/service from main with explicit model selection so it opens a PR while other local work continues.",
+      "expected": [
+        "copilot-cloud-agent"
+      ],
+      "excluded": [
+        "parallel-worktree-delivery",
+        "git-and-pr-workflow"
+      ]
+    },
+    {
       "id": "validation-positive",
       "split": "validation",
-      "prompt": "Check whether our active cloud-agent task actually used Sol or Auto and report its PR artifact.",
+      "prompt": "Check whether our active cloud-agent task actually used the requested explicit model or Auto and report its PR artifact.",
       "expected": [
         "copilot-cloud-agent"
       ],
@@ -58,6 +70,17 @@
       "prompt": "Run three local implementation agents in isolated git worktrees and integrate their branches.",
       "expected": [
         "parallel-worktree-delivery"
+      ],
+      "excluded": [
+        "copilot-cloud-agent"
+      ]
+    },
+    {
+      "id": "validation-negative-local-subagent",
+      "split": "validation",
+      "prompt": "Spawn two local CLI subagents in this session to map the API and UI modules in parallel without launching a GitHub cloud task.",
+      "expected": [
+        "codebase-exploration"
       ],
       "excluded": [
         "copilot-cloud-agent"

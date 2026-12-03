@@ -1,9 +1,9 @@
 ---
 name: code-review
-description: "Reviews diffs for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing a PR, patch, or staged/unstaged changes for merge readiness; stays read-only, unlike implementation or dedicated vulnerability audits."
+description: "Reviews PRs, patches, staged or unstaged diffs, and scoped code slices for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing changes for merge readiness or performing a bounded, evidence-backed code audit; stays read-only, not for codebase orientation, dedicated vulnerability audits, or whole-repo manifest quality sweeps."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---

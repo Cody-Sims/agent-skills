@@ -1,9 +1,9 @@
 ---
 name: verification-before-completion
-description: "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before reporting work done, fixed, passing, working, or ready, including subagent results; evidence must match the current state and claimed scope."
+description: "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before claiming edits, fixes, builds, tests, or subagent deliverables are done, fixed, passing, working, or ready; evidence must match the current state and claimed scope. Not for read-only lookups or exploratory answers."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---

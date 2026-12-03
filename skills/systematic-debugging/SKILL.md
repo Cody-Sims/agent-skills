@@ -1,9 +1,9 @@
 ---
 name: systematic-debugging
-description: "Diagnoses failures by reproducing exact errors, testing one hypothesis at a time, and fixing the root cause. Use when a bug, failing test/build, crash, exception, wrong output, or intermittent failure needs tracing; not for reviewing a patch or auditing already-green tests."
+description: "Diagnoses failures, bugs, and regressions by reproducing exact errors, testing one hypothesis at a time, and isolating the root cause before fixing. Use when diagnosing an unconfirmed bug, regression, failing test or build, crash, exception, wrong output, or intermittent failure; not for implementing agreed behavior or a confirmed reproducible fix test-first, reviewing a patch, or auditing already-green tests."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -23,11 +23,12 @@ an evidence-backed explanation; diagnostic probes are allowed.
    exit code, and failing assertion verbatim. Preserve exact diagnostic evidence
    without exposing secrets; identify any redactions.
 2. Find and run the smallest deterministic reproduction using existing commands.
-   Record command, input, and environment. For intermittency, read
-   [flaky tests](references/flaky-tests.md); bound attempts/time and capture
-   failing seed/order/state. A missing tool or dependency is a readiness problem,
-   not proof of an application defect: follow documented, authorized setup for
-   demonstrated missing prerequisites, retry the same command, or report blocked.
+   Record command, input, and environment. When a failure is intermittent or
+   order-dependent, read [flaky tests](references/flaky-tests.md) before
+   retrying or patching; bound attempts/time and capture failing seed/order/state.
+   A missing tool or dependency is a readiness problem, not proof of an
+   application defect: follow documented, authorized setup for demonstrated
+   missing prerequisites, retry the same command, or report blocked.
 3. Narrow the search to the error location, input/output path, recent changes,
    and differences from a known-good state. Use symbols or path-scoped searches
    with bounded output; expand only for evidence. Do not launch workers or map
@@ -36,8 +37,10 @@ an evidence-backed explanation; diagnostic probes are allowed.
    the smallest boundary probe, breakpoint, or bisection; confirm or reject it
    before another hypothesis. Trace bad state backward to its first divergence,
    not just the final throwing frame. Read
-   [root-cause tracing](references/root-cause-tracing.md) when stack analysis,
-   instrumentation, history/input bisection, or differential diagnosis is needed.
+   [root-cause tracing](references/root-cause-tracing.md) before patching when
+   the failure crosses layers, state stores, or async boundaries, or when stack
+   analysis, instrumentation, history/input bisection, or differential diagnosis
+   is needed.
 5. Correct the proven origin. Do not swallow errors, clamp bad state, add blind
    retries, or special-case the observed input to hide the symptom. Once the
    defect pattern is confirmed, run parallel scoped searches across the codebase

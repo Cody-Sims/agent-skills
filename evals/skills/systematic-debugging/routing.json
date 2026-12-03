@@ -37,6 +37,20 @@
       "prompt": "Review this PR diff read-only for correctness, missing edge-case tests, and merge readiness. No failure has been reported.",
       "expected": ["code-review"],
       "excluded": ["systematic-debugging"]
+    },
+    {
+      "id": "training-embedded-regression",
+      "split": "training",
+      "prompt": "After yesterday's deploy, checkout webhooks started returning 500 on partial refunds and the cause is still unknown. Reproduce the error and isolate what broke before editing production code.",
+      "expected": ["systematic-debugging"],
+      "excluded": ["test-driven-development", "code-review"]
+    },
+    {
+      "id": "validation-negative-confirmed-tdd",
+      "split": "validation",
+      "prompt": "The zero-discount defect in pricing.ts is already confirmed and reproduced with an agreed specification. Implement the fix test-first through a red-green-refactor cycle.",
+      "expected": ["test-driven-development"],
+      "excluded": ["systematic-debugging"]
     }
   ]
 }

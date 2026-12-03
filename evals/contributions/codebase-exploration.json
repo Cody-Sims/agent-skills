@@ -11,11 +11,21 @@
       "type": "specification",
       "reference": "skills/skill-creator/references/session-audit.md",
       "summary": "Defines bounded, privacy-preserving failure classification and evidence reuse; generic behavior cases retain denied-access and required-guidance boundaries."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/codebase-exploration/references/exploration-playbook.md",
+      "summary": "Provides the structured multi-package and unfamiliar-ecosystem repository mapping order triggered conditionally before exploration."
+    },
+    {
+      "type": "specification",
+      "reference": "skills/skill-creator/references/description-patterns.md",
+      "summary": "Defines non-colliding description boundaries and trigger phrasing for cross-model skill routing."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The revision prevents out-of-scope ancestor probing and alternate-tool access to denied guidance while distinguishing absent optional paths from required-document blockers. Generic behavioral cases request independent review of these boundaries; no measured efficiency uplift or completed review is claimed."
+    "rationale": "The revision prevents out-of-scope ancestor probing, speculative file/line range reads before path and line confirmation, and alternate-tool access to denied guidance while clarifying conditional playbook loading and the boundary with diff review. Generic behavioral and routing cases request independent review of these guards; no measured efficiency uplift or completed review is claimed."
   }
 }
