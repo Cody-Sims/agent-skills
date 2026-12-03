@@ -1,9 +1,9 @@
 ---
 name: test-driven-development
-description: "Implements behavior through a verified red-green-refactor cycle. Use when adding a feature, fixing a reproducible bug, changing behavior, or explicitly working test-first; not for auditing existing test credibility or behavior-preserving cleanup alone."
+description: "Implements new or changed behavior and fixes confirmed reproducible defects through a verified red-green-refactor cycle. Use when adding a feature, changing behavior, fixing a verified reproducible bug test-first, or explicitly working test-first; not for diagnosing an unconfirmed failure, auditing existing test credibility, or behavior-preserving cleanup alone."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---

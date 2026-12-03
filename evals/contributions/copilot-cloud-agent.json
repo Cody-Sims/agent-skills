@@ -6,11 +6,21 @@
       "type": "specification",
       "reference": "docs/research/copilot-skills.md",
       "summary": "Records current GitHub cloud-agent task APIs, explicit model selection, observed session metadata, and the boundary between hosted controls and local CLI flags."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/copilot-cloud-agent/references/github-cloud-agent-controls.md",
+      "summary": "Documents the hosted task endpoint, version-agnostic explicit model selection, unsupported launch controls, and operational polling budgets."
+    },
+    {
+      "type": "specification",
+      "reference": "skills/skill-creator/references/description-patterns.md",
+      "summary": "Defines durable, version-agnostic trigger phrasing and negative boundaries against local CLI subagents and Git worktree fleets."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow prevents duplicate hosted tasks, silent model fallback, unsupported claims about reasoning or context controls, credential disclosure, and unreviewed remote changes. Monitoring budgets cannot be represented as hosted execution or spend caps; conditional hard-cap authorization requires verified enforcement before launch. This requests a safety exception and operational review, not completed approval or measured efficacy."
+    "rationale": "The workflow prevents duplicate hosted tasks, silent model fallback, stale hardcoded model names, unsupported claims about reasoning or context controls, credential disclosure, and unreviewed remote changes. Monitoring budgets cannot be represented as hosted execution or spend caps; conditional hard-cap authorization requires verified enforcement before launch. This requests a safety exception and operational review, not completed approval or measured efficacy."
   }
 }

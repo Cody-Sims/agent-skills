@@ -37,6 +37,20 @@
       "prompt": "Implement the agreed pagination behavior test-first: observe a failing behavior test, make it pass, then refactor while green.",
       "expected": ["test-driven-development"],
       "excluded": ["code-review"]
+    },
+    {
+      "id": "training-embedded-scoped-audit",
+      "split": "training",
+      "prompt": "Before cutting the release, run a read-only scoped code audit of the billing retry module modified this week for edge-case defects, missing tests, and error-handling gaps.",
+      "expected": ["code-review"],
+      "excluded": ["codebase-exploration", "security-review"]
+    },
+    {
+      "id": "validation-negative-orientation",
+      "split": "validation",
+      "prompt": "Orient me in this unfamiliar service: map its entry points, directory layout, scoped instructions, and declared test commands without editing anything.",
+      "expected": ["codebase-exploration"],
+      "excluded": ["code-review"]
     }
   ]
 }

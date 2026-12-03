@@ -6,11 +6,16 @@
       "type": "specification",
       "reference": "docs/research/anthropic-spec.md",
       "summary": "Documents the strict portable frontmatter contract and rejection of runtime-specific fields."
+    },
+    {
+      "type": "specification",
+      "reference": "skills/skill-creator/references/description-patterns.md",
+      "summary": "Defines explicit negative boundaries and trigger clauses to prevent over-triggering on read-only lookups while retaining activation before completion claims."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "compliance",
-    "rationale": "Removes host-specific frontmatter to satisfy the portable Agent Skills profile without changing the verification workflow."
+    "rationale": "Maintains the portable Agent Skills frontmatter profile and calibrates the description with an explicit negative boundary excluding simple read-only lookups or exploratory answers while preserving post-change completion verification gates; routing cases request review without claiming measured routing uplift."
   }
 }

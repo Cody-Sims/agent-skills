@@ -26,19 +26,19 @@ Sources:
 - [REST API endpoints for agent tasks](https://docs.github.com/en/rest/agent-tasks/agent-tasks)
 - [Using Copilot cloud agent via the API](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-via-the-api)
 
-## GPT-5.6 Sol
+## Explicit model selection
 
-The verified model-picker snapshot lists GPT-5.6 Sol, described as suited to
-"complex reasoning over large codebases and long-running agentic work." Verify
-current availability before using the explicit identifier:
+Verify current model availability against the supported-models documentation and
+organization policy before launch, then pass the verified identifier explicitly:
 
 ```json
-{ "model": "gpt-5.6-sol" }
+{ "model": "<verified-model-id>" }
 ```
 
 Availability depends on plan/organization policy. Surface `422`/policy denial as
 failed explicit selection; never silently fall back. Preserve the exact observed
-session model, including provider prefixes, rather than claiming Auto selected Sol.
+session model, including provider prefixes, rather than claiming Auto selected
+the requested model.
 
 Sources:
 

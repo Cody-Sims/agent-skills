@@ -1,9 +1,9 @@
 ---
 name: codebase-exploration
-description: "Maps unfamiliar code and locates change sites, scoped instructions, relevant tests, and validation commands. Use when onboarding, tracing an unknown change site, or explaining repository structure; not for a known-file edit with sufficient context. Stays read-only."
+description: "Maps unfamiliar code and locates change sites, scoped instructions, relevant tests, and validation commands. Use when onboarding, tracing an unknown change site, or explaining repository structure; not for a known-file edit with sufficient context or reviewing a diff. Stays read-only."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -25,12 +25,14 @@ local orientation into a full repository audit.
    Map unrelated boundaries only when the user requests a repository-wide map.
 4. Prefer code intelligence, then scoped file discovery and text search. Batch
    all independent reads, searches, and symbol lookups in the same turn; only
-   serialize when a call depends on a prior result. Request matching paths
-   before contents, and ranges before full large files. Reuse confirmed absence
-   within the same unchanged scope; retry only after new evidence or a relevant
-   filesystem change. Missing required guidance is a blocker, not permission to
-   ignore it. A denied read is not absence: never retry it through another tool.
-   Widen only for a concrete evidence gap.
+   serialize when a call depends on a prior result. Confirm exact file paths
+   and approximate line locations via `glob`, `grep`, or directory listing
+   before bounded range reads (such as `view_range`) or full large-file reads;
+   never guess paths or line numbers. Reuse confirmed absence within the same
+   unchanged scope; retry only after new evidence or a relevant filesystem
+   change. Missing required guidance is a blocker, not permission to ignore it.
+   A denied read is not absence: never retry it through another tool. Widen
+   only for a concrete evidence gap.
 5. Keep a single continuous trace local. For multi-area or repository-wide
    exploration, enumerate the full target inventory first, partition disjoint
    scopes across parallel read-only workers up to safe concurrency in one
@@ -42,9 +44,10 @@ local orientation into a full repository audit.
    relevant tests, and validation commands are known. Report any unresolved
    gap rather than inventing an architecture or continuing an open-ended scan.
 
-Use [the exploration playbook](references/exploration-playbook.md) only when
-the layout or ecosystem is unclear. Its repository-wide order is not mandatory
-for a local question.
+Read [the exploration playbook](references/exploration-playbook.md) before
+mapping when the repository has multiple packages, monorepo boundaries, an
+unfamiliar ecosystem, or unclear entry points. Skip it for bounded local
+questions where entry points are already clear.
 
 ## Boundaries
 

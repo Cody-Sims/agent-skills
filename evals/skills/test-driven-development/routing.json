@@ -37,6 +37,20 @@
       "prompt": "Only rename and move this helper without changing any behavior. Establish a green baseline and rerun affected tests after each mechanical cleanup.",
       "expected": ["refactoring-and-dead-code-removal"],
       "excluded": ["test-driven-development"]
+    },
+    {
+      "id": "training-embedded-changed-behavior",
+      "split": "training",
+      "prompt": "Change the invoice parser so blank currency codes default to USD and malformed codes throw a typed error, working test-first through red-green-refactor against the public parser API.",
+      "expected": ["test-driven-development"],
+      "excluded": ["systematic-debugging", "code-review"]
+    },
+    {
+      "id": "validation-negative-unconfirmed-failure",
+      "split": "validation",
+      "prompt": "CI just failed with an intermittent timeout and stack trace in the checkout worker. The root cause is unknown—reproduce it and trace where the state first diverges.",
+      "expected": ["systematic-debugging"],
+      "excluded": ["test-driven-development"]
     }
   ]
 }
