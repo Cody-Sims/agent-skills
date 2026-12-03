@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "skill": "session-handoff-and-recovery",
+  "expertiseSources": [
+    {
+      "type": "runbook",
+      "reference": "skills/session-handoff-and-recovery/assets/handoff-template.md",
+      "summary": "Defines the portable durable handoff format covering Git branch, base ref, HEAD SHA, worktree and owned-path boundaries, live-state drift reconciliation, active sibling session boundaries, exact verification statuses, uncertain external write receipts, blockers, and the next safe command."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow prevents destructive cross-session collisions, stale-context regressions, and duplicate side effects by reconciling live Git, worktree, PR, and issue state before acting on prior handoffs, forbidding edits, stashes, resets, or forced removal of live sibling worktrees or double-claimed issues, and failing closed on uncertain interrupted remote writes rather than blindly replaying them. This requests a safety exception for experimental entry; matched behavior and routing evaluation evidence remain required before promotion."
+  }
+}

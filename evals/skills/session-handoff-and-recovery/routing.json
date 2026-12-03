@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "session-handoff-and-recovery-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-stale-handoff-resume",
+      "split": "training",
+      "prompt": "Resume this paused feature from yesterday's handoff summary: reconcile live Git branches, commits, worktrees, open PRs, and issue states before editing anything.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["wayfinder-planning", "git-and-pr-workflow"]
+    },
+    {
+      "id": "training-positive-sibling-session-conflict-check",
+      "split": "training",
+      "prompt": "A concurrent sibling agent session is active in another worktree and has claimed issues in this repository. Inspect live worktrees and claims so we avoid colliding and pick strictly disjoint work.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["parallel-worktree-delivery", "git-and-pr-workflow"]
+    },
+    {
+      "id": "validation-positive-uncertain-crash-recovery",
+      "split": "validation",
+      "prompt": "The prior session crashed right after starting a remote migration with an unknown outcome. Reconcile via idempotent status checks or receipts, fail closed instead of replaying blindly, and record recovery state.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["wayfinder-planning", "parallel-worktree-delivery"]
+    },
+    {
+      "id": "validation-positive-pause-durable-handoff",
+      "split": "validation",
+      "prompt": "Pause and split this in-progress work for another session by writing a durable handoff with branch, base ref, HEAD SHA, worktree path, owned paths, exact verification status, blockers, and the next safe command.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["planning-and-task-breakdown", "git-and-pr-workflow"]
+    },
+    {
+      "id": "training-negative-wayfinder-decision-map",
+      "split": "training",
+      "prompt": "Chart this ambiguous multi-session initiative as a Wayfinder decision map, keep dependent uncertainty in fog of war, and claim one frontier decision ticket at a time.",
+      "expected": ["wayfinder-planning"],
+      "excluded": ["session-handoff-and-recovery"]
+    },
+    {
+      "id": "training-negative-parallel-worktree-fleet",
+      "split": "training",
+      "prompt": "Orchestrate three subagent workers on separate Git worktrees in dependency waves from this coordinator session, then merge each stream sequentially with per-merge validation gates.",
+      "expected": ["parallel-worktree-delivery"],
+      "excluded": ["session-handoff-and-recovery"]
+    },
+    {
+      "id": "validation-negative-routine-git-pr",
+      "split": "validation",
+      "prompt": "Cut a new feature branch from main, stage my local edits into atomic commits, rebase cleanly, and open a pull request.",
+      "expected": ["git-and-pr-workflow"],
+      "excluded": ["session-handoff-and-recovery"]
+    },
+    {
+      "id": "validation-negative-approved-spec-breakdown",
+      "split": "validation",
+      "prompt": "The technical specification is approved. Break it into dependency-ordered implementation tasks with file ownership, acceptance criteria, and verification commands.",
+      "expected": ["planning-and-task-breakdown"],
+      "excluded": ["session-handoff-and-recovery"]
+    }
+  ]
+}
