@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "skill": "browser-ui-verification",
+  "expertiseSources": [
+    {
+      "type": "runbook",
+      "reference": "skills/browser-ui-verification/references/uat-checklist.md",
+      "summary": "Defines the framework-agnostic live browser UAT procedure covering service readiness, desktop and mobile viewport overflow checks, console/network/accessibility telemetry, mandatory multimodal screenshot inspection, prototype parity, and synthetic-account and scratch-artifact hygiene."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow prevents false visual passes when browser tooling or dependent services are unavailable, blocks reuse of real user credentials or logged-in personal browser profiles, defaults to read-only isolated contexts, requires direct visual inspection of screenshots alongside console and network telemetry, and enforces cleanup of scratch media. This requests a safety exception for experimental entry; matched behavior and routing evaluation evidence remain required before promotion."
+  }
+}

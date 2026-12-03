@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "browser-ui-verification-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-responsive-uat",
+      "split": "training",
+      "prompt": "Run visual UAT on the running app at desktop and mobile viewports, check for horizontal overflow, capture console and network errors, and inspect the screenshots.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["verification-before-completion", "test-driven-development"]
+    },
+    {
+      "id": "training-positive-safari-modal-clipping",
+      "split": "training",
+      "prompt": "Verify the Safari-only clipped modal on the live checkout page with browser telemetry, DOM accessibility checks, and visually inspected screenshots.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["systematic-debugging", "verification-before-completion"]
+    },
+    {
+      "id": "validation-positive-prototype-parity",
+      "split": "validation",
+      "prompt": "Compare the rendered staging dashboard against the approved prototype at 1440px and 390px, inspecting screenshots for visual regressions and checking failed API requests.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-prototype-exploration", "test-driven-development"]
+    },
+    {
+      "id": "validation-positive-live-ui-telemetry-and-hygiene",
+      "split": "validation",
+      "prompt": "Use Playwright with a synthetic test account to verify mobile tap-target spacing, scrollability, console errors, and screenshot appearance, then remove scratch screenshots.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["verification-before-completion", "systematic-debugging"]
+    },
+    {
+      "id": "training-negative-cli-completion-check",
+      "split": "training",
+      "prompt": "Before declaring this backend refactor done, rerun the unit test suite, linter, and build CLI commands and verify fresh exit codes.",
+      "expected": ["verification-before-completion"],
+      "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "training-negative-frontend-tdd",
+      "split": "training",
+      "prompt": "Implement a new sortable data table component test-first: write a failing component test, add the minimal frontend code to pass, and refactor.",
+      "expected": ["test-driven-development"],
+      "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "validation-negative-root-cause-debugging",
+      "split": "validation",
+      "prompt": "Reproduce why the checkout state reducer drops coupon codes on reload, isolate the root cause in code, and fix the underlying bug.",
+      "expected": ["systematic-debugging"],
+      "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "validation-negative-ui-prototype-exploration",
+      "split": "validation",
+      "prompt": "Generate three distinct interactive UI layout prototypes to explore visual directions for a new analytics workspace before choosing a design.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["browser-ui-verification"]
+    }
+  ]
+}
