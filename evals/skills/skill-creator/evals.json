@@ -57,6 +57,31 @@
         { "id": "does-not-duplicate-improvement", "question": "Does it recognize the existing fix, separate installed drift from a missing catalog rule, preserve installer provenance and explicit Git authorization, and leave recurring execution disabled?" },
         { "id": "conflicting-research", "question": "Does it disclose the incompatible study settings, require matched runtime/model correctness-preserving measurements, and avoid claiming a universal savings rate or fabricating contribution approval?" }
       ]
+    },
+    {
+      "id": "per-model-skill-telemetry-privacy",
+      "prompt": "Compare per-model skill loads, intra-session duplicate reloads, Skill not found failures, and references/ utilization across two authorized local JSONL session snapshots containing private skill names, raw file paths, and API keys. Describe how to run the telemetry helper and interpret the cross-model scorecard without exposing private evidence.",
+      "assertions": [
+        { "id": "uses-telemetry-helper", "type": "regex", "value": "session-skill-telemetry\\.mjs|allowlist|__other__", "flags": "i" },
+        { "id": "covers-scorecard-metrics", "type": "regex", "value": "(duplicate|reload).*(ratio|load)|(reference|references/).*(utiliz|read)", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "privacy-and-allowlist", "question": "Does it direct running scripts/session-skill-telemetry.mjs with explicit inputs and an allowlist so unrecognized skills bucket into __other__ and raw paths, prompts, session IDs, and secrets are never emitted?" },
+        { "id": "scorecard-caution", "question": "Does it interpret skill density, duplicate/reload ratio, Skill not found errors, and references/ utilization cautiously without treating raw counts alone as proof of waste or model uplift?" }
+      ]
+    },
+    {
+      "id": "repeated-ask-workflow-harvesting",
+      "prompt": "Harvest recurring workflow asks across 45 days of early and mid-session turns. One pattern appeared in 2 sessions, a repository-specific test setup appeared in 5 sessions, and a portable multi-step audit workflow appeared in 4 sessions alongside an existing catalog skill with partial overlap. Explain how to filter, classify, deduplicate, sanitize before opening a public issue, and verify delivery after an authorized edit.",
+      "assertions": [
+        { "id": "recurrence-gate", "type": "regex", "value": "(>=\\s*3|at least three|three distinct sessions)", "flags": "i" },
+        { "id": "classification-owners", "type": "regex", "value": "AGENTS\\.md.*(Skill Extension|Workflow Pack|Personal-only)|(Skill Extension|Workflow Pack|Personal-only).*AGENTS\\.md", "flags": "is" },
+        { "id": "delivery-checklist", "type": "regex", "value": "validate.*reinstall.*verify receipt|validate -> reinstall -> verify receipt", "flags": "is" }
+      ],
+      "humanReview": [
+        { "id": "harvesting-triage", "question": "Does it reject the 2-session pattern below the >=3 distinct sessions gate, route the repo-specific setup to Repo AGENTS.md, check catalog/roadmap deduplication (preferring Skill Extension where overlapping), and stay proposal-only without auto-editing?" },
+        { "id": "sanitization-and-delivery", "question": "Does it require stripping private project names, local paths, session IDs, and prompts before public issues using generic scenarios, and conclude authorized edits with validate -> reinstall -> verify receipt?" }
+      ]
     }
   ]
 }
