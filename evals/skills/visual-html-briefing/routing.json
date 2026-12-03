@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "visual-html-briefing-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-audit-html-briefing",
+      "split": "training",
+      "prompt": "Generate a scannable, offline-safe single-file overview.html briefing summarizing our codebase audit with an executive summary, status badges, inline SVG architecture diagram, verification table, and open decisions.",
+      "expected": ["visual-html-briefing"],
+      "excluded": ["documentation-maintenance", "code-review"]
+    },
+    {
+      "id": "training-positive-post-delivery-visual-summary",
+      "split": "training",
+      "prompt": "Build a self-contained HTML report for a 2-minute stakeholder review of this release, including key metrics cards, before/after screenshot comparisons, test pass/fail status, and print-friendly styling.",
+      "expected": ["visual-html-briefing"],
+      "excluded": ["documentation-maintenance"]
+    },
+    {
+      "id": "validation-positive-research-synthesis-briefing",
+      "split": "validation",
+      "prompt": "Package this multi-option research synthesis and migration plan into a zero-CDN standalone HTML briefing with redacted tokens and a clear open-decisions block.",
+      "expected": ["visual-html-briefing"],
+      "excluded": ["requirements-and-spec-writing", "planning-and-task-breakdown"]
+    },
+    {
+      "id": "validation-positive-changelog-visual-digest",
+      "split": "validation",
+      "prompt": "Create a standalone offline HTML briefing showing post-delivery changes, dependency impact diagram, and verification outcomes for quick executive sign-off without leaving stray files in the repo root.",
+      "expected": ["visual-html-briefing"],
+      "excluded": ["documentation-maintenance"]
+    },
+    {
+      "id": "training-negative-markdown-repo-docs",
+      "split": "training",
+      "prompt": "Update README.md, the API reference docs, an ADR, and CHANGELOG.md in Markdown to match the new CLI flags introduced in this pull request.",
+      "expected": ["documentation-maintenance"],
+      "excluded": ["visual-html-briefing"]
+    },
+    {
+      "id": "training-negative-unclear-requirements-spec",
+      "split": "training",
+      "prompt": "The feature request is still ambiguous with unagreed non-goals and acceptance criteria. Turn it into a written technical specification before implementation.",
+      "expected": ["requirements-and-spec-writing"],
+      "excluded": ["visual-html-briefing"]
+    },
+    {
+      "id": "validation-negative-task-breakdown",
+      "split": "validation",
+      "prompt": "The technical specification is approved. Decompose it into ordered implementation tasks with explicit file ownership, dependencies, and verification commands.",
+      "expected": ["planning-and-task-breakdown"],
+      "excluded": ["visual-html-briefing"]
+    },
+    {
+      "id": "validation-negative-code-review",
+      "split": "validation",
+      "prompt": "Review the staged diff on this branch for correctness bugs, missing edge-case tests, and regressions, reporting severity-ranked findings with file and line numbers.",
+      "expected": ["code-review"],
+      "excluded": ["visual-html-briefing"]
+    }
+  ]
+}
