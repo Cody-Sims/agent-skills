@@ -1,6 +1,15 @@
 # Source Hierarchy
 
-Read when source authority, sufficiency, or conflict needs judgment.
+Read before resolving disputed claims, multi-source conflicts, or failed
+retrievals, or when source authority or sufficiency needs judgment.
+
+## Contents
+
+- [Ranking](#ranking)
+- [Judging Authority](#judging-authority)
+- [When Sources Conflict](#when-sources-conflict)
+- [Failed Retrieval](#failed-retrieval)
+- [Sufficiency](#sufficiency)
 
 ## Ranking
 
@@ -66,13 +75,17 @@ Classify the failure before another attempt; bound attempts per resource.
 | Failure | Next action |
 |---|---|
 | Access or policy denied | Stop that resource. Do not switch tools, formats, accounts, or mirrors to bypass denial. Report restricted evidence; never reconstruct excluded content. |
-| Not found | Check one known canonical link or versioned location; do not repeatedly guess paths. |
-| Transient service/rate failure | Honor Retry-After within the research budget; make at most one bounded retry, then report unavailable evidence. |
+| Bot-blocked or paywalled publisher (`HTTP 403`/`406`) | Do not retry the blocked domain, bypass paywalls, or invent unseen text. Pivot to independent open-access repositories, official raw docs, release notes, or search snippets; disclose retrieval limits. |
+| Not found (`HTTP 404`) | Check one known canonical link or versioned location; do not repeatedly guess paths. |
+| Rate-limited or transient failure (`HTTP 429`/`503`, quota) | Honor `Retry-After` or apply bounded backoff and staggering within the research budget, especially across parallel workers; never fire tight immediate retry storms. Make at most one bounded retry, then narrow/defer queries or report unavailable evidence. |
 | Unsupported format | Use a documented accessible format only when no access restriction applies. |
 
-Missing evidence remains unknown. An independent authorized source may establish
-its own claim, but does not grant access to denied content or count as a second
-source when it merely mirrors the first.
+When multiple workers share a search or fetch backend, budget queries
+conservatively, stagger independent lookups, and avoid simultaneous retries
+after rate-limit errors. Missing or truncated evidence remains unknown; snippets
+do not establish full-page wording or exact signatures. An independent
+authorized source may establish its own claim, but does not grant access to
+denied content or count as a second source when it merely mirrors the first.
 
 ## Sufficiency
 
