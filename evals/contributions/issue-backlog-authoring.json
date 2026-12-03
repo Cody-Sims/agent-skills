@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "skill": "issue-backlog-authoring",
+  "expertiseSources": [
+    {
+      "type": "runbook",
+      "reference": "skills/issue-backlog-authoring/references/github-cli-patterns.md",
+      "summary": "Documents GitHub CLI deduplication queries across open and closed issues, structured S/M issue authoring via stdin heredocs, pre-work freshness and claiming, post-merge closure verification, and public-repository privacy hygiene."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow prevents speculative issue spam from unverified findings, duplicate or stale remote tracker mutations, concurrent-agent double-claiming, premature closure on partially unmet acceptance criteria, and disclosure of private prompts, local filesystem paths, credentials, or internal session identifiers on public repositories. This requests a safety exception for experimental entry rather than claiming measured uplift; comparison evidence remains required before promotion."
+  }
+}

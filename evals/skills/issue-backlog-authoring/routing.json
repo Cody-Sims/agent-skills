@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "issue-backlog-authoring-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-triage-and-deduplicate",
+      "split": "training",
+      "prompt": "Verify these candidate audit bugs against the current codebase, drop unverified findings, and search open and recently closed GitHub issues for duplicates before filing.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["planning-and-task-breakdown"]
+    },
+    {
+      "id": "training-positive-decompose-xl-epic",
+      "split": "training",
+      "prompt": "Split XL tracker epic #200 into independently verifiable S/M issues with explicit file anchors, acceptance criteria, verification commands, labels, and dependency links.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["planning-and-task-breakdown", "requirements-and-spec-writing"]
+    },
+    {
+      "id": "validation-positive-claim-hygiene",
+      "split": "validation",
+      "prompt": "Re-read the target backlog issues for recent edits or sub-issues and claim an unblocked ticket so concurrent agents do not double-claim the same issue.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["parallel-worktree-delivery"]
+    },
+    {
+      "id": "validation-positive-post-merge-closure",
+      "split": "validation",
+      "prompt": "After PR #412 merged, confirm linked tracker issues closed accurately, remove orphaned in-progress labels, and split any unmet criteria into a linked follow-up issue.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["git-and-pr-workflow"]
+    },
+    {
+      "id": "training-negative-generic-task-breakdown",
+      "split": "training",
+      "prompt": "The architecture specification is approved. Break implementation into ordered in-session tasks with file ownership and verification commands without filing or updating tracker issues.",
+      "expected": ["planning-and-task-breakdown"],
+      "excluded": ["issue-backlog-authoring"]
+    },
+    {
+      "id": "training-negative-unclear-requirements-spec",
+      "split": "training",
+      "prompt": "The feature request is still vague with unresolved scope and non-goals. Turn it into an agreed written specification before planning or creating backlog tickets.",
+      "expected": ["requirements-and-spec-writing"],
+      "excluded": ["issue-backlog-authoring"]
+    },
+    {
+      "id": "validation-negative-parallel-worktree-fleet",
+      "split": "validation",
+      "prompt": "Execute three already-scoped independent streams simultaneously in separate Git worktrees with exclusive ownership, dependency waves, and one-branch-at-a-time merge gates.",
+      "expected": ["parallel-worktree-delivery"],
+      "excluded": ["issue-backlog-authoring"]
+    },
+    {
+      "id": "validation-negative-git-branch-and-pr",
+      "split": "validation",
+      "prompt": "Rebase this feature branch onto main, squash fixup commits into atomic commits, resolve merge conflicts, and open a pull request.",
+      "expected": ["git-and-pr-workflow"],
+      "excluded": ["issue-backlog-authoring"]
+    }
+  ]
+}

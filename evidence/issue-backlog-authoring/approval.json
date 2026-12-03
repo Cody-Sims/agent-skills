@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "issue-backlog-authoring",
+  "skillSha256": "93897912ba7e97dbfc933c5d831c6d51a3d1852124f02c5e062d05408b011bce",
+  "reviewedAt": "2026-12-02",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill establishes tracker-agnostic backlog authoring hygiene: adversarial verification before filing, open and recently closed deduplication, XL-to-S/M decomposition with explicit anchors and verification commands, pre-work freshness and claiming for concurrent agents, post-merge closure verification, and public-repository privacy safeguards with conditional GitHub CLI patterns."
+}
