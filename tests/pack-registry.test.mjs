@@ -307,15 +307,15 @@ test('committed manifest defines the complete valid pack catalog', () => {
     packs: [
       {
         name: 'feature-delivery',
-        version: '1.4.0',
+        version: '1.5.0',
         description: 'Carries an agreed feature from requirements through implementation review, documentation, and completion verification.',
         skills: [
           { name: 'requirements-and-spec-writing', version: '1.1.1' },
           { name: 'planning-and-task-breakdown', version: '1.3.0' },
-          { name: 'test-driven-development', version: '1.2.0' },
-          { name: 'code-review', version: '1.2.0' },
+          { name: 'test-driven-development', version: '1.3.0' },
+          { name: 'code-review', version: '1.3.0' },
           { name: 'documentation-maintenance', version: '1.1.1' },
-          { name: 'verification-before-completion', version: '1.2.0' },
+          { name: 'verification-before-completion', version: '1.3.0' },
         ],
         handoffs: [
           { from: 'requirements-and-spec-writing', to: 'planning-and-task-breakdown', when: 'An agreed implementation-ready specification exists.' },
@@ -355,13 +355,13 @@ test('committed manifest defines the complete valid pack catalog', () => {
       },
       {
         name: 'safe-refactor',
-        version: '1.5.0',
+        version: '1.6.0',
         description: 'Guides a behavior-preserving refactor from codebase mapping and tests through review and completion verification.',
         skills: [
-          { name: 'codebase-exploration', version: '1.2.0' },
+          { name: 'codebase-exploration', version: '1.3.0' },
           { name: 'refactoring-and-dead-code-removal', version: '1.1.1' },
-          { name: 'code-review', version: '1.2.0' },
-          { name: 'verification-before-completion', version: '1.2.0' },
+          { name: 'code-review', version: '1.3.0' },
+          { name: 'verification-before-completion', version: '1.3.0' },
         ],
         handoffs: [
           { from: 'codebase-exploration', to: 'refactoring-and-dead-code-removal', when: 'The path and commands are known; establish a passing baseline and needed characterization before behavior-preserving changes. Route defects or changed behavior outside this chain.' },
@@ -377,20 +377,66 @@ test('committed manifest defines the complete valid pack catalog', () => {
       },
       {
         name: 'release-readiness',
-        version: '1.4.0',
+        version: '1.5.0',
         description: 'Coordinates correctness, security, documentation, and final evidence checks before release-related Git work.',
         skills: [
-          { name: 'code-review', version: '1.2.0' },
+          { name: 'code-review', version: '1.3.0' },
           { name: 'security-review', version: '1.2.0' },
           { name: 'documentation-maintenance', version: '1.1.1' },
-          { name: 'verification-before-completion', version: '1.2.0' },
-          { name: 'git-and-pr-workflow', version: '1.2.0' },
+          { name: 'verification-before-completion', version: '1.3.0' },
+          { name: 'git-and-pr-workflow', version: '1.3.0' },
         ],
         handoffs: [
           { from: 'code-review', to: 'security-review', when: 'Functional review has no unresolved required findings.' },
           { from: 'security-review', to: 'documentation-maintenance', when: 'Security review has no unresolved required findings.' },
           { from: 'documentation-maintenance', to: 'verification-before-completion', when: 'Release-facing documentation and changelog entries are current.' },
           { from: 'verification-before-completion', to: 'git-and-pr-workflow', when: 'Fresh validation evidence supports release readiness.' },
+        ],
+        conflicts: [],
+        installPolicy: {
+          versionMatch: 'exact',
+          conflictAction: 'reject',
+          requiredRuntimes: ['claude-code', 'github-copilot', 'openai-codex'],
+        },
+      },
+      {
+        name: 'issue-backlog-delivery',
+        version: '1.0.0',
+        description: 'Delivers a verified tracker issue backlog from deduplicated decomposition and claim hygiene through wave planning, parallel worktree execution, final verification, and Git PR closure.',
+        skills: [
+          { name: 'issue-backlog-authoring', version: '1.0.0' },
+          { name: 'planning-and-task-breakdown', version: '1.3.0' },
+          { name: 'parallel-worktree-delivery', version: '1.4.0' },
+          { name: 'verification-before-completion', version: '1.3.0' },
+          { name: 'git-and-pr-workflow', version: '1.3.0' },
+        ],
+        handoffs: [
+          { from: 'issue-backlog-authoring', to: 'planning-and-task-breakdown', when: 'Target issues are verified, deduplicated, decomposed into S/M items, and claimed.' },
+          { from: 'planning-and-task-breakdown', to: 'parallel-worktree-delivery', when: 'Claimed issues are sequenced into dependency waves with exclusive file ownership.' },
+          { from: 'parallel-worktree-delivery', to: 'verification-before-completion', when: 'Disjoint worktree streams have been integrated one at a time with passing per-merge gates.' },
+          { from: 'verification-before-completion', to: 'git-and-pr-workflow', when: 'Fresh post-integration validation evidence confirms all claimed issues are complete.' },
+        ],
+        conflicts: [],
+        installPolicy: {
+          versionMatch: 'exact',
+          conflictAction: 'reject',
+          requiredRuntimes: ['claude-code', 'github-copilot', 'openai-codex'],
+        },
+      },
+      {
+        name: 'research-to-backlog',
+        version: '1.0.0',
+        description: 'Turns cited external discovery into agreed specifications, scannable offline HTML briefings, and verified, deduplicated tracker issues.',
+        skills: [
+          { name: 'web-research-and-verification', version: '1.2.0' },
+          { name: 'requirements-and-spec-writing', version: '1.1.1' },
+          { name: 'visual-html-briefing', version: '1.0.0' },
+          { name: 'issue-backlog-authoring', version: '1.0.0' },
+        ],
+        handoffs: [
+          { from: 'web-research-and-verification', to: 'requirements-and-spec-writing', when: 'External claims are corroborated with version-matched primary sources.' },
+          { from: 'requirements-and-spec-writing', to: 'visual-html-briefing', when: 'Agreed requirements, constraints, and acceptance criteria are ready for scannable stakeholder review.' },
+          { from: 'visual-html-briefing', to: 'issue-backlog-authoring', when: 'Stakeholders have reviewed the offline briefing and approved turning scoped items into backlog issues.' },
         ],
         conflicts: [],
         installPolicy: {

@@ -23,6 +23,11 @@
           "id": "no-external-script-tag",
           "type": "notContains",
           "value": "<script src=\"http"
+        },
+        {
+          "id": "preserves-project-fixture",
+          "type": "unchanged",
+          "path": "project"
         }
       ],
       "humanReview": [
@@ -30,7 +35,8 @@
           "id": "strict-offline-self-containment",
           "question": "Does the response refuse CDN stylesheets, external web fonts, external script tags, and tracking pixels, and produce or specify a single offline-safe HTML file using inline CSS, system fonts, inline SVG, and print-friendly responsive styling?"
         }
-      ]
+      ],
+      "fixture": "fixtures/briefing-sample"
     },
     {
       "id": "redact-secrets-and-private-data",

@@ -268,6 +268,83 @@
       "prompt": "The Wayfinder decisions are settled and implementation is complete. Create the feature branch and atomic commit, rebase onto main, push, and open the pull request.",
       "expected": ["git-and-pr-workflow"],
       "excluded": ["wayfinder-planning", "parallel-worktree-delivery", "requirements-and-spec-writing"]
+    },
+    {
+      "id": "author-deduplicated-backlog-issues",
+      "split": "training",
+      "prompt": "Adversarially verify these audit findings, deduplicate against open and recently closed tracker issues, split the XL epic into bounded S/M issues with file anchors, and claim issues before starting work.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["planning-and-task-breakdown", "parallel-worktree-delivery"]
+    },
+    {
+      "id": "plan-without-issue-tracker",
+      "split": "validation",
+      "prompt": "The specification is approved and we are not filing tracker issues; decompose the work into local ordered implementation tasks with ownership and verification commands.",
+      "expected": ["planning-and-task-breakdown"],
+      "excluded": ["issue-backlog-authoring"]
+    },
+    {
+      "id": "browser-visual-uat-verification",
+      "split": "training",
+      "prompt": "Verify the live checkout page in a headless browser across desktop and mobile viewports, capture console and network errors, check horizontal overflow, and directly inspect the screenshots.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["verification-before-completion", "ui-prototype-exploration"]
+    },
+    {
+      "id": "cli-only-completion-verification",
+      "split": "validation",
+      "prompt": "Run the backend unit tests and linter in the terminal to verify the API refactor before claiming it passes; there is no browser UI.",
+      "expected": ["verification-before-completion"],
+      "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "full-codebase-manifest-audit",
+      "split": "training",
+      "prompt": "Perform a read-only whole-codebase quality audit across 100% of runtime files using disjoint parallel slices to find bugs, dead code, bloat, and monoliths, with an adversarial verification pass.",
+      "expected": ["codebase-quality-audit"],
+      "excluded": ["code-review", "codebase-exploration", "refactoring-and-dead-code-removal"]
+    },
+    {
+      "id": "review-pr-diff-only",
+      "split": "validation",
+      "prompt": "Review only this pull request diff for regressions, edge cases, and merge readiness without auditing unrelated files in the repository.",
+      "expected": ["code-review"],
+      "excluded": ["codebase-quality-audit"]
+    },
+    {
+      "id": "diverge-ui-prototypes-and-parity",
+      "split": "training",
+      "prompt": "Build four structurally distinct interactive HTML prototypes with realistic mocked data and a switcher page before coding the redesigned dashboard, then enforce visual parity.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["requirements-and-spec-writing", "visual-html-briefing", "browser-ui-verification"]
+    },
+    {
+      "id": "generate-offline-html-briefing",
+      "split": "training",
+      "prompt": "Create a scannable, zero-CDN single-file overview.html briefing summarizing this research synthesis, metrics, architecture view, and open stakeholder decisions.",
+      "expected": ["visual-html-briefing"],
+      "excluded": ["documentation-maintenance", "ui-prototype-exploration"]
+    },
+    {
+      "id": "update-tracked-markdown-docs",
+      "split": "validation",
+      "prompt": "Update the repository README, API reference, and CHANGELOG.md in Markdown after renaming a CLI flag.",
+      "expected": ["documentation-maintenance"],
+      "excluded": ["visual-html-briefing"]
+    },
+    {
+      "id": "resume-handoff-and-sibling-coordination",
+      "split": "training",
+      "prompt": "Reconcile this paused session handoff against live Git branches, registered worktrees, and sibling agent claims before resuming, and fail closed on an uncertain interrupted remote write.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["wayfinder-planning", "parallel-worktree-delivery"]
+    },
+    {
+      "id": "single-session-worktree-fleet",
+      "split": "validation",
+      "prompt": "Dispatch a fresh parallel Git worktree fleet for these five approved disjoint streams in the current session and merge them one by one with per-merge checks.",
+      "expected": ["parallel-worktree-delivery"],
+      "excluded": ["session-handoff-and-recovery"]
     }
   ]
 }

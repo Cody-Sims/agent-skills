@@ -52,8 +52,10 @@ file hash. Full-catalog commands remain the default. Packs use deterministic
 exact-version forms:
 
 ```bash
-npm run install:pack -- feature-delivery@1.4.0
+npm run install:pack -- feature-delivery@1.5.0
 npm run install:pack -- shadow-architecture-suite@1.1.1
+npm run install:pack -- issue-backlog-delivery@1.0.0
+npm run install:pack -- research-to-backlog@1.0.0
 npm run check:pack -- feature-delivery
 npm run uninstall:pack -- feature-delivery
 ```
@@ -70,7 +72,7 @@ human-approved decision, then check for drift after decisions and implementation
 are updated. Invoke `shadow-architecture` independently when the task only needs
 to record or maintain current-state decisions.
 
-`safe-refactor@1.5.0` uses a passing baseline and any needed characterization
+`safe-refactor@1.6.0` uses a passing baseline and any needed characterization
 before behavior-preserving changes. It no longer requires a failing
 new-behavior test; defects and changed behavior belong in a separate tested
 workflow.
@@ -98,18 +100,22 @@ command surface.
 | Skill | Description |
 |---|---|
 | `agent-tool-interface-design` | Designs and evaluates CLI, direct MCP, constrained code-execution, and code-over-MCP interfaces using measured context, composition, state, security, and portability trade-offs. |
+| `browser-ui-verification` | Verifies rendered web UIs in a live browser across desktop and mobile viewports with service readiness checks, overflow and runtime telemetry capture, direct screenshot inspection, and synthetic-account and artifact hygiene. |
 | `code-review` | Reviews a diff, PR, or staged changes for correctness, tests, edge cases, security, performance, readability, and architectural fit, and reports severity-ranked findings with file and line references. |
 | `codebase-exploration` | Builds an evidence-based map of an unfamiliar repository, its entry points, commands, conventions, and dependency graph before any change, staying read-only. |
+| `codebase-quality-audit` | Audits an entire codebase or subsystem tree read-only using 100% file-manifest partitioning, parallel multi-lens quality scans, adversarial false-positive verification, and issue-ready handoffs. |
 | `copilot-cloud-agent` | Launches and monitors GitHub-hosted Copilot tasks with explicit model selection, task and PR verification, and clear boundaries around unsupported reasoning and context controls. |
 | `documentation-maintenance` | Keeps README, API docs, architecture notes, ADRs, and changelogs accurate when code, configuration, commands, or behavior change. |
 | `external-skill-review` | Reviews third-party agent skills as untrusted code before installing or updating them, assessing provenance, scripts, hidden Unicode, network and secret access, and supply-chain risk. |
-| `git-and-pr-workflow` | Guides Git branching, atomic commits, rebasing, conflict resolution, worktrees, pull request descriptions, and safely finishing a branch. |
-| `parallel-worktree-delivery` | Orchestrates multi-agent worktree fleets with exclusive ownership, dependency waves, one-branch-at-a-time integration, conflict handling, and post-merge gates. |
+| `git-and-pr-workflow` | Guides Git branching, atomic commits, rebasing, conflict resolution, worktrees, pull request descriptions, PR review-thread resolution, promotion PRs, and safely finishing a branch. |
+| `issue-backlog-authoring` | Verifies candidate findings adversarially, deduplicates against open and recently closed issues, decomposes XL epics into verifiable S/M issues, enforces concurrent-agent claim hygiene, and verifies post-merge closure. |
+| `parallel-worktree-delivery` | Orchestrates multi-agent worktree fleets with exclusive ownership, rolling slot backfill, compact worker gate contracts, one-branch-at-a-time integration, conflict handling, and post-merge gates. |
 | `planning-and-task-breakdown` | Decomposes an approved specification into small, ordered, dependency-aware tasks with acceptance criteria and verification commands, and flags safely parallelizable work. |
 | `refactoring-and-dead-code-removal` | Changes code structure without changing behavior and removes unused code safely, making one mechanical change at a time against a passing baseline and proving code is dead before deleting it. |
 | `repository-agent-bootstrap` | Audits and bootstraps repository-owned agent customization: `AGENTS.md`, repository and path-scoped instructions, custom agents, and skills. |
 | `requirements-and-spec-writing` | Turns an ambiguous or large request into an agreed written specification covering objective, requirements, non-goals, interfaces, acceptance criteria, and rollout. |
 | `security-review` | Performs threat-focused security review of a change or component using STRIDE, checking authentication, authorization, injection, secrets, dependencies, and untrusted data. |
+| `session-handoff-and-recovery` | Reconciles live Git, worktree, PR, and issue state before resuming interrupted work, prevents collisions with concurrent sibling sessions, fails closed on uncertain external writes, and records durable session handoffs. |
 | `shadow-architecture` | Sets up and maintains a `.shadow` graph, records human-approved decisions, preserves accepted history through supersession, and renders reviewed records. |
 | `shadow-dream` | Generates evidence-linked future-state architecture options, tradeoffs, migration paths, rollback plans, and a proposal that remains subject to explicit human approval. |
 | `shadow-drift` | Checks a `.shadow` graph read-only for integrity, stale decisions, unresolved relations, missing evidence, stale derived output, and implementation drift. |
@@ -117,8 +123,10 @@ command surface.
 | `skill-creator` | Creates, audits, and improves Agent Skills: intent capture, routing, progressive disclosure, frontmatter validation, and bounded session-informed optimization with private evidence and measured-benefit limits. |
 | `systematic-debugging` | Reproduces failures, captures exact error output, isolates the root cause, and fixes the cause rather than the symptom. |
 | `test-driven-development` | Drives implementation with the red-green-refactor cycle: a failing behavior test first, minimum code to pass, then refactor while green. |
+| `ui-prototype-exploration` | Explores 3-5 structurally distinct interactive HTML UI prototypes with a side-by-side switcher before coding, hybridizes selected directions with scratch cleanup, and enforces production visual parity via `browser-ui-verification`. |
 | `verification-before-completion` | Requires fresh command evidence before any claim that work is done, fixed, passing, or ready. |
 | `verification-discipline` | Hardens tests and CI so green results are meaningful through red-green proof, independent assertions, bounded expensive checks, report-only adoption, and build-purity checks. |
+| `visual-html-briefing` | Generates scannable, offline-safe single-file HTML briefings with inline CSS/SVG, secret redaction, clean output-path hygiene, verification results, and open decisions for 1-2 minute human review. |
 | `wayfinder-planning` | Navigates Wayfinder decision maps, fog of war, and frontier tickets through bounded autonomous decision loops that resolve frontier work one claim at a time, verify each atomic synchronization, and continue within budgets and substantive stop conditions. |
 | `web-research-and-verification` | Answers questions that depend on current external information by detecting the version in use, preferring authoritative sources, corroborating, and citing URLs. |
 
@@ -204,6 +212,9 @@ Versioned workflow pack manifests, registry validation, and transactional pack
 selection are documented in
 [`docs/workflow-packs.md`](docs/workflow-packs.md). Workflow pack composition
 evaluation is documented in [`docs/evaluations.md`](docs/evaluations.md).
+Packaging decision criteria (Skill vs. Workflow Pack vs. Custom Agent vs. CI
+Harness) and sanitized least-privilege custom-agent reference templates are
+documented in [`docs/custom-agent-patterns.md`](docs/custom-agent-patterns.md).
 
 ## Repository layout
 
@@ -255,6 +266,7 @@ agent-skills/
 | Command | Runs | Purpose |
 |---|---|---|
 | `npm run validate` | Repository validators | Validate skills, improvement policy, behavior/routing suites, and structural pack bindings. |
+| `npm run catalog:health` | Static catalog health diagnostics | Check N6 pairwise description collisions and N7 Level 1/Level 2 context budgets, negative boundaries, and reference TOCs (`catalog:health:json` for JSON). |
 | `npm run skill:create -- --name <slug> --description <text> [--author <name>] [--references] [--scripts] [--assets]` | First-party skill scaffolder | Create a validated portable skill and per-skill behavior and routing fixtures without overwriting existing paths. |
 | `npm run improvement:validate` | Improvement policy validator | Validate budgets and protected-path configuration. |
 | `npm run improvement:preflight -- --item <item.json> --run <run.json>` | Improvement preflight | Validate approval, lease, scope, and budgets before editing. |

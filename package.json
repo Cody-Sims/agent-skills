@@ -12,6 +12,8 @@
     "validate": "node scripts/validate-skills.mjs && node scripts/continuous-improvement.mjs validate-policy && node scripts/validate-evaluations.mjs && node scripts/validate-pack-evaluations.mjs --structural",
     "validate:json": "node scripts/validate-skills.mjs --format json",
     "validate:portable": "node scripts/validate-skills.mjs --profile portable",
+    "catalog:health": "node scripts/check-catalog-health.mjs",
+    "catalog:health:json": "node scripts/check-catalog-health.mjs --json",
     "skill:create": "node scripts/create-skill.mjs",
     "registry": "node scripts/generate-registry.mjs",
     "registry:check": "node scripts/generate-registry.mjs --check",

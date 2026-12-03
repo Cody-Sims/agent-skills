@@ -3,44 +3,175 @@
   "skills": {
     "agent-tool-interface-design": {
       "category": "architecture",
-      "tags": ["agent-tools", "cli", "code-execution", "mcp"],
+      "tags": [
+        "agent-tools",
+        "cli",
+        "code-execution",
+        "mcp"
+      ],
       "inputs": [
-        { "type": "tooling-requirements", "description": "Agent workflows, supported hosts, trust boundaries, and operational constraints for an integration." },
-        { "type": "candidate-interfaces", "description": "Existing CLIs, SDKs, APIs, MCP servers, or code-execution environments to compare." }
+        {
+          "type": "tooling-requirements",
+          "description": "Agent workflows, supported hosts, trust boundaries, and operational constraints for an integration."
+        },
+        {
+          "type": "candidate-interfaces",
+          "description": "Existing CLIs, SDKs, APIs, MCP servers, or code-execution environments to compare."
+        }
       ],
       "outputs": [
-        { "type": "interface-decision", "description": "An evidence-backed CLI, direct MCP, code-execution, or hybrid interface decision with a bounded contract." },
-        { "type": "evaluation-plan", "description": "Representative benchmark cases and measurable success, context, latency, state, and security criteria." }
+        {
+          "type": "interface-decision",
+          "description": "An evidence-backed CLI, direct MCP, code-execution, or hybrid interface decision with a bounded contract."
+        },
+        {
+          "type": "evaluation-plan",
+          "description": "Representative benchmark cases and measurable success, context, latency, state, and security criteria."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["code-execution", "network-access", "security-design"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "code-execution",
+          "network-access",
+          "security-design"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["security-review", "shadow-architecture", "wayfinder-planning"],
+      "relatedSkills": [
+        "security-review",
+        "shadow-architecture",
+        "wayfinder-planning"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Decide whether this agent integration should use a CLI, MCP, or code-over-MCP and define the interface contract.",
         "Reduce this MCP server's tool sprawl and benchmark the replacement against the current interface."
       ]
     },
-    "code-review": {
+    "browser-ui-verification": {
       "category": "quality",
-      "tags": ["correctness", "diff", "pull-request", "review"],
+      "tags": [
+        "accessibility",
+        "browser",
+        "screenshots",
+        "uat",
+        "visual-verification"
+      ],
       "inputs": [
-        { "type": "diff", "description": "A branch, pull request, or set of staged or unstaged changes." }
+        {
+          "type": "target-url",
+          "description": "A live frontend URL, branch or revision, and reachable dependent backend services to verify."
+        },
+        {
+          "type": "verification-scope",
+          "description": "Target routes, desktop and mobile viewports, browser engines, and optional prototype or baseline views."
+        }
       ],
       "outputs": [
-        { "type": "review-findings", "description": "Severity-ranked, actionable findings with file and line references." }
+        {
+          "type": "uat-evidence-report",
+          "description": "Visually inspected screenshot findings, viewport overflow measurements, runtime console and network telemetry, and cleanup status."
+        }
       ],
-      "risk": { "level": "low", "factors": ["read-only"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "browser-automation",
+          "network-access"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "conditional",
+          "notes": "Requires a live target URL and headless browser automation such as Playwright."
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "conditional",
+          "notes": "Requires a live target URL and headless browser automation such as Playwright."
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "conditional",
+          "notes": "Requires a live target URL and headless browser automation such as Playwright."
+        }
       ],
-      "relatedSkills": ["security-review", "verification-discipline"],
+      "relatedSkills": [
+        "systematic-debugging",
+        "ui-prototype-exploration",
+        "verification-before-completion"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Run visual UAT on the checkout page across desktop and mobile viewports, checking overflow, console/network errors, and screenshots.",
+        "Verify this clipped modal against the approved prototype with live browser telemetry and inspected screenshots."
+      ]
+    },
+    "code-review": {
+      "category": "quality",
+      "tags": [
+        "correctness",
+        "diff",
+        "pull-request",
+        "review"
+      ],
+      "inputs": [
+        {
+          "type": "diff",
+          "description": "A branch, pull request, or set of staged or unstaged changes."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "review-findings",
+          "description": "Severity-ranked, actionable findings with file and line references."
+        }
+      ],
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "security-review",
+        "verification-discipline"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Review this pull request for correctness and regressions.",
@@ -49,42 +180,164 @@
     },
     "codebase-exploration": {
       "category": "discovery",
-      "tags": ["architecture", "codebase", "onboarding", "read-only"],
+      "tags": [
+        "architecture",
+        "codebase",
+        "onboarding",
+        "read-only"
+      ],
       "inputs": [
-        { "type": "repository", "description": "An unfamiliar repository or component to map before modification." }
+        {
+          "type": "repository",
+          "description": "An unfamiliar repository or component to map before modification."
+        }
       ],
       "outputs": [
-        { "type": "repository-map", "description": "An evidence-based map of entry points, commands, boundaries, and change sites." }
+        {
+          "type": "repository-map",
+          "description": "An evidence-based map of entry points, commands, boundaries, and change sites."
+        }
       ],
-      "risk": { "level": "low", "factors": ["read-only"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["systematic-debugging", "web-research-and-verification"],
+      "relatedSkills": [
+        "systematic-debugging",
+        "web-research-and-verification"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Map this repository before we change the authentication flow.",
         "Find the entry points, test commands, and smallest correct edit location."
       ]
     },
-    "copilot-cloud-agent": {
-      "category": "delivery",
-      "tags": ["cloud-agent", "github", "hosted-task", "model-selection"],
+    "codebase-quality-audit": {
+      "category": "quality",
+      "tags": [
+        "audit",
+        "codebase",
+        "dead-code",
+        "quality",
+        "read-only"
+      ],
       "inputs": [
-        { "type": "cloud-task-request", "description": "A repository, bounded prompt, base ref, pull-request preference, and optional hosted model." }
+        {
+          "type": "repository",
+          "description": "Target repository or subsystem tree and explicit exclusion rules for a full read-only quality audit."
+        }
       ],
       "outputs": [
-        { "type": "cloud-task", "description": "A verified hosted task with task, session, model, branch, and pull-request metadata." }
+        {
+          "type": "audit-findings",
+          "description": "Coverage-accounted, adversarially verified findings ranked by severity and effort for backlog or refactoring handoff."
+        }
       ],
-      "risk": { "level": "high", "factors": ["remote-write", "repository-write", "usage-cost"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": "Requires authenticated access to GitHub's cloud-agent API." },
-        { "runtime": "github-copilot", "status": "compatible", "notes": "Requires authenticated access to GitHub's cloud-agent API." },
-        { "runtime": "openai-codex", "status": "compatible", "notes": "Requires authenticated access to GitHub's cloud-agent API." }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["git-and-pr-workflow", "verification-before-completion"],
+      "relatedSkills": [
+        "code-review",
+        "codebase-exploration",
+        "issue-backlog-authoring",
+        "refactoring-and-dead-code-removal",
+        "security-review",
+        "shadow-observe"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Run a read-only full-codebase quality audit with 100% file-manifest coverage and adversarial verification.",
+        "Audit this subsystem tree for verified bugs, provable dead code, bloat, duplication, and stale docs without editing files."
+      ]
+    },
+    "copilot-cloud-agent": {
+      "category": "delivery",
+      "tags": [
+        "cloud-agent",
+        "github",
+        "hosted-task",
+        "model-selection"
+      ],
+      "inputs": [
+        {
+          "type": "cloud-task-request",
+          "description": "A repository, bounded prompt, base ref, pull-request preference, and optional hosted model."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "cloud-task",
+          "description": "A verified hosted task with task, session, model, branch, and pull-request metadata."
+        }
+      ],
+      "risk": {
+        "level": "high",
+        "factors": [
+          "remote-write",
+          "repository-write",
+          "usage-cost"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": "Requires authenticated access to GitHub's cloud-agent API."
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": "Requires authenticated access to GitHub's cloud-agent API."
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": "Requires authenticated access to GitHub's cloud-agent API."
+        }
+      ],
+      "relatedSkills": [
+        "git-and-pr-workflow",
+        "verification-before-completion"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Launch a GitHub Copilot cloud agent with GPT-5.6 Sol and create a pull request.",
@@ -93,21 +346,55 @@
     },
     "documentation-maintenance": {
       "category": "documentation",
-      "tags": ["adr", "changelog", "documentation", "readme"],
+      "tags": [
+        "adr",
+        "changelog",
+        "documentation",
+        "readme"
+      ],
       "inputs": [
-        { "type": "code-change", "description": "A code, configuration, command, interface, or behavior change." },
-        { "type": "documentation-request", "description": "A request for an ADR, changelog entry, or documentation repair." }
+        {
+          "type": "code-change",
+          "description": "A code, configuration, command, interface, or behavior change."
+        },
+        {
+          "type": "documentation-request",
+          "description": "A request for an ADR, changelog entry, or documentation repair."
+        }
       ],
       "outputs": [
-        { "type": "documentation-change", "description": "Accurate, runnable documentation aligned with current behavior." }
+        {
+          "type": "documentation-change",
+          "description": "Accurate, runnable documentation aligned with current behavior."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["requirements-and-spec-writing", "shadow-architecture"],
+      "relatedSkills": [
+        "requirements-and-spec-writing",
+        "shadow-architecture"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Update the README and changelog for this command change.",
@@ -116,20 +403,52 @@
     },
     "external-skill-review": {
       "category": "security",
-      "tags": ["agent-skill", "provenance", "supply-chain", "untrusted-code"],
+      "tags": [
+        "agent-skill",
+        "provenance",
+        "supply-chain",
+        "untrusted-code"
+      ],
       "inputs": [
-        { "type": "skill-package", "description": "A third-party skill directory or installation candidate." }
+        {
+          "type": "skill-package",
+          "description": "A third-party skill directory or installation candidate."
+        }
       ],
       "outputs": [
-        { "type": "risk-assessment", "description": "A provenance and supply-chain assessment with an install recommendation." }
+        {
+          "type": "risk-assessment",
+          "description": "A provenance and supply-chain assessment with an install recommendation."
+        }
       ],
-      "risk": { "level": "low", "factors": ["read-only", "untrusted-content"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only",
+          "untrusted-content"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["security-review", "skill-creator"],
+      "relatedSkills": [
+        "security-review",
+        "skill-creator"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Audit this third-party skill before I install it.",
@@ -138,42 +457,166 @@
     },
     "git-and-pr-workflow": {
       "category": "delivery",
-      "tags": ["branching", "commits", "git", "pull-request"],
+      "tags": [
+        "branching",
+        "commits",
+        "git",
+        "pull-request"
+      ],
       "inputs": [
-        { "type": "git-repository", "description": "A repository with changes to branch, commit, rebase, or submit." }
+        {
+          "type": "git-repository",
+          "description": "A repository with changes to branch, commit, rebase, or submit."
+        }
       ],
       "outputs": [
-        { "type": "git-change", "description": "A reviewable branch, atomic commit history, or pull request." }
+        {
+          "type": "git-change",
+          "description": "A reviewable branch, atomic commit history, or pull request."
+        }
       ],
-      "risk": { "level": "high", "factors": ["history-rewrite", "remote-write", "repository-write"] },
+      "risk": {
+        "level": "high",
+        "factors": [
+          "history-rewrite",
+          "remote-write",
+          "repository-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["code-review", "parallel-worktree-delivery"],
+      "relatedSkills": [
+        "code-review",
+        "parallel-worktree-delivery"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Create an atomic commit and open a pull request for these changes.",
         "Safely rebase my unshared branch and resolve its conflicts."
       ]
     },
-    "parallel-worktree-delivery": {
-      "category": "delivery",
-      "tags": ["git", "integration", "multi-agent", "worktree"],
+    "issue-backlog-authoring": {
+      "category": "planning",
+      "tags": [
+        "backlog",
+        "deduplication",
+        "github-issues",
+        "issue-tracker",
+        "triage"
+      ],
       "inputs": [
-        { "type": "task-plan", "description": "A dependency-aware plan with safely partitioned file ownership." }
+        {
+          "type": "candidate-findings",
+          "description": "Unverified bug reports, audit findings, XL epics, or target tracker issues."
+        }
       ],
       "outputs": [
-        { "type": "integrated-change", "description": "A verified integration branch assembled from isolated worktree changes." }
+        {
+          "type": "backlog-issues",
+          "description": "Verified, deduplicated S/M tracker issues with anchors, acceptance criteria, claims, and closure checks."
+        }
       ],
-      "risk": { "level": "high", "factors": ["concurrent-write", "history-rewrite", "repository-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "public-disclosure",
+          "remote-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["git-and-pr-workflow", "planning-and-task-breakdown", "verification-before-completion"],
+      "relatedSkills": [
+        "git-and-pr-workflow",
+        "parallel-worktree-delivery",
+        "planning-and-task-breakdown",
+        "requirements-and-spec-writing"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Verify these candidate findings, deduplicate against open and closed issues, and draft S/M backlog issues.",
+        "Re-read and claim an unblocked issue before branching so concurrent agents do not double-claim it."
+      ]
+    },
+    "parallel-worktree-delivery": {
+      "category": "delivery",
+      "tags": [
+        "git",
+        "integration",
+        "multi-agent",
+        "worktree"
+      ],
+      "inputs": [
+        {
+          "type": "task-plan",
+          "description": "A dependency-aware plan with safely partitioned file ownership."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "integrated-change",
+          "description": "A verified integration branch assembled from isolated worktree changes."
+        }
+      ],
+      "risk": {
+        "level": "high",
+        "factors": [
+          "concurrent-write",
+          "history-rewrite",
+          "repository-write"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "git-and-pr-workflow",
+        "planning-and-task-breakdown",
+        "verification-before-completion"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Deliver this migration with parallel agents in isolated worktrees.",
@@ -182,20 +625,51 @@
     },
     "planning-and-task-breakdown": {
       "category": "planning",
-      "tags": ["acceptance-criteria", "dependencies", "planning", "tasks"],
+      "tags": [
+        "acceptance-criteria",
+        "dependencies",
+        "planning",
+        "tasks"
+      ],
       "inputs": [
-        { "type": "approved-specification", "description": "An agreed specification or clearly bounded implementation request." }
+        {
+          "type": "approved-specification",
+          "description": "An agreed specification or clearly bounded implementation request."
+        }
       ],
       "outputs": [
-        { "type": "task-breakdown", "description": "Ordered, dependency-aware tasks with acceptance criteria and verification commands." }
+        {
+          "type": "task-breakdown",
+          "description": "Ordered, dependency-aware tasks with acceptance criteria and verification commands."
+        }
       ],
-      "risk": { "level": "low", "factors": ["read-only"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["parallel-worktree-delivery", "requirements-and-spec-writing"],
+      "relatedSkills": [
+        "parallel-worktree-delivery",
+        "requirements-and-spec-writing"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Break this approved specification into implementation tasks.",
@@ -204,20 +678,52 @@
     },
     "refactoring-and-dead-code-removal": {
       "category": "maintenance",
-      "tags": ["dead-code", "refactoring", "rename", "structure"],
+      "tags": [
+        "dead-code",
+        "refactoring",
+        "rename",
+        "structure"
+      ],
       "inputs": [
-        { "type": "source-code", "description": "Code to restructure, simplify, rename, or prove unused." }
+        {
+          "type": "source-code",
+          "description": "Code to restructure, simplify, rename, or prove unused."
+        }
       ],
       "outputs": [
-        { "type": "refactor", "description": "A behavior-preserving structural change with dead code safely removed." }
+        {
+          "type": "refactor",
+          "description": "A behavior-preserving structural change with dead code safely removed."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["code-execution", "file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "code-execution",
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["test-driven-development", "verification-before-completion"],
+      "relatedSkills": [
+        "test-driven-development",
+        "verification-before-completion"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Extract this module without changing behavior.",
@@ -226,20 +732,52 @@
     },
     "repository-agent-bootstrap": {
       "category": "customization",
-      "tags": ["agent-instructions", "agents-md", "bootstrap", "repository"],
+      "tags": [
+        "agent-instructions",
+        "agents-md",
+        "bootstrap",
+        "repository"
+      ],
       "inputs": [
-        { "type": "repository", "description": "A repository that needs agent instructions, profiles, or skills." }
+        {
+          "type": "repository",
+          "description": "A repository that needs agent instructions, profiles, or skills."
+        }
       ],
       "outputs": [
-        { "type": "customization-plan", "description": "A minimal repository-owned agent customization structure and its files." }
+        {
+          "type": "customization-plan",
+          "description": "A minimal repository-owned agent customization structure and its files."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["file-write", "instruction-change"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "file-write",
+          "instruction-change"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["documentation-maintenance", "skill-creator"],
+      "relatedSkills": [
+        "documentation-maintenance",
+        "skill-creator"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Bootstrap AGENTS.md and repository-owned skills for this project.",
@@ -248,20 +786,51 @@
     },
     "requirements-and-spec-writing": {
       "category": "planning",
-      "tags": ["acceptance-criteria", "design", "requirements", "specification"],
+      "tags": [
+        "acceptance-criteria",
+        "design",
+        "requirements",
+        "specification"
+      ],
       "inputs": [
-        { "type": "request", "description": "An ambiguous or large feature, behavior, or design request." }
+        {
+          "type": "request",
+          "description": "An ambiguous or large feature, behavior, or design request."
+        }
       ],
       "outputs": [
-        { "type": "specification", "description": "An agreed specification with requirements, boundaries, interfaces, and rollout." }
+        {
+          "type": "specification",
+          "description": "An agreed specification with requirements, boundaries, interfaces, and rollout."
+        }
       ],
-      "risk": { "level": "low", "factors": ["read-only"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["documentation-maintenance", "planning-and-task-breakdown"],
+      "relatedSkills": [
+        "documentation-maintenance",
+        "planning-and-task-breakdown"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Turn this feature idea into an implementation-ready specification.",
@@ -270,42 +839,174 @@
     },
     "security-review": {
       "category": "security",
-      "tags": ["authorization", "security", "stride", "threat-model"],
+      "tags": [
+        "authorization",
+        "security",
+        "stride",
+        "threat-model"
+      ],
       "inputs": [
-        { "type": "component", "description": "A code change, endpoint, feature, or integration to review for vulnerabilities." }
+        {
+          "type": "component",
+          "description": "A code change, endpoint, feature, or integration to review for vulnerabilities."
+        }
       ],
       "outputs": [
-        { "type": "threat-report", "description": "Severity-ranked vulnerabilities, threat scenarios, and concrete mitigations." }
+        {
+          "type": "threat-report",
+          "description": "Severity-ranked vulnerabilities, threat scenarios, and concrete mitigations."
+        }
       ],
-      "risk": { "level": "low", "factors": ["read-only", "sensitive-analysis"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only",
+          "sensitive-analysis"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["code-review", "external-skill-review"],
+      "relatedSkills": [
+        "code-review",
+        "external-skill-review"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Threat-model this new webhook endpoint.",
         "Review this authentication change for exploitable vulnerabilities."
       ]
     },
-    "shadow-architecture": {
-      "category": "architecture",
-      "tags": ["architecture", "decision-graph", "governance", "shadow"],
+    "session-handoff-and-recovery": {
+      "category": "delivery",
+      "tags": [
+        "crash-recovery",
+        "handoff",
+        "reconciliation",
+        "session-resume",
+        "sibling-coordination"
+      ],
       "inputs": [
-        { "type": "approved-decision", "description": "A .shadow graph or human-approved architecture decision to record, maintain, supersede, or render." }
+        {
+          "type": "session-handoff",
+          "description": "A prior handoff summary, paused branch or worktree, or interrupted external operation to reconcile."
+        },
+        {
+          "type": "live-repository-state",
+          "description": "Current Git branches, commits, registered worktrees, open pull requests, and issue tracker claims."
+        }
       ],
       "outputs": [
-        { "type": "decision-graph", "description": "A maintained evidence-linked .shadow graph or derived view of reviewed records." }
+        {
+          "type": "reconciled-state-report",
+          "description": "Verified live Git, worktree, PR, issue, and sibling-ownership boundaries highlighting any drift or blocked external writes."
+        },
+        {
+          "type": "durable-handoff",
+          "description": "A structured portable handoff recording coordinates, ownership, completed versus pending items, verification status, blockers, and next safe command."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["architecture-change", "file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "concurrent-write",
+          "experimental-workflow",
+          "remote-write",
+          "repository-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["documentation-maintenance", "shadow-dream", "shadow-drift", "shadow-observe"],
+      "relatedSkills": [
+        "git-and-pr-workflow",
+        "parallel-worktree-delivery",
+        "wayfinder-planning"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Resume this paused feature by reconciling the stale handoff against live Git branches, worktrees, PRs, and issues before editing.",
+        "Check active sibling worktrees and issue claims, fail closed on an uncertain interrupted remote write, and write a durable handoff."
+      ]
+    },
+    "shadow-architecture": {
+      "category": "architecture",
+      "tags": [
+        "architecture",
+        "decision-graph",
+        "governance",
+        "shadow"
+      ],
+      "inputs": [
+        {
+          "type": "approved-decision",
+          "description": "A .shadow graph or human-approved architecture decision to record, maintain, supersede, or render."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "decision-graph",
+          "description": "A maintained evidence-linked .shadow graph or derived view of reviewed records."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "architecture-change",
+          "file-write"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "documentation-maintenance",
+        "shadow-dream",
+        "shadow-drift",
+        "shadow-observe"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Record this human-approved architecture decision in the .shadow graph.",
@@ -314,20 +1015,53 @@
     },
     "shadow-dream": {
       "category": "architecture",
-      "tags": ["architecture", "future-state", "proposal", "shadow"],
+      "tags": [
+        "architecture",
+        "future-state",
+        "proposal",
+        "shadow"
+      ],
       "inputs": [
-        { "type": "shadow-observations", "description": "Evidence-linked current-state observations and accepted constraints for a future-state architecture question." }
+        {
+          "type": "shadow-observations",
+          "description": "Evidence-linked current-state observations and accepted constraints for a future-state architecture question."
+        }
       ],
       "outputs": [
-        { "type": "architecture-proposal", "description": "Reviewable future-state options, tradeoffs, recommendation, migration stages, rollback, and approval gate." }
+        {
+          "type": "architecture-proposal",
+          "description": "Reviewable future-state options, tradeoffs, recommendation, migration stages, rollback, and approval gate."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["architecture-proposal", "file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "architecture-proposal",
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["requirements-and-spec-writing", "shadow-architecture", "shadow-observe"],
+      "relatedSkills": [
+        "requirements-and-spec-writing",
+        "shadow-architecture",
+        "shadow-observe"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Dream two future-state architectures from these Shadow observations and compare their migration risks.",
@@ -336,20 +1070,53 @@
     },
     "shadow-drift": {
       "category": "architecture",
-      "tags": ["architecture", "drift", "read-only", "shadow"],
+      "tags": [
+        "architecture",
+        "drift",
+        "read-only",
+        "shadow"
+      ],
       "inputs": [
-        { "type": "decision-graph", "description": "A repository-owned .shadow graph and current implementation evidence to validate read-only." }
+        {
+          "type": "decision-graph",
+          "description": "A repository-owned .shadow graph and current implementation evidence to validate read-only."
+        }
       ],
       "outputs": [
-        { "type": "drift-report", "description": "Evidence-linked aligned, drifted, stale, unknown, and graph-integrity findings." }
+        {
+          "type": "drift-report",
+          "description": "Evidence-linked aligned, drifted, stale, unknown, and graph-integrity findings."
+        }
       ],
-      "risk": { "level": "low", "factors": ["local-execution", "read-only"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "local-execution",
+          "read-only"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["shadow-architecture", "shadow-observe", "verification-before-completion"],
+      "relatedSkills": [
+        "shadow-architecture",
+        "shadow-observe",
+        "verification-before-completion"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Check this .shadow graph for architecture drift without repairing it.",
@@ -358,20 +1125,53 @@
     },
     "shadow-observe": {
       "category": "architecture",
-      "tags": ["architecture", "current-state", "observation", "shadow"],
+      "tags": [
+        "architecture",
+        "current-state",
+        "observation",
+        "shadow"
+      ],
       "inputs": [
-        { "type": "repository-scope", "description": "A bounded repository scope and architecture question for read-only current-state analysis." }
+        {
+          "type": "repository-scope",
+          "description": "A bounded repository scope and architecture question for read-only current-state analysis."
+        }
       ],
       "outputs": [
-        { "type": "candidate-observations", "description": "Evidence-linked candidate observations separated into verified claims, inferences, and unknowns." }
+        {
+          "type": "candidate-observations",
+          "description": "Evidence-linked candidate observations separated into verified claims, inferences, and unknowns."
+        }
       ],
-      "risk": { "level": "low", "factors": ["local-execution", "read-only"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "local-execution",
+          "read-only"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["codebase-exploration", "shadow-architecture", "shadow-dream"],
+      "relatedSkills": [
+        "codebase-exploration",
+        "shadow-architecture",
+        "shadow-dream"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Run Shadow on the authentication boundary and return candidate observations.",
@@ -380,20 +1180,52 @@
     },
     "skill-creator": {
       "category": "authoring",
-      "tags": ["agent-skill", "frontmatter", "routing", "skill-authoring"],
+      "tags": [
+        "agent-skill",
+        "frontmatter",
+        "routing",
+        "skill-authoring"
+      ],
       "inputs": [
-        { "type": "skill-requirements", "description": "A capability, realistic trigger requests, or an existing skill to improve." }
+        {
+          "type": "skill-requirements",
+          "description": "A capability, realistic trigger requests, or an existing skill to improve."
+        }
       ],
       "outputs": [
-        { "type": "skill-package", "description": "A validated portable skill directory with reliable routing metadata." }
+        {
+          "type": "skill-package",
+          "description": "A validated portable skill directory with reliable routing metadata."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["file-write", "instruction-change"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "file-write",
+          "instruction-change"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["external-skill-review", "repository-agent-bootstrap"],
+      "relatedSkills": [
+        "external-skill-review",
+        "repository-agent-bootstrap"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Create a portable skill for database migration reviews.",
@@ -402,20 +1234,52 @@
     },
     "systematic-debugging": {
       "category": "maintenance",
-      "tags": ["debugging", "failure", "reproduction", "root-cause"],
+      "tags": [
+        "debugging",
+        "failure",
+        "reproduction",
+        "root-cause"
+      ],
       "inputs": [
-        { "type": "failure", "description": "A bug, failing test, build error, crash, or unexpected behavior." }
+        {
+          "type": "failure",
+          "description": "A bug, failing test, build error, crash, or unexpected behavior."
+        }
       ],
       "outputs": [
-        { "type": "root-cause-fix", "description": "A reproduced diagnosis and verified fix for the underlying cause." }
+        {
+          "type": "root-cause-fix",
+          "description": "A reproduced diagnosis and verified fix for the underlying cause."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["code-execution", "file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "code-execution",
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["codebase-exploration", "test-driven-development"],
+      "relatedSkills": [
+        "codebase-exploration",
+        "test-driven-development"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Reproduce and fix this intermittent test failure.",
@@ -424,42 +1288,170 @@
     },
     "test-driven-development": {
       "category": "quality",
-      "tags": ["behavior", "red-green-refactor", "testing", "tdd"],
+      "tags": [
+        "behavior",
+        "red-green-refactor",
+        "testing",
+        "tdd"
+      ],
       "inputs": [
-        { "type": "behavior-requirement", "description": "A feature or reproducible bug whose behavior can be tested first." }
+        {
+          "type": "behavior-requirement",
+          "description": "A feature or reproducible bug whose behavior can be tested first."
+        }
       ],
       "outputs": [
-        { "type": "tested-implementation", "description": "A minimal implementation developed through a demonstrated red-green-refactor cycle." }
+        {
+          "type": "tested-implementation",
+          "description": "A minimal implementation developed through a demonstrated red-green-refactor cycle."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["code-execution", "file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "code-execution",
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["systematic-debugging", "verification-discipline"],
+      "relatedSkills": [
+        "systematic-debugging",
+        "verification-discipline"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Add this behavior using red-green-refactor.",
         "Write a failing regression test before fixing this bug."
       ]
     },
-    "verification-before-completion": {
-      "category": "quality",
-      "tags": ["completion", "evidence", "validation", "verification"],
+    "ui-prototype-exploration": {
+      "category": "planning",
+      "tags": [
+        "html-prototype",
+        "layout",
+        "ui-design",
+        "visual-parity"
+      ],
       "inputs": [
-        { "type": "completion-claim", "description": "A claim that work is fixed, passing, ready, or complete." }
+        {
+          "type": "app-conventions",
+          "description": "Existing application sizing, typography, spacing, theme tokens, and target desktop/mobile viewports."
+        },
+        {
+          "type": "ui-goal",
+          "description": "A screen, layout, navigation model, or UX flow to explore before production implementation."
+        }
       ],
       "outputs": [
-        { "type": "verification-report", "description": "Fresh command or artifact evidence supporting or rejecting the claim." }
+        {
+          "type": "prototype-switcher",
+          "description": "Three to five structurally distinct interactive HTML prototypes with a side-by-side switcher index and tradeoff notes."
+        },
+        {
+          "type": "parity-handoff",
+          "description": "A converged target prototype with superseded scratch files removed and a browser-ui-verification desktop/mobile visual parity handoff."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["code-execution", "read-only"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "scratch-artifacts",
+          "ui-implementation"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["code-review", "verification-discipline"],
+      "relatedSkills": [
+        "browser-ui-verification",
+        "requirements-and-spec-writing",
+        "verification-before-completion",
+        "visual-html-briefing"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Build four structurally distinct interactive HTML prototypes with a switcher index before coding this new screen.",
+        "Hybridize prototype A navigation with prototype B detail drawer, clean up discarded scratch files, and verify visual parity after implementation."
+      ]
+    },
+    "verification-before-completion": {
+      "category": "quality",
+      "tags": [
+        "completion",
+        "evidence",
+        "validation",
+        "verification"
+      ],
+      "inputs": [
+        {
+          "type": "completion-claim",
+          "description": "A claim that work is fixed, passing, ready, or complete."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "verification-report",
+          "description": "Fresh command or artifact evidence supporting or rejecting the claim."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "code-execution",
+          "read-only"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "code-review",
+        "verification-discipline"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Verify this fix is actually complete before reporting success.",
@@ -468,46 +1460,186 @@
     },
     "verification-discipline": {
       "category": "quality",
-      "tags": ["ci", "invariants", "test-quality", "verification"],
+      "tags": [
+        "ci",
+        "invariants",
+        "test-quality",
+        "verification"
+      ],
       "inputs": [
-        { "type": "test-suite", "description": "Tests or CI validation whose green result may be weak or misleading." }
+        {
+          "type": "test-suite",
+          "description": "Tests or CI validation whose green result may be weak or misleading."
+        }
       ],
       "outputs": [
-        { "type": "validation-report", "description": "A hardened validation design with credible assertions and enforced invariants." }
+        {
+          "type": "validation-report",
+          "description": "A hardened validation design with credible assertions and enforced invariants."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["code-execution", "file-write"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "code-execution",
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["test-driven-development", "verification-before-completion"],
+      "relatedSkills": [
+        "test-driven-development",
+        "verification-before-completion"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Audit these suspiciously green tests for vacuous assertions.",
         "Harden this CI gate so it enforces the intended invariant."
       ]
     },
-    "wayfinder-planning": {
-      "category": "planning",
-      "tags": ["autonomous", "bounded", "decision-map", "fog-of-war", "frontier", "resume", "sequential", "uncertainty"],
+    "visual-html-briefing": {
+      "category": "documentation",
+      "tags": [
+        "briefing",
+        "executive-summary",
+        "html",
+        "offline",
+        "reporting"
+      ],
       "inputs": [
-        { "type": "ambiguous-effort", "description": "A long-running ambiguous effort to chart, resume, or replan across sessions." },
-        { "type": "tracker-adapter", "description": "A tracker adapter with snapshot, claim, revision, frontier, and atomic mutation support." },
-        { "type": "wayfinder-map", "description": "An optional existing parent map with child decision tickets and live frontier state." }
+        {
+          "type": "synthesis-artifacts",
+          "description": "Complex plans, research syntheses, codebase audits, visual diffs, or post-delivery verification results."
+        }
       ],
       "outputs": [
-        { "type": "decision-map", "description": "A verified Wayfinder map with linked decisions, current fog, blockers, and frontier." },
-        { "type": "decision-resolution", "description": "A bounded sequence of frontier decisions resolved with a single live claim at a time and atomically synchronized with the parent map." },
-        { "type": "decision-loop-report", "description": "A compact report of completed cycles, remaining budget, verified frontier state, and the substantive stop or handoff reason." }
+        {
+          "type": "html-briefing",
+          "description": "A scannable, offline-safe single-file HTML briefing with redacted secrets and clean output path hygiene."
+        }
       ],
-      "risk": { "level": "high", "factors": ["experimental-workflow", "remote-write", "untrusted-content"] },
+      "risk": {
+        "level": "low",
+        "factors": [
+          "file-write"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": "Requires a tracker adapter implementing the concurrency, revision, and atomic-update contract." },
-        { "runtime": "github-copilot", "status": "compatible", "notes": "Requires a tracker adapter implementing the concurrency, revision, and atomic-update contract." },
-        { "runtime": "openai-codex", "status": "compatible", "notes": "Requires a tracker adapter implementing the concurrency, revision, and atomic-update contract." }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["git-and-pr-workflow", "parallel-worktree-delivery", "planning-and-task-breakdown", "requirements-and-spec-writing", "shadow-architecture"],
+      "relatedSkills": [
+        "code-review",
+        "documentation-maintenance",
+        "planning-and-task-breakdown",
+        "requirements-and-spec-writing"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Generate a scannable, offline-safe single-file HTML briefing summarizing this codebase audit and its open decisions.",
+        "Create a zero-CDN post-delivery overview.html with key metrics, inline SVG architecture view, and verification results."
+      ]
+    },
+    "wayfinder-planning": {
+      "category": "planning",
+      "tags": [
+        "autonomous",
+        "bounded",
+        "decision-map",
+        "fog-of-war",
+        "frontier",
+        "resume",
+        "sequential",
+        "uncertainty"
+      ],
+      "inputs": [
+        {
+          "type": "ambiguous-effort",
+          "description": "A long-running ambiguous effort to chart, resume, or replan across sessions."
+        },
+        {
+          "type": "tracker-adapter",
+          "description": "A tracker adapter with snapshot, claim, revision, frontier, and atomic mutation support."
+        },
+        {
+          "type": "wayfinder-map",
+          "description": "An optional existing parent map with child decision tickets and live frontier state."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "decision-map",
+          "description": "A verified Wayfinder map with linked decisions, current fog, blockers, and frontier."
+        },
+        {
+          "type": "decision-resolution",
+          "description": "A bounded sequence of frontier decisions resolved with a single live claim at a time and atomically synchronized with the parent map."
+        },
+        {
+          "type": "decision-loop-report",
+          "description": "A compact report of completed cycles, remaining budget, verified frontier state, and the substantive stop or handoff reason."
+        }
+      ],
+      "risk": {
+        "level": "high",
+        "factors": [
+          "experimental-workflow",
+          "remote-write",
+          "untrusted-content"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": "Requires a tracker adapter implementing the concurrency, revision, and atomic-update contract."
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": "Requires a tracker adapter implementing the concurrency, revision, and atomic-update contract."
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": "Requires a tracker adapter implementing the concurrency, revision, and atomic-update contract."
+        }
+      ],
+      "relatedSkills": [
+        "git-and-pr-workflow",
+        "parallel-worktree-delivery",
+        "planning-and-task-breakdown",
+        "requirements-and-spec-writing",
+        "shadow-architecture"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Chart this ambiguous multi-session effort as a Wayfinder map with fog of war and frontier decision tickets.",
@@ -517,20 +1649,52 @@
     },
     "web-research-and-verification": {
       "category": "discovery",
-      "tags": ["citations", "current-information", "research", "web"],
+      "tags": [
+        "citations",
+        "current-information",
+        "research",
+        "web"
+      ],
       "inputs": [
-        { "type": "research-question", "description": "A question that depends on current external APIs, releases, standards, or vulnerabilities." }
+        {
+          "type": "research-question",
+          "description": "A question that depends on current external APIs, releases, standards, or vulnerabilities."
+        }
       ],
       "outputs": [
-        { "type": "research-report", "description": "A source-backed answer separating verified facts from inference." }
+        {
+          "type": "research-report",
+          "description": "A source-backed answer separating verified facts from inference."
+        }
       ],
-      "risk": { "level": "medium", "factors": ["network-access", "untrusted-content"] },
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "network-access",
+          "untrusted-content"
+        ]
+      },
       "runtimeCompatibility": [
-        { "runtime": "claude-code", "status": "compatible", "notes": null },
-        { "runtime": "github-copilot", "status": "compatible", "notes": null },
-        { "runtime": "openai-codex", "status": "compatible", "notes": null }
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
       ],
-      "relatedSkills": ["codebase-exploration", "documentation-maintenance"],
+      "relatedSkills": [
+        "codebase-exploration",
+        "documentation-maintenance"
+      ],
       "conflictingSkills": [],
       "examplePrompts": [
         "Research the current API behavior and cite primary sources.",

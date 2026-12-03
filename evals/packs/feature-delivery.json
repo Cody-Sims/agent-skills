@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "name": "feature-delivery-composition",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "source": {
-    "registrySha256": "0043dbdd7f5e6eab474350b95f8896803d08949017ea60ce2a1d0d3b6c70df4f",
-    "memberTreeSha256": "d069228ce7ff2bafcbdaa74696f47f2c3b5c7726d46e58e4c2f5d532a91f6c94",
+    "registrySha256": "22aa8f557101898089048cb28a2edee4a8a10325980682ca4195518943d327d8",
+    "memberTreeSha256": "4c119281fda5394cb72b1db0a503e5506dadbd7fd38477d28b227bf3fb439c7a",
     "suitePath": "evals/packs/feature-delivery.json"
   },
   "pack": {
     "name": "feature-delivery",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "members": [
       {
         "name": "code-review",
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       {
         "name": "documentation-maintenance",
@@ -29,11 +29,11 @@
       },
       {
         "name": "test-driven-development",
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       {
         "name": "verification-before-completion",
-        "version": "1.2.0"
+        "version": "1.3.0"
       }
     ],
     "handoffs": [
@@ -62,7 +62,7 @@
   "adapter": {
     "id": "deterministic-pack-fixture-v1",
     "kind": "fixture",
-    "entrypointSha256": "e3869af1cd64dc8cf516b0cdffb0e137f6e5542ad135ab646729dc6fe82e79c3",
+    "entrypointSha256": "e51b87f2771558cf73f0fbea1c37435d921149ba782f3d940b9c11708edf66e1",
     "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
     "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
   },

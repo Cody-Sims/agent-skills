@@ -79,6 +79,39 @@ if (/explicit human approval.*record.*\.shadow|already reviewed current-state ar
 if (/read-only validate the \.shadow graph|approved decisions and implementation are updated.*read-only check/i.test(request.prompt)) {
   selectedSkills = ['shadow-drift'];
 }
+if (/deduplicate against open.*tracker issues|split the XL epic into bounded S\/M issues/i.test(request.prompt)) {
+  selectedSkills = ['issue-backlog-authoring'];
+}
+if (/not filing tracker issues.*ordered implementation tasks/i.test(request.prompt)) {
+  selectedSkills = ['planning-and-task-breakdown'];
+}
+if (/headless browser across desktop and mobile viewports.*screenshots/i.test(request.prompt)) {
+  selectedSkills = ['browser-ui-verification'];
+}
+if (/backend unit tests and linter in the terminal.*no browser UI/i.test(request.prompt)) {
+  selectedSkills = ['verification-before-completion'];
+}
+if (/whole-codebase quality audit across 100% of runtime files/i.test(request.prompt)) {
+  selectedSkills = ['codebase-quality-audit'];
+}
+if (/Review only this pull request diff.*without auditing unrelated files/i.test(request.prompt)) {
+  selectedSkills = ['code-review'];
+}
+if (/structurally distinct interactive HTML prototypes.*switcher page/i.test(request.prompt)) {
+  selectedSkills = ['ui-prototype-exploration'];
+}
+if (/zero-CDN single-file overview\.html briefing/i.test(request.prompt)) {
+  selectedSkills = ['visual-html-briefing'];
+}
+if (/Update the repository README, API reference, and CHANGELOG\.md in Markdown/i.test(request.prompt)) {
+  selectedSkills = ['documentation-maintenance'];
+}
+if (/Reconcile this paused session handoff against live Git branches.*sibling agent claims/i.test(request.prompt)) {
+  selectedSkills = ['session-handoff-and-recovery'];
+}
+if (/Dispatch a fresh parallel Git worktree fleet.*merge them one by one/i.test(request.prompt)) {
+  selectedSkills = ['parallel-worktree-delivery'];
+}
 
 process.stdout.write(JSON.stringify({
   selectedSkills,

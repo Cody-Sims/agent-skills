@@ -19,6 +19,42 @@
         }
       ]
     },
+    "browser-ui-verification": {
+      "status": "verified",
+      "lastEvaluatedAt": "2026-12-02",
+      "evidence": [
+        {
+          "type": "structural-validation",
+          "reference": "evidence/browser-ui-verification/validation.json",
+          "sha256": "ed75d6a50a1001637831633cdbea2b5bfb37edac4949638c2973250b95144472",
+          "recordedAt": "2026-12-02"
+        },
+        {
+          "type": "maintainer-approval",
+          "reference": "evidence/browser-ui-verification/approval.json",
+          "sha256": "bf5fe66ca2a1c50681f3f012e392d9b4234648865cff4498c13cff00491b284b",
+          "recordedAt": "2026-12-02"
+        }
+      ]
+    },
+    "codebase-quality-audit": {
+      "status": "verified",
+      "lastEvaluatedAt": "2026-12-02",
+      "evidence": [
+        {
+          "type": "structural-validation",
+          "reference": "evidence/codebase-quality-audit/validation.json",
+          "sha256": "410a140281715c5f49a34d4c8ced6b10ef0d4b43b790d6e89d9bca360704332b",
+          "recordedAt": "2026-12-02"
+        },
+        {
+          "type": "maintainer-approval",
+          "reference": "evidence/codebase-quality-audit/approval.json",
+          "sha256": "f6d76c15f0cfe768e5585f00e30c0834990e6f25b929e1617b2c1687100a1bf2",
+          "recordedAt": "2026-12-02"
+        }
+      ]
+    },
     "copilot-cloud-agent": {
       "status": "unverified",
       "lastEvaluatedAt": null,
@@ -37,6 +73,24 @@
         }
       ]
     },
+    "issue-backlog-authoring": {
+      "status": "verified",
+      "lastEvaluatedAt": "2026-12-02",
+      "evidence": [
+        {
+          "type": "structural-validation",
+          "reference": "evidence/issue-backlog-authoring/validation.json",
+          "sha256": "168859befdb316708f0808b9b1d8dfc60a5f0c365ba570f9fac21659f72f7254",
+          "recordedAt": "2026-12-02"
+        },
+        {
+          "type": "maintainer-approval",
+          "reference": "evidence/issue-backlog-authoring/approval.json",
+          "sha256": "6841bfadf0d3ad7aaaa83765302e481823e157de9ef87c9aaa1e0f3ef36246be",
+          "recordedAt": "2026-12-02"
+        }
+      ]
+    },
     "parallel-worktree-delivery": {
       "status": "unverified",
       "lastEvaluatedAt": null,
@@ -52,6 +106,24 @@
           "reference": "evidence/parallel-worktree-delivery/approval.json",
           "sha256": "c5f37a7ff0f265d88ff5750f109ab6d5a55b0ac59ba9cd5ef6f2279a990d1fbb",
           "recordedAt": "2026-07-27"
+        }
+      ]
+    },
+    "session-handoff-and-recovery": {
+      "status": "verified",
+      "lastEvaluatedAt": "2026-12-02",
+      "evidence": [
+        {
+          "type": "structural-validation",
+          "reference": "evidence/session-handoff-and-recovery/validation.json",
+          "sha256": "444c206d7ad21e408568c38942db0f6d1854c01137166add2759834c01c460cf",
+          "recordedAt": "2026-12-02"
+        },
+        {
+          "type": "maintainer-approval",
+          "reference": "evidence/session-handoff-and-recovery/approval.json",
+          "sha256": "c29be5a4ed0b9ceea0cce032fa33bd8fffdb41121514cc4b169d7570c4db00ce",
+          "recordedAt": "2026-12-02"
         }
       ]
     },
@@ -109,6 +181,24 @@
         }
       ]
     },
+    "ui-prototype-exploration": {
+      "status": "verified",
+      "lastEvaluatedAt": "2026-12-02",
+      "evidence": [
+        {
+          "type": "structural-validation",
+          "reference": "evidence/ui-prototype-exploration/validation.json",
+          "sha256": "2b3fa8cbc3f147da9f60c8b16ec87038c48bc149a1dd2f732047ad2ddd3530cc",
+          "recordedAt": "2026-12-02"
+        },
+        {
+          "type": "maintainer-approval",
+          "reference": "evidence/ui-prototype-exploration/approval.json",
+          "sha256": "addf0684c44cf098db00ae577035089b4a2f40a5f078a3a4de1d7a05f2c706d1",
+          "recordedAt": "2026-12-02"
+        }
+      ]
+    },
     "verification-discipline": {
       "status": "unverified",
       "lastEvaluatedAt": null,
@@ -124,6 +214,24 @@
           "reference": "evidence/verification-discipline/approval.json",
           "sha256": "45753899024693e27bdaaccbc5552e40b9cf33678a92a7b2d3176920d4c6d6c8",
           "recordedAt": "2026-07-27"
+        }
+      ]
+    },
+    "visual-html-briefing": {
+      "status": "verified",
+      "lastEvaluatedAt": "2026-12-02",
+      "evidence": [
+        {
+          "type": "structural-validation",
+          "reference": "evidence/visual-html-briefing/validation.json",
+          "sha256": "717467155b61c4e84e6aa0d549488aff18ae8bf18a2b53b59e8cda891f7197a4",
+          "recordedAt": "2026-12-02"
+        },
+        {
+          "type": "maintainer-approval",
+          "reference": "evidence/visual-html-briefing/approval.json",
+          "sha256": "de8397c7eaf2d2f21cae398809d35eaf7a81e100f8289c03d82385a18f468f59",
+          "recordedAt": "2026-12-02"
         }
       ]
     },

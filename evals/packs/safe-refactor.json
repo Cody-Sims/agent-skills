@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
   "name": "safe-refactor-composition",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "source": {
-    "registrySha256": "0043dbdd7f5e6eab474350b95f8896803d08949017ea60ce2a1d0d3b6c70df4f",
-    "memberTreeSha256": "964f57a4be1fdb9c70320f4ddc04951e14f762e8d7ce050240e0766aa6fb120f",
+    "registrySha256": "22aa8f557101898089048cb28a2edee4a8a10325980682ca4195518943d327d8",
+    "memberTreeSha256": "8a092d0609568f9d416c4ab2c466eab47519ef70a2fcaffde180e1392ff617f8",
     "suitePath": "evals/packs/safe-refactor.json"
   },
   "pack": {
     "name": "safe-refactor",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "members": [
       {
         "name": "code-review",
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       {
         "name": "codebase-exploration",
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       {
         "name": "refactoring-and-dead-code-removal",
@@ -25,7 +25,7 @@
       },
       {
         "name": "verification-before-completion",
-        "version": "1.2.0"
+        "version": "1.3.0"
       }
     ],
     "handoffs": [
@@ -46,7 +46,7 @@
   "adapter": {
     "id": "deterministic-pack-fixture-v1",
     "kind": "fixture",
-    "entrypointSha256": "e3869af1cd64dc8cf516b0cdffb0e137f6e5542ad135ab646729dc6fe82e79c3",
+    "entrypointSha256": "e51b87f2771558cf73f0fbea1c37435d921149ba782f3d940b9c11708edf66e1",
     "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
     "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
   },

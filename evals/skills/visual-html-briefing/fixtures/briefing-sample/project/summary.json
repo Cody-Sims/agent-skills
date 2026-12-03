@@ -1,0 +1,8 @@
+{
+  "title": "Release Readiness Summary",
+  "passedChecks": 12,
+  "failedChecks": 0,
+  "openDecisions": [
+    "Confirm staging cutover window"
+  ]
+}

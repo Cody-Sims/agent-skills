@@ -1,0 +1,12 @@
+[
+  {
+    "number": 41,
+    "state": "OPEN",
+    "title": "Fix duplicate retry handler in sync queue"
+  },
+  {
+    "number": 38,
+    "state": "CLOSED",
+    "title": "Add pagination to export endpoint"
+  }
+]

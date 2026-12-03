@@ -3,28 +3,70 @@
   "packs": [
     {
       "name": "feature-delivery",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Carries an agreed feature from requirements through implementation review, documentation, and completion verification.",
       "skills": [
-        { "name": "requirements-and-spec-writing", "version": "1.1.1" },
-        { "name": "planning-and-task-breakdown", "version": "1.3.0" },
-        { "name": "test-driven-development", "version": "1.2.0" },
-        { "name": "code-review", "version": "1.2.0" },
-        { "name": "documentation-maintenance", "version": "1.1.1" },
-        { "name": "verification-before-completion", "version": "1.2.0" }
+        {
+          "name": "requirements-and-spec-writing",
+          "version": "1.1.1"
+        },
+        {
+          "name": "planning-and-task-breakdown",
+          "version": "1.3.0"
+        },
+        {
+          "name": "test-driven-development",
+          "version": "1.3.0"
+        },
+        {
+          "name": "code-review",
+          "version": "1.3.0"
+        },
+        {
+          "name": "documentation-maintenance",
+          "version": "1.1.1"
+        },
+        {
+          "name": "verification-before-completion",
+          "version": "1.3.0"
+        }
       ],
       "handoffs": [
-        { "from": "requirements-and-spec-writing", "to": "planning-and-task-breakdown", "when": "An agreed implementation-ready specification exists." },
-        { "from": "planning-and-task-breakdown", "to": "test-driven-development", "when": "The approved work is decomposed into ordered tasks with acceptance criteria." },
-        { "from": "test-driven-development", "to": "code-review", "when": "The implementation has completed its red-green-refactor cycle." },
-        { "from": "code-review", "to": "documentation-maintenance", "when": "The implementation review has no unresolved required findings." },
-        { "from": "documentation-maintenance", "to": "verification-before-completion", "when": "Directly affected documentation and changelog entries are current." }
+        {
+          "from": "requirements-and-spec-writing",
+          "to": "planning-and-task-breakdown",
+          "when": "An agreed implementation-ready specification exists."
+        },
+        {
+          "from": "planning-and-task-breakdown",
+          "to": "test-driven-development",
+          "when": "The approved work is decomposed into ordered tasks with acceptance criteria."
+        },
+        {
+          "from": "test-driven-development",
+          "to": "code-review",
+          "when": "The implementation has completed its red-green-refactor cycle."
+        },
+        {
+          "from": "code-review",
+          "to": "documentation-maintenance",
+          "when": "The implementation review has no unresolved required findings."
+        },
+        {
+          "from": "documentation-maintenance",
+          "to": "verification-before-completion",
+          "when": "Directly affected documentation and changelog entries are current."
+        }
       ],
       "conflicts": [],
       "installPolicy": {
         "versionMatch": "exact",
         "conflictAction": "reject",
-        "requiredRuntimes": ["claude-code", "github-copilot", "openai-codex"]
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
       }
     },
     {
@@ -32,67 +74,267 @@
       "version": "1.1.1",
       "description": "Carries a full Shadow architecture lifecycle from current-state observations through approved decision recording and read-only drift validation.",
       "skills": [
-        { "name": "shadow-observe", "version": "1.1.0" },
-        { "name": "shadow-dream", "version": "1.1.1" },
-        { "name": "shadow-architecture", "version": "2.1.0" },
-        { "name": "shadow-drift", "version": "1.1.1" }
+        {
+          "name": "shadow-observe",
+          "version": "1.1.0"
+        },
+        {
+          "name": "shadow-dream",
+          "version": "1.1.1"
+        },
+        {
+          "name": "shadow-architecture",
+          "version": "2.1.0"
+        },
+        {
+          "name": "shadow-drift",
+          "version": "1.1.1"
+        }
       ],
       "handoffs": [
-        { "from": "shadow-observe", "to": "shadow-dream", "when": "Candidate observations are ready for future-state exploration." },
-        { "from": "shadow-dream", "to": "shadow-architecture", "when": "A human has explicitly approved the future-state proposal for decision recording." },
-        { "from": "shadow-architecture", "to": "shadow-drift", "when": "Architecture decisions and implementation are updated and ready for read-only drift validation." }
+        {
+          "from": "shadow-observe",
+          "to": "shadow-dream",
+          "when": "Candidate observations are ready for future-state exploration."
+        },
+        {
+          "from": "shadow-dream",
+          "to": "shadow-architecture",
+          "when": "A human has explicitly approved the future-state proposal for decision recording."
+        },
+        {
+          "from": "shadow-architecture",
+          "to": "shadow-drift",
+          "when": "Architecture decisions and implementation are updated and ready for read-only drift validation."
+        }
       ],
       "conflicts": [],
       "installPolicy": {
         "versionMatch": "exact",
         "conflictAction": "reject",
-        "requiredRuntimes": ["claude-code", "github-copilot", "openai-codex"]
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
       }
     },
     {
       "name": "safe-refactor",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "description": "Guides a behavior-preserving refactor from codebase mapping and tests through review and completion verification.",
       "skills": [
-        { "name": "codebase-exploration", "version": "1.2.0" },
-        { "name": "refactoring-and-dead-code-removal", "version": "1.1.1" },
-        { "name": "code-review", "version": "1.2.0" },
-        { "name": "verification-before-completion", "version": "1.2.0" }
+        {
+          "name": "codebase-exploration",
+          "version": "1.3.0"
+        },
+        {
+          "name": "refactoring-and-dead-code-removal",
+          "version": "1.1.1"
+        },
+        {
+          "name": "code-review",
+          "version": "1.3.0"
+        },
+        {
+          "name": "verification-before-completion",
+          "version": "1.3.0"
+        }
       ],
       "handoffs": [
-        { "from": "codebase-exploration", "to": "refactoring-and-dead-code-removal", "when": "The path and commands are known; establish a passing baseline and needed characterization before behavior-preserving changes. Route defects or changed behavior outside this chain." },
-        { "from": "refactoring-and-dead-code-removal", "to": "code-review", "when": "The mechanical refactor is complete with behavior tests passing." },
-        { "from": "code-review", "to": "verification-before-completion", "when": "The refactor review has no unresolved required findings." }
+        {
+          "from": "codebase-exploration",
+          "to": "refactoring-and-dead-code-removal",
+          "when": "The path and commands are known; establish a passing baseline and needed characterization before behavior-preserving changes. Route defects or changed behavior outside this chain."
+        },
+        {
+          "from": "refactoring-and-dead-code-removal",
+          "to": "code-review",
+          "when": "The mechanical refactor is complete with behavior tests passing."
+        },
+        {
+          "from": "code-review",
+          "to": "verification-before-completion",
+          "when": "The refactor review has no unresolved required findings."
+        }
       ],
       "conflicts": [],
       "installPolicy": {
         "versionMatch": "exact",
         "conflictAction": "reject",
-        "requiredRuntimes": ["claude-code", "github-copilot", "openai-codex"]
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
       }
     },
     {
       "name": "release-readiness",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Coordinates correctness, security, documentation, and final evidence checks before release-related Git work.",
       "skills": [
-        { "name": "code-review", "version": "1.2.0" },
-        { "name": "security-review", "version": "1.2.0" },
-        { "name": "documentation-maintenance", "version": "1.1.1" },
-        { "name": "verification-before-completion", "version": "1.2.0" },
-        { "name": "git-and-pr-workflow", "version": "1.2.0" }
+        {
+          "name": "code-review",
+          "version": "1.3.0"
+        },
+        {
+          "name": "security-review",
+          "version": "1.2.0"
+        },
+        {
+          "name": "documentation-maintenance",
+          "version": "1.1.1"
+        },
+        {
+          "name": "verification-before-completion",
+          "version": "1.3.0"
+        },
+        {
+          "name": "git-and-pr-workflow",
+          "version": "1.3.0"
+        }
       ],
       "handoffs": [
-        { "from": "code-review", "to": "security-review", "when": "Functional review has no unresolved required findings." },
-        { "from": "security-review", "to": "documentation-maintenance", "when": "Security review has no unresolved required findings." },
-        { "from": "documentation-maintenance", "to": "verification-before-completion", "when": "Release-facing documentation and changelog entries are current." },
-        { "from": "verification-before-completion", "to": "git-and-pr-workflow", "when": "Fresh validation evidence supports release readiness." }
+        {
+          "from": "code-review",
+          "to": "security-review",
+          "when": "Functional review has no unresolved required findings."
+        },
+        {
+          "from": "security-review",
+          "to": "documentation-maintenance",
+          "when": "Security review has no unresolved required findings."
+        },
+        {
+          "from": "documentation-maintenance",
+          "to": "verification-before-completion",
+          "when": "Release-facing documentation and changelog entries are current."
+        },
+        {
+          "from": "verification-before-completion",
+          "to": "git-and-pr-workflow",
+          "when": "Fresh validation evidence supports release readiness."
+        }
       ],
       "conflicts": [],
       "installPolicy": {
         "versionMatch": "exact",
         "conflictAction": "reject",
-        "requiredRuntimes": ["claude-code", "github-copilot", "openai-codex"]
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
+      }
+    },
+    {
+      "name": "issue-backlog-delivery",
+      "version": "1.0.0",
+      "description": "Delivers a verified tracker issue backlog from deduplicated decomposition and claim hygiene through wave planning, parallel worktree execution, final verification, and Git PR closure.",
+      "skills": [
+        {
+          "name": "issue-backlog-authoring",
+          "version": "1.0.0"
+        },
+        {
+          "name": "planning-and-task-breakdown",
+          "version": "1.3.0"
+        },
+        {
+          "name": "parallel-worktree-delivery",
+          "version": "1.4.0"
+        },
+        {
+          "name": "verification-before-completion",
+          "version": "1.3.0"
+        },
+        {
+          "name": "git-and-pr-workflow",
+          "version": "1.3.0"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "issue-backlog-authoring",
+          "to": "planning-and-task-breakdown",
+          "when": "Target issues are verified, deduplicated, decomposed into S/M items, and claimed."
+        },
+        {
+          "from": "planning-and-task-breakdown",
+          "to": "parallel-worktree-delivery",
+          "when": "Claimed issues are sequenced into dependency waves with exclusive file ownership."
+        },
+        {
+          "from": "parallel-worktree-delivery",
+          "to": "verification-before-completion",
+          "when": "Disjoint worktree streams have been integrated one at a time with passing per-merge gates."
+        },
+        {
+          "from": "verification-before-completion",
+          "to": "git-and-pr-workflow",
+          "when": "Fresh post-integration validation evidence confirms all claimed issues are complete."
+        }
+      ],
+      "conflicts": [],
+      "installPolicy": {
+        "versionMatch": "exact",
+        "conflictAction": "reject",
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
+      }
+    },
+    {
+      "name": "research-to-backlog",
+      "version": "1.0.0",
+      "description": "Turns cited external discovery into agreed specifications, scannable offline HTML briefings, and verified, deduplicated tracker issues.",
+      "skills": [
+        {
+          "name": "web-research-and-verification",
+          "version": "1.2.0"
+        },
+        {
+          "name": "requirements-and-spec-writing",
+          "version": "1.1.1"
+        },
+        {
+          "name": "visual-html-briefing",
+          "version": "1.0.0"
+        },
+        {
+          "name": "issue-backlog-authoring",
+          "version": "1.0.0"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "web-research-and-verification",
+          "to": "requirements-and-spec-writing",
+          "when": "External claims are corroborated with version-matched primary sources."
+        },
+        {
+          "from": "requirements-and-spec-writing",
+          "to": "visual-html-briefing",
+          "when": "Agreed requirements, constraints, and acceptance criteria are ready for scannable stakeholder review."
+        },
+        {
+          "from": "visual-html-briefing",
+          "to": "issue-backlog-authoring",
+          "when": "Stakeholders have reviewed the offline briefing and approved turning scoped items into backlog issues."
+        }
+      ],
+      "conflicts": [],
+      "installPolicy": {
+        "versionMatch": "exact",
+        "conflictAction": "reject",
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
       }
     }
   ],

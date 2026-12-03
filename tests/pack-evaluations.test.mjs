@@ -670,7 +670,9 @@ test('launch digests bind the actual normalized command, arguments, and environm
 test('committed suites cover every pack and deterministic CLI smoke writes valid fixture artifacts', () => {
   const expectedPacks = [
     'feature-delivery',
+    'issue-backlog-delivery',
     'release-readiness',
+    'research-to-backlog',
     'safe-refactor',
     'shadow-architecture-suite',
   ];

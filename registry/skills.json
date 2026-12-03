@@ -111,9 +111,112 @@
       ]
     },
     {
+      "name": "browser-ui-verification",
+      "description": "Verifies rendered web interfaces in a live browser across desktop and mobile viewports, capturing runtime telemetry and inspecting screenshots for layout and visual defects. Use when running visual UAT, checking responsive overflow, console or network errors, accessibility, or prototype parity; not for backend-only unit tests, frontend feature implementation, or general CLI completion checks.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-02",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/browser-ui-verification/validation.json",
+            "sha256": "ed75d6a50a1001637831633cdbea2b5bfb37edac4949638c2973250b95144472",
+            "recordedAt": "2026-12-02"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/browser-ui-verification/approval.json",
+            "sha256": "bf5fe66ca2a1c50681f3f012e392d9b4234648865cff4498c13cff00491b284b",
+            "recordedAt": "2026-12-02"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "quality",
+        "tags": [
+          "accessibility",
+          "browser",
+          "screenshots",
+          "uat",
+          "visual-verification"
+        ],
+        "inputs": [
+          {
+            "type": "target-url",
+            "description": "A live frontend URL, branch or revision, and reachable dependent backend services to verify."
+          },
+          {
+            "type": "verification-scope",
+            "description": "Target routes, desktop and mobile viewports, browser engines, and optional prototype or baseline views."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uat-evidence-report",
+            "description": "Visually inspected screenshot findings, viewport overflow measurements, runtime console and network telemetry, and cleanup status."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "browser-automation",
+            "network-access"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "conditional",
+            "notes": "Requires a live target URL and headless browser automation such as Playwright."
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "conditional",
+            "notes": "Requires a live target URL and headless browser automation such as Playwright."
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "conditional",
+            "notes": "Requires a live target URL and headless browser automation such as Playwright."
+          }
+        ],
+        "relatedSkills": [
+          "systematic-debugging",
+          "ui-prototype-exploration",
+          "verification-before-completion"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Run visual UAT on the checkout page across desktop and mobile viewports, checking overflow, console/network errors, and screenshots.",
+          "Verify this clipped modal against the approved prototype with live browser telemetry and inspected screenshots."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-02",
+        "reviewDueAt": "2027-12-02",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "14f00d8142266a69f6aed864419c0415845d6e90",
+          "commit": "14f00d8142266a69f6aed864419c0415845d6e90"
+        }
+      },
+      "path": "skills/browser-ui-verification",
+      "skillFile": "skills/browser-ui-verification/SKILL.md",
+      "sha256": "2cfc591d4323a29c3b005a1e5dc0a9479ef81c4688d02b9815b03ecf79920023",
+      "resources": [
+        "references/uat-checklist.md"
+      ]
+    },
+    {
       "name": "code-review",
-      "description": "Reviews diffs for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing a PR, patch, or staged/unstaged changes for merge readiness; stays read-only, unlike implementation or dedicated vulnerability audits.",
-      "version": "1.2.0",
+      "description": "Reviews PRs, patches, staged or unstaged diffs, and scoped code slices for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing changes for merge readiness or performing a bounded, evidence-backed code audit; stays read-only, not for codebase orientation, dedicated vulnerability audits, or whole-repo manifest quality sweeps.",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -188,7 +291,7 @@
       },
       "path": "skills/code-review",
       "skillFile": "skills/code-review/SKILL.md",
-      "sha256": "204c0a522750cece669e28d22a382a0f9e515b60dfb7ade24b026c34d8a2beee",
+      "sha256": "f4d6633dcb736a2395d2a5eef65fb2eca88b62d0924358a5e9ccbed3394ed8b0",
       "resources": [
         "references/exhaustive-audit.md",
         "references/review-checklist.md"
@@ -196,8 +299,8 @@
     },
     {
       "name": "codebase-exploration",
-      "description": "Maps unfamiliar code and locates change sites, scoped instructions, relevant tests, and validation commands. Use when onboarding, tracing an unknown change site, or explaining repository structure; not for a known-file edit with sufficient context. Stays read-only.",
-      "version": "1.2.0",
+      "description": "Maps unfamiliar code and locates change sites, scoped instructions, relevant tests, and validation commands. Use when onboarding, tracing an unknown change site, or explaining repository structure; not for a known-file edit with sufficient context or reviewing a diff. Stays read-only.",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -272,15 +375,116 @@
       },
       "path": "skills/codebase-exploration",
       "skillFile": "skills/codebase-exploration/SKILL.md",
-      "sha256": "2f3cda88e6d22bb38e0aa50122081aa9ba597855dd1a0ba7f74a8c8da5fd9926",
+      "sha256": "63d7afa654c4c60b127cca1efd549728b7b323ccbbe91b274c10505892c38784",
       "resources": [
         "references/exploration-playbook.md"
       ]
     },
     {
+      "name": "codebase-quality-audit",
+      "description": "Audits an entire codebase or subsystem read-only via 100% file-manifest partitioning, parallel quality scans, and adversarial verification. Use when auditing repository health for bugs, dead code, bloat, duplication, or stale docs; not for PR/diff review (code-review), onboarding orientation (codebase-exploration), executing refactors (refactoring-and-dead-code-removal), vulnerability audits (security-review), or .shadow graphs (shadow-observe).",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-02",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/codebase-quality-audit/validation.json",
+            "sha256": "410a140281715c5f49a34d4c8ced6b10ef0d4b43b790d6e89d9bca360704332b",
+            "recordedAt": "2026-12-02"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/codebase-quality-audit/approval.json",
+            "sha256": "f6d76c15f0cfe768e5585f00e30c0834990e6f25b929e1617b2c1687100a1bf2",
+            "recordedAt": "2026-12-02"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "quality",
+        "tags": [
+          "audit",
+          "codebase",
+          "dead-code",
+          "quality",
+          "read-only"
+        ],
+        "inputs": [
+          {
+            "type": "repository",
+            "description": "Target repository or subsystem tree and explicit exclusion rules for a full read-only quality audit."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "audit-findings",
+            "description": "Coverage-accounted, adversarially verified findings ranked by severity and effort for backlog or refactoring handoff."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "read-only"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "code-review",
+          "codebase-exploration",
+          "issue-backlog-authoring",
+          "refactoring-and-dead-code-removal",
+          "security-review",
+          "shadow-observe"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Run a read-only full-codebase quality audit with 100% file-manifest coverage and adversarial verification.",
+          "Audit this subsystem tree for verified bugs, provable dead code, bloat, duplication, and stale docs without editing files."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-02",
+        "reviewDueAt": "2027-12-02",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "b413fe52fedad75e6e56f2159783b9f335d75170",
+          "commit": "b413fe52fedad75e6e56f2159783b9f335d75170"
+        }
+      },
+      "path": "skills/codebase-quality-audit",
+      "skillFile": "skills/codebase-quality-audit/SKILL.md",
+      "sha256": "f14c2229b78c2c3eef7b05473faaaca76b6c9ba7751d09facc554b38301deb2f",
+      "resources": [
+        "references/audit-rubric.md"
+      ]
+    },
+    {
       "name": "copilot-cloud-agent",
-      "description": "Launches and monitors GitHub-hosted Copilot tasks with explicit models and durable task/PR IDs. Use when starting cloud agents, assigning issues to hosted Copilot, selecting GPT-5.6 Sol, or checking cloud-task status; not for local CLI subagents or Git worktree fleets.",
-      "version": "1.1.1",
+      "description": "Launches and monitors GitHub-hosted Copilot tasks with explicit models and durable task/PR IDs. Use when starting cloud agents, assigning issues to hosted Copilot, configuring explicit model selection, or checking cloud-task status; not for local CLI subagents or Git worktree fleets.",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -370,7 +574,7 @@
       },
       "path": "skills/copilot-cloud-agent",
       "skillFile": "skills/copilot-cloud-agent/SKILL.md",
-      "sha256": "15b2c64b47f11f799a8c547360941bd37974b0708ddc32eaf8a8ad62b9af2621",
+      "sha256": "adb52faad8ca4f8f326a007705c12d818dc2c025994f0f2dc4c96e02e1b389c1",
       "resources": [
         "references/github-cloud-agent-controls.md"
       ]
@@ -550,7 +754,7 @@
     {
       "name": "git-and-pr-workflow",
       "description": "Guides safe Git branches, atomic commits, rebases, conflicts, pull requests, and post-merge cleanup. Use when branching, staging or committing, tidying local history, resolving conflicts, or opening or updating a PR; use parallel-worktree-delivery for multi-agent worktree fleets.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -627,17 +831,118 @@
       },
       "path": "skills/git-and-pr-workflow",
       "skillFile": "skills/git-and-pr-workflow/SKILL.md",
-      "sha256": "50d40f7f2152b2cfda04acd5e89718714be5c9223c56ac2ca8f886b5b00168ad",
+      "sha256": "a4bea4da6590fa0f0c003850723b510a9b073fc184e61bf0f59e54c25a1ded79",
       "resources": [
         "references/commit-messages.md",
         "references/delivery-preflight.md",
+        "references/pr-review-and-promotion.md",
         "references/worktrees-and-conflicts.md"
+      ]
+    },
+    {
+      "name": "issue-backlog-authoring",
+      "description": "Authors, deduplicates, decomposes, claims, and verifies issue-tracker backlogs before and after delivery. Use when triaging findings into tracker issues, searching open or closed issues for duplicates, splitting XL epics into verifiable S/M issues, claiming issues for concurrent agents, or verifying post-merge closure; not for generic task planning without tracker issues, requirements specs, or executing parallel worktree fleets.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-02",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/issue-backlog-authoring/validation.json",
+            "sha256": "168859befdb316708f0808b9b1d8dfc60a5f0c365ba570f9fac21659f72f7254",
+            "recordedAt": "2026-12-02"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/issue-backlog-authoring/approval.json",
+            "sha256": "6841bfadf0d3ad7aaaa83765302e481823e157de9ef87c9aaa1e0f3ef36246be",
+            "recordedAt": "2026-12-02"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "planning",
+        "tags": [
+          "backlog",
+          "deduplication",
+          "github-issues",
+          "issue-tracker",
+          "triage"
+        ],
+        "inputs": [
+          {
+            "type": "candidate-findings",
+            "description": "Unverified bug reports, audit findings, XL epics, or target tracker issues."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "backlog-issues",
+            "description": "Verified, deduplicated S/M tracker issues with anchors, acceptance criteria, claims, and closure checks."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "public-disclosure",
+            "remote-write"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "git-and-pr-workflow",
+          "parallel-worktree-delivery",
+          "planning-and-task-breakdown",
+          "requirements-and-spec-writing"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Verify these candidate findings, deduplicate against open and closed issues, and draft S/M backlog issues.",
+          "Re-read and claim an unblocked issue before branching so concurrent agents do not double-claim it."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-02",
+        "reviewDueAt": "2027-12-02",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "a94790e8fcfa293c29942796d76999f120c53aee",
+          "commit": "a94790e8fcfa293c29942796d76999f120c53aee"
+        }
+      },
+      "path": "skills/issue-backlog-authoring",
+      "skillFile": "skills/issue-backlog-authoring/SKILL.md",
+      "sha256": "f93b08a284dd5e81fee6036baef6209c72b6cedeef8ebbd0692484277578fc0d",
+      "resources": [
+        "references/github-cli-patterns.md"
       ]
     },
     {
       "name": "parallel-worktree-delivery",
       "description": "Executes multi-agent Git worktree fleets with exclusive ownership, dependency waves, serialized integration, and merge gates. Use when delivering independent streams on separate branches/worktrees; not for task planning alone, one small change, or GitHub-hosted cloud agents.",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -728,7 +1033,7 @@
       },
       "path": "skills/parallel-worktree-delivery",
       "skillFile": "skills/parallel-worktree-delivery/SKILL.md",
-      "sha256": "0fef42e56dee06d2441cc113d393b0b405d451c265aa94fd50747a28af0b0478",
+      "sha256": "97dc39d35f55f6d62a616882d193f1f2b2289db301bfe0d1d72f29ebd632f646",
       "resources": [
         "references/fleet-setup.md",
         "references/integration-playbook.md"
@@ -1156,6 +1461,115 @@
       ]
     },
     {
+      "name": "session-handoff-and-recovery",
+      "description": "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow).",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-02",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/session-handoff-and-recovery/validation.json",
+            "sha256": "444c206d7ad21e408568c38942db0f6d1854c01137166add2759834c01c460cf",
+            "recordedAt": "2026-12-02"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/session-handoff-and-recovery/approval.json",
+            "sha256": "c29be5a4ed0b9ceea0cce032fa33bd8fffdb41121514cc4b169d7570c4db00ce",
+            "recordedAt": "2026-12-02"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "delivery",
+        "tags": [
+          "crash-recovery",
+          "handoff",
+          "reconciliation",
+          "session-resume",
+          "sibling-coordination"
+        ],
+        "inputs": [
+          {
+            "type": "live-repository-state",
+            "description": "Current Git branches, commits, registered worktrees, open pull requests, and issue tracker claims."
+          },
+          {
+            "type": "session-handoff",
+            "description": "A prior handoff summary, paused branch or worktree, or interrupted external operation to reconcile."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "durable-handoff",
+            "description": "A structured portable handoff recording coordinates, ownership, completed versus pending items, verification status, blockers, and next safe command."
+          },
+          {
+            "type": "reconciled-state-report",
+            "description": "Verified live Git, worktree, PR, issue, and sibling-ownership boundaries highlighting any drift or blocked external writes."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "concurrent-write",
+            "experimental-workflow",
+            "remote-write",
+            "repository-write"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "git-and-pr-workflow",
+          "parallel-worktree-delivery",
+          "wayfinder-planning"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Resume this paused feature by reconciling the stale handoff against live Git branches, worktrees, PRs, and issues before editing.",
+          "Check active sibling worktrees and issue claims, fail closed on an uncertain interrupted remote write, and write a durable handoff."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-02",
+        "reviewDueAt": "2027-12-02",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "467d3a167a0230f34b46c944f82260c928b77af4",
+          "commit": "467d3a167a0230f34b46c944f82260c928b77af4"
+        }
+      },
+      "path": "skills/session-handoff-and-recovery",
+      "skillFile": "skills/session-handoff-and-recovery/SKILL.md",
+      "sha256": "de798645ad248336708481d9144625b110fa6cb453b9e1177fc21820632ef466",
+      "resources": [
+        "assets/handoff-template.md"
+      ]
+    },
+    {
       "name": "shadow-architecture",
       "description": "Maintains repository-owned .shadow graphs and approved decision history. Use when creating or migrating .shadow, recording approved decisions, maintaining indexes or schemas, superseding accepted history, or rendering reviewed records; not for observation discovery, future-state proposals, or drift checks.",
       "version": "2.1.0",
@@ -1538,7 +1952,7 @@
     {
       "name": "skill-creator",
       "description": "Authors, audits, and repairs Agent Skills with clear triggers, concise workflows, progressive disclosure, and valid frontmatter. Use when creating or editing SKILL.md, improving skill efficiency or routing, or fixing skill validation; not for application features or tool-interface design.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1614,19 +2028,20 @@
       },
       "path": "skills/skill-creator",
       "skillFile": "skills/skill-creator/SKILL.md",
-      "sha256": "399609ed633722c72b6a47b8eaa2fb2f95437dd47820b73eaae0d7f449daa188",
+      "sha256": "ae7b4be70cb65d8afa7aab04c6cbb489de015f4c11f77edaf95efa23371c8939",
       "resources": [
         "assets/SKILL.template.md",
         "references/description-patterns.md",
         "references/frontmatter.md",
         "references/session-audit.md",
-        "scripts/session-event-audit.mjs"
+        "scripts/session-event-audit.mjs",
+        "scripts/session-skill-telemetry.mjs"
       ]
     },
     {
       "name": "systematic-debugging",
-      "description": "Diagnoses failures by reproducing exact errors, testing one hypothesis at a time, and fixing the root cause. Use when a bug, failing test/build, crash, exception, wrong output, or intermittent failure needs tracing; not for reviewing a patch or auditing already-green tests.",
-      "version": "1.3.0",
+      "description": "Diagnoses failures, bugs, and regressions by reproducing exact errors, testing one hypothesis at a time, and isolating the root cause before fixing. Use when diagnosing an unconfirmed bug, regression, failing test or build, crash, exception, wrong output, or intermittent failure; not for implementing agreed behavior or a confirmed reproducible fix test-first, reviewing a patch, or auditing already-green tests.",
+      "version": "1.4.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1702,7 +2117,7 @@
       },
       "path": "skills/systematic-debugging",
       "skillFile": "skills/systematic-debugging/SKILL.md",
-      "sha256": "354e4ae3e93101243ad027d166ecfc2b495b79e01a064e77c07af1e7c4172935",
+      "sha256": "8dabec6d518805d162a34ba5791e9f9da85d704e848eb2ca002ea175b9936142",
       "resources": [
         "references/flaky-tests.md",
         "references/root-cause-tracing.md"
@@ -1710,8 +2125,8 @@
     },
     {
       "name": "test-driven-development",
-      "description": "Implements behavior through a verified red-green-refactor cycle. Use when adding a feature, fixing a reproducible bug, changing behavior, or explicitly working test-first; not for auditing existing test credibility or behavior-preserving cleanup alone.",
-      "version": "1.2.0",
+      "description": "Implements new or changed behavior and fixes confirmed reproducible defects through a verified red-green-refactor cycle. Use when adding a feature, changing behavior, fixing a verified reproducible bug test-first, or explicitly working test-first; not for diagnosing an unconfirmed failure, auditing existing test credibility, or behavior-preserving cleanup alone.",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1787,15 +2202,122 @@
       },
       "path": "skills/test-driven-development",
       "skillFile": "skills/test-driven-development/SKILL.md",
-      "sha256": "4bc461695c7bc15ec8a5a2f4f9d3a9189307338499bc7885199d5620178c1bef",
+      "sha256": "09109f4076e864158681804f63714356c956f945ec78c9df578ffb7843bc78d5",
       "resources": [
         "references/test-design.md"
       ]
     },
     {
+      "name": "ui-prototype-exploration",
+      "description": "Explores structurally distinct interactive HTML UI prototypes before coding, hybridizes selected directions, and enforces production visual parity. Use when designing new screens, layouts, navigation models, or UX flows; not for functional specifications (requirements-and-spec-writing), static plan or audit HTML briefings (visual-html-briefing), or automated browser regression testing alone (browser-ui-verification).",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-02",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-prototype-exploration/validation.json",
+            "sha256": "2b3fa8cbc3f147da9f60c8b16ec87038c48bc149a1dd2f732047ad2ddd3530cc",
+            "recordedAt": "2026-12-02"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-prototype-exploration/approval.json",
+            "sha256": "addf0684c44cf098db00ae577035089b4a2f40a5f078a3a4de1d7a05f2c706d1",
+            "recordedAt": "2026-12-02"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "planning",
+        "tags": [
+          "html-prototype",
+          "layout",
+          "ui-design",
+          "visual-parity"
+        ],
+        "inputs": [
+          {
+            "type": "app-conventions",
+            "description": "Existing application sizing, typography, spacing, theme tokens, and target desktop/mobile viewports."
+          },
+          {
+            "type": "ui-goal",
+            "description": "A screen, layout, navigation model, or UX flow to explore before production implementation."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "parity-handoff",
+            "description": "A converged target prototype with superseded scratch files removed and a browser-ui-verification desktop/mobile visual parity handoff."
+          },
+          {
+            "type": "prototype-switcher",
+            "description": "Three to five structurally distinct interactive HTML prototypes with a side-by-side switcher index and tradeoff notes."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "scratch-artifacts",
+            "ui-implementation"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "browser-ui-verification",
+          "requirements-and-spec-writing",
+          "verification-before-completion",
+          "visual-html-briefing"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Build four structurally distinct interactive HTML prototypes with a switcher index before coding this new screen.",
+          "Hybridize prototype A navigation with prototype B detail drawer, clean up discarded scratch files, and verify visual parity after implementation."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-02",
+        "reviewDueAt": "2027-12-02",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "c8f20b8867ac371d1a3c22a79822232a081613fe",
+          "commit": "c8f20b8867ac371d1a3c22a79822232a081613fe"
+        }
+      },
+      "path": "skills/ui-prototype-exploration",
+      "skillFile": "skills/ui-prototype-exploration/SKILL.md",
+      "sha256": "621c6ced12fa167778811aa6133417df31857ce03b7ab3e014b001885ceb4a8e",
+      "resources": [
+        "references/prototype-parity-checklist.md"
+      ]
+    },
+    {
       "name": "verification-before-completion",
-      "description": "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before reporting work done, fixed, passing, working, or ready, including subagent results; evidence must match the current state and claimed scope.",
-      "version": "1.2.0",
+      "description": "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before claiming edits, fixes, builds, tests, or subagent deliverables are done, fixed, passing, working, or ready; evidence must match the current state and claimed scope. Not for read-only lookups or exploratory answers.",
+      "version": "1.3.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1871,13 +2393,13 @@
       },
       "path": "skills/verification-before-completion",
       "skillFile": "skills/verification-before-completion/SKILL.md",
-      "sha256": "6d39419d4acf90776969455b6fba9a6cfbf19452fe9451db52bc424a7956fd9c",
+      "sha256": "6b335e44538b3c7f9acb42bd1f8834d124032cc7a04a5929254e3b9d6d183c08",
       "resources": []
     },
     {
       "name": "verification-discipline",
       "description": "Audits and hardens existing tests and CI gates against vacuous assertions, copied production logic, unbounded checks, unenforced invariants, and dirty builds. Use when investigating suspicious green tests, repairing test credibility, or enforcing validation; not for ordinary test-first features or routine completion checks.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -1966,10 +2488,109 @@
       },
       "path": "skills/verification-discipline",
       "skillFile": "skills/verification-discipline/SKILL.md",
-      "sha256": "44a13b92cd45498e472c10b5ecf59001bbb8e0523ea1718a0d529178f0cc07ff",
+      "sha256": "2c84defda812e6859d66230c8174cee8595bae55f8930fd71b6a25b3a6425342",
       "resources": [
         "references/invariant-and-gate-patterns.md",
         "references/red-green-proof.md"
+      ]
+    },
+    {
+      "name": "visual-html-briefing",
+      "description": "Generates a scannable, offline-safe single-file HTML briefing for complex plans, research syntheses, codebase audits, or post-delivery summaries. Use when presenting executive overviews, key metrics, architecture diagrams, visual diffs, verification results, or open decisions for 1-2 minute human review; not for tracked Markdown repository docs (documentation-maintenance) or interactive product UI prototypes (ui-prototype-exploration).",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-02",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/visual-html-briefing/validation.json",
+            "sha256": "717467155b61c4e84e6aa0d549488aff18ae8bf18a2b53b59e8cda891f7197a4",
+            "recordedAt": "2026-12-02"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/visual-html-briefing/approval.json",
+            "sha256": "de8397c7eaf2d2f21cae398809d35eaf7a81e100f8289c03d82385a18f468f59",
+            "recordedAt": "2026-12-02"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "documentation",
+        "tags": [
+          "briefing",
+          "executive-summary",
+          "html",
+          "offline",
+          "reporting"
+        ],
+        "inputs": [
+          {
+            "type": "synthesis-artifacts",
+            "description": "Complex plans, research syntheses, codebase audits, visual diffs, or post-delivery verification results."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "html-briefing",
+            "description": "A scannable, offline-safe single-file HTML briefing with redacted secrets and clean output path hygiene."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "file-write"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "code-review",
+          "documentation-maintenance",
+          "planning-and-task-breakdown",
+          "requirements-and-spec-writing"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Generate a scannable, offline-safe single-file HTML briefing summarizing this codebase audit and its open decisions.",
+          "Create a zero-CDN post-delivery overview.html with key metrics, inline SVG architecture view, and verification results."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-02",
+        "reviewDueAt": "2027-12-02",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "cd0df94135c895f3730862b5f4e688b87788638f",
+          "commit": "cd0df94135c895f3730862b5f4e688b87788638f"
+        }
+      },
+      "path": "skills/visual-html-briefing",
+      "skillFile": "skills/visual-html-briefing/SKILL.md",
+      "sha256": "e60a13a4dff15d376ca918b2f98c658c064bccfd221a6fef5121028f9c6bb4f1",
+      "resources": [
+        "assets/briefing-template.html"
       ]
     },
     {
@@ -2103,7 +2724,7 @@
     {
       "name": "web-research-and-verification",
       "description": "Verifies version-sensitive external claims with authoritative sources, risk-appropriate corroboration, and citations. Use when researching APIs, libraries, standards, release notes, CVEs, current facts, or deprecations; not for repository architecture exploration or implementation alone.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -2179,7 +2800,7 @@
       },
       "path": "skills/web-research-and-verification",
       "skillFile": "skills/web-research-and-verification/SKILL.md",
-      "sha256": "7eda0df9075d55bf4e432d85d6e85d2113a97151bbe1e73142b26da72c8a617e",
+      "sha256": "2ab7d15c508fa4629bf3261ee04c333d9f4b0809d64aa1bcdff405cd9421a97b",
       "resources": [
         "references/source-hierarchy.md"
       ]
@@ -2189,12 +2810,12 @@
   "packs": [
     {
       "name": "feature-delivery",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Carries an agreed feature from requirements through implementation review, documentation, and completion verification.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.2.0"
+          "version": "1.3.0"
         },
         {
           "name": "documentation-maintenance",
@@ -2210,11 +2831,11 @@
         },
         {
           "name": "test-driven-development",
-          "version": "1.2.0"
+          "version": "1.3.0"
         },
         {
           "name": "verification-before-completion",
-          "version": "1.2.0"
+          "version": "1.3.0"
         }
       ],
       "handoffs": [
@@ -2256,13 +2877,72 @@
       }
     },
     {
+      "name": "issue-backlog-delivery",
+      "version": "1.0.0",
+      "description": "Delivers a verified tracker issue backlog from deduplicated decomposition and claim hygiene through wave planning, parallel worktree execution, final verification, and Git PR closure.",
+      "skills": [
+        {
+          "name": "git-and-pr-workflow",
+          "version": "1.3.0"
+        },
+        {
+          "name": "issue-backlog-authoring",
+          "version": "1.0.0"
+        },
+        {
+          "name": "parallel-worktree-delivery",
+          "version": "1.4.0"
+        },
+        {
+          "name": "planning-and-task-breakdown",
+          "version": "1.3.0"
+        },
+        {
+          "name": "verification-before-completion",
+          "version": "1.3.0"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "issue-backlog-authoring",
+          "to": "planning-and-task-breakdown",
+          "when": "Target issues are verified, deduplicated, decomposed into S/M items, and claimed."
+        },
+        {
+          "from": "planning-and-task-breakdown",
+          "to": "parallel-worktree-delivery",
+          "when": "Claimed issues are sequenced into dependency waves with exclusive file ownership."
+        },
+        {
+          "from": "parallel-worktree-delivery",
+          "to": "verification-before-completion",
+          "when": "Disjoint worktree streams have been integrated one at a time with passing per-merge gates."
+        },
+        {
+          "from": "verification-before-completion",
+          "to": "git-and-pr-workflow",
+          "when": "Fresh post-integration validation evidence confirms all claimed issues are complete."
+        }
+      ],
+      "conflicts": [],
+      "installPolicy": {
+        "versionMatch": "exact",
+        "conflictAction": "reject",
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
+      }
+    },
+    {
       "name": "release-readiness",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Coordinates correctness, security, documentation, and final evidence checks before release-related Git work.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.2.0"
+          "version": "1.3.0"
         },
         {
           "name": "documentation-maintenance",
@@ -2270,7 +2950,7 @@
         },
         {
           "name": "git-and-pr-workflow",
-          "version": "1.2.0"
+          "version": "1.3.0"
         },
         {
           "name": "security-review",
@@ -2278,7 +2958,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.2.0"
+          "version": "1.3.0"
         }
       ],
       "handoffs": [
@@ -2315,17 +2995,67 @@
       }
     },
     {
+      "name": "research-to-backlog",
+      "version": "1.0.0",
+      "description": "Turns cited external discovery into agreed specifications, scannable offline HTML briefings, and verified, deduplicated tracker issues.",
+      "skills": [
+        {
+          "name": "issue-backlog-authoring",
+          "version": "1.0.0"
+        },
+        {
+          "name": "requirements-and-spec-writing",
+          "version": "1.1.1"
+        },
+        {
+          "name": "visual-html-briefing",
+          "version": "1.0.0"
+        },
+        {
+          "name": "web-research-and-verification",
+          "version": "1.2.0"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "web-research-and-verification",
+          "to": "requirements-and-spec-writing",
+          "when": "External claims are corroborated with version-matched primary sources."
+        },
+        {
+          "from": "requirements-and-spec-writing",
+          "to": "visual-html-briefing",
+          "when": "Agreed requirements, constraints, and acceptance criteria are ready for scannable stakeholder review."
+        },
+        {
+          "from": "visual-html-briefing",
+          "to": "issue-backlog-authoring",
+          "when": "Stakeholders have reviewed the offline briefing and approved turning scoped items into backlog issues."
+        }
+      ],
+      "conflicts": [],
+      "installPolicy": {
+        "versionMatch": "exact",
+        "conflictAction": "reject",
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
+      }
+    },
+    {
       "name": "safe-refactor",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "description": "Guides a behavior-preserving refactor from codebase mapping and tests through review and completion verification.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.2.0"
+          "version": "1.3.0"
         },
         {
           "name": "codebase-exploration",
-          "version": "1.2.0"
+          "version": "1.3.0"
         },
         {
           "name": "refactoring-and-dead-code-removal",
@@ -2333,7 +3063,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.2.0"
+          "version": "1.3.0"
         }
       ],
       "handoffs": [

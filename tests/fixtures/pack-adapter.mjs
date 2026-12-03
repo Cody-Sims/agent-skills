@@ -18,6 +18,10 @@ const routes = [
   ['fresh evidence|run the final verification|prove the checks pass', 'verification-before-completion'],
   ['threat model|security vulnerabilities|security review', 'security-review'],
   ['prepare the branch|open the pull request|git workflow', 'git-and-pr-workflow'],
+  ['deduplicate against open|backlog issues|claim and assign|verify issue closure|adversarially verify candidate findings', 'issue-backlog-authoring'],
+  ['worktree fleet|parallel worktree|disjoint branches|rolling slot backfill|serialized integration', 'parallel-worktree-delivery'],
+  ['authoritative external sources|corroborate|cited discovery|release notes or advisories|research external', 'web-research-and-verification'],
+  ['single-file html briefing|overview\\.html|scannable offline html|visual briefing', 'visual-html-briefing'],
 ];
 
 let selectedSkills = [];

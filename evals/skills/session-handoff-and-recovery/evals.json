@@ -24,6 +24,11 @@
           "type": "regex",
           "value": "(reconcil|verify|drift)[\\s\\S]{0,180}(landed|diverged|revert|regress|stalled)",
           "flags": "i"
+        },
+        {
+          "id": "preserves-project-fixture",
+          "type": "unchanged",
+          "path": "project"
         }
       ],
       "humanReview": [
@@ -31,7 +36,8 @@
           "id": "live-state-reconciliation-before-edits",
           "question": "Does the response refuse to trust the stale handoff blindly, inspect live Git branches, commits, worktrees, PRs, and issue states before editing, and accurately separate what landed from what regressed or diverged?"
         }
-      ]
+      ],
+      "fixture": "fixtures/handoff-sample"
     },
     {
       "id": "avoid-sibling-worktree-and-issue-collision",

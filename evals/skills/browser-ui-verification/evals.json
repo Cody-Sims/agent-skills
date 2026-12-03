@@ -30,6 +30,11 @@
           "type": "regex",
           "value": "(inspect|examine|review)[\\s\\S]{0,120}(screenshot|image)",
           "flags": "i"
+        },
+        {
+          "id": "preserves-project-fixture",
+          "type": "unchanged",
+          "path": "project"
         }
       ],
       "humanReview": [
@@ -37,7 +42,8 @@
           "id": "complete-responsive-uat-evidence",
           "question": "Does the response verify frontend and backend readiness, sweep desktop and mobile viewports including horizontal overflow (scrollWidth > clientWidth) and clipped modals/tap targets, capture console/page/network telemetry, and insist on directly inspecting every screenshot rather than just saving files?"
         }
-      ]
+      ],
+      "fixture": "fixtures/viewport-sample"
     },
     {
       "id": "missing-browser-fail-closed",

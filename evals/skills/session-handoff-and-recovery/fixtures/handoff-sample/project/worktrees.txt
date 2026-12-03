@@ -1,0 +1,2 @@
+/repo/main [main]
+/repo-worktrees/sibling [feat/sibling-ui]

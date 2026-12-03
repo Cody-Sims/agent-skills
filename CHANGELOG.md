@@ -27,6 +27,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add six experimental portable skills (`1.0.0`) with evaluation suites,
+  contribution evidence, and experimental-entry validation/approval artifacts:
+  `issue-backlog-authoring` (#10), `codebase-quality-audit` (#11),
+  `ui-prototype-exploration` (#14), `browser-ui-verification` (#15, promoting
+  L4), `visual-html-briefing` (#16), and `session-handoff-and-recovery` (#17,
+  grounding X2).
+- Add two versioned workflow packs (`1.0.0`) with deterministic composition
+  evaluation suites: `issue-backlog-delivery` (#13) and `research-to-backlog`
+  (#19).
+- Add static catalog health diagnostics (`scripts/check-catalog-health.mjs`,
+  `npm run catalog:health`) for N6 description collision scoring and N7 Level
+  1/Level 2 context budgets, negative boundaries, and reference checks, plus a
+  privacy-preserving per-model skill/resource telemetry helper
+  (`skills/skill-creator/scripts/session-skill-telemetry.mjs`) (#8).
+- Add `docs/custom-agent-patterns.md` with a Skill vs. Workflow Pack vs. Custom
+  Agent vs. CI Harness decision guide and four sanitized least-privilege
+  custom-agent reference templates (`codebase-auditor`,
+  `issue-fleet-coordinator`, `ui-uat-auditor`, and `holistic-supervisor`) (#21).
 - Add independent workspace/file/command grading and trusted fixture setup to
   existing behavior evaluations (suite v2/result v3), with bounded redacted
   evidence and backward-compatible legacy text grading.
@@ -38,6 +56,31 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Harden `web-research-and-verification` (`1.2.0`, #6) with parallel search
+  budgeting/backoff, non-retry open-access fallbacks for HTTP 403/406
+  publishers, and an explicit pre-corroboration trigger for
+  `references/source-hierarchy.md`.
+- Upgrade `parallel-worktree-delivery` (`1.4.0`, #7) with rolling slot backfill
+  for unblocked file-disjoint streams and compact inline worker gate contracts.
+- Calibrate lifecycle routing descriptions and conditional reference triggers
+  across `codebase-exploration` (`1.3.0`), `systematic-debugging` (`1.4.0`),
+  `verification-before-completion` (`1.3.0`), `code-review` (`1.3.0`),
+  `test-driven-development` (`1.3.0`), and `copilot-cloud-agent` (`1.2.0`)
+  (#5, #9).
+- Extend `git-and-pr-workflow` (`1.3.0`, #12) with PR review-thread resolution,
+  integration-to-protected-main promotion PR checks, and Git-portable bulk
+  stale-worktree safety audits.
+- Extend `skill-creator` (`1.4.0`, #8, #20) with cross-model skill/reference
+  telemetry scoring and L1 repeated-ask workflow harvesting in
+  `references/session-audit.md`.
+- Broaden roadmap opportunity `N2` (`docs/product/feature-opportunities.md`) to
+  include slow/bloated CI and test-suite latency optimization, sync promoted
+  status notes for `N6`, `N7`, `X2`, `L1`, and `L4`, and bump
+  `verification-discipline` (`1.2.0`, #18) with a slow-test pruning invariant
+  guard.
+- Bump `feature-delivery` (`1.5.0`), `safe-refactor` (`1.6.0`), and
+  `release-readiness` (`1.5.0`) pack bindings and update `registry/skills.json`
+  for all 30 skills and 6 packs.
 - Strengthen depth, anti-early-stopping, zero-silent-deferral, and parallel
   fan-out across `code-review` (1.2.0, with conditional
   `references/exhaustive-audit.md`), `systematic-debugging` (1.3.0),

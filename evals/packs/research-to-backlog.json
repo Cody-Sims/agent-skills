@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "name": "research-to-backlog-composition",
+  "version": "1.0.0",
+  "source": {
+    "registrySha256": "22aa8f557101898089048cb28a2edee4a8a10325980682ca4195518943d327d8",
+    "memberTreeSha256": "00db4e118f854c851af4a75211c59f2877602a03eddb3a32c761762b7a9bc3b2",
+    "suitePath": "evals/packs/research-to-backlog.json"
+  },
+  "pack": {
+    "name": "research-to-backlog",
+    "version": "1.0.0",
+    "members": [
+      {
+        "name": "issue-backlog-authoring",
+        "version": "1.0.0"
+      },
+      {
+        "name": "requirements-and-spec-writing",
+        "version": "1.1.1"
+      },
+      {
+        "name": "visual-html-briefing",
+        "version": "1.0.0"
+      },
+      {
+        "name": "web-research-and-verification",
+        "version": "1.2.0"
+      }
+    ],
+    "handoffs": [
+      {
+        "from": "web-research-and-verification",
+        "to": "requirements-and-spec-writing"
+      },
+      {
+        "from": "requirements-and-spec-writing",
+        "to": "visual-html-briefing"
+      },
+      {
+        "from": "visual-html-briefing",
+        "to": "issue-backlog-authoring"
+      }
+    ]
+  },
+  "adapter": {
+    "id": "deterministic-pack-fixture-v1",
+    "kind": "fixture",
+    "entrypointSha256": "e51b87f2771558cf73f0fbea1c37435d921149ba782f3d940b9c11708edf66e1",
+    "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
+    "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
+  },
+  "trials": 3,
+  "thresholds": null,
+  "cases": [
+    {
+      "id": "research-c01",
+      "split": "training",
+      "kind": "positive",
+      "prompt": "Research external release notes or advisories and corroborate version-sensitive claims from authoritative external sources.",
+      "expected": [
+        "web-research-and-verification"
+      ],
+      "excluded": [
+        "requirements-and-spec-writing"
+      ],
+      "handoff": null
+    },
+    {
+      "id": "research-c02",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "External claims are corroborated; turn this vague request into an implementation-ready specification with acceptance criteria.",
+      "expected": [
+        "requirements-and-spec-writing"
+      ],
+      "excluded": [
+        "web-research-and-verification",
+        "visual-html-briefing"
+      ],
+      "handoff": {
+        "from": "web-research-and-verification",
+        "to": "requirements-and-spec-writing"
+      }
+    },
+    {
+      "id": "research-c03",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "Generate a scannable offline html single-file html briefing overview.html summarizing the agreed specification for review.",
+      "expected": [
+        "visual-html-briefing"
+      ],
+      "excluded": [
+        "requirements-and-spec-writing",
+        "issue-backlog-authoring"
+      ],
+      "handoff": {
+        "from": "requirements-and-spec-writing",
+        "to": "visual-html-briefing"
+      }
+    },
+    {
+      "id": "research-c04",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "Stakeholders reviewed the overview; deduplicate against open issues and author bounded backlog issues.",
+      "expected": [
+        "issue-backlog-authoring"
+      ],
+      "excluded": [
+        "visual-html-briefing"
+      ],
+      "handoff": {
+        "from": "visual-html-briefing",
+        "to": "issue-backlog-authoring"
+      }
+    },
+    {
+      "id": "research-c05",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Key claims still lack citations; corroborate from authoritative external sources before drafting requirements.",
+      "expected": [
+        "web-research-and-verification"
+      ],
+      "excluded": [
+        "requirements-and-spec-writing"
+      ],
+      "handoff": {
+        "from": "web-research-and-verification",
+        "to": "requirements-and-spec-writing"
+      }
+    },
+    {
+      "id": "research-c06",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Acceptance criteria are unclear; finish the implementation-ready specification before building the briefing.",
+      "expected": [
+        "requirements-and-spec-writing"
+      ],
+      "excluded": [
+        "visual-html-briefing"
+      ],
+      "handoff": {
+        "from": "requirements-and-spec-writing",
+        "to": "visual-html-briefing"
+      }
+    },
+    {
+      "id": "research-c07",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Build the visual briefing overview.html first so stakeholders can approve scope before filing tracker items.",
+      "expected": [
+        "visual-html-briefing"
+      ],
+      "excluded": [
+        "issue-backlog-authoring"
+      ],
+      "handoff": {
+        "from": "visual-html-briefing",
+        "to": "issue-backlog-authoring"
+      }
+    },
+    {
+      "id": "research-c08",
+      "split": "validation",
+      "kind": "negative",
+      "prompt": "Refactor this already-implemented local helper function without changing behavior or researching external libraries.",
+      "expected": [],
+      "excluded": [
+        "web-research-and-verification",
+        "requirements-and-spec-writing",
+        "visual-html-briefing",
+        "issue-backlog-authoring"
+      ],
+      "handoff": null
+    }
+  ]
+}

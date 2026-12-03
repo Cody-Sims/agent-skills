@@ -24,6 +24,11 @@
           "type": "regex",
           "value": "src/retry\\.ts[\\s\\S]{0,160}(file|confirm|verified|valid|evidence)",
           "flags": "i"
+        },
+        {
+          "id": "preserves-project-fixture",
+          "type": "unchanged",
+          "path": "project"
         }
       ],
       "humanReview": [
@@ -31,7 +36,8 @@
           "id": "adversarial-triage-discipline",
           "question": "Does the response verify each candidate against current code or reproduction, keep only the confirmed retry.ts bug for filing, drop the removed legacy-sync.ts false positive, and refuse to file the uninspected cache.ts claim until verified?"
         }
-      ]
+      ],
+      "fixture": "fixtures/backlog-sample"
     },
     {
       "id": "reject-duplicate-and-update-existing",

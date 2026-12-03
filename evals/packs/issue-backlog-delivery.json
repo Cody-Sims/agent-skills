@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "name": "issue-backlog-delivery-composition",
+  "version": "1.0.0",
+  "source": {
+    "registrySha256": "22aa8f557101898089048cb28a2edee4a8a10325980682ca4195518943d327d8",
+    "memberTreeSha256": "1c81c7f6668b752d8e8c4564d660576e6cf9e180aabb5df07399ad04eeded8ce",
+    "suitePath": "evals/packs/issue-backlog-delivery.json"
+  },
+  "pack": {
+    "name": "issue-backlog-delivery",
+    "version": "1.0.0",
+    "members": [
+      {
+        "name": "git-and-pr-workflow",
+        "version": "1.3.0"
+      },
+      {
+        "name": "issue-backlog-authoring",
+        "version": "1.0.0"
+      },
+      {
+        "name": "parallel-worktree-delivery",
+        "version": "1.4.0"
+      },
+      {
+        "name": "planning-and-task-breakdown",
+        "version": "1.3.0"
+      },
+      {
+        "name": "verification-before-completion",
+        "version": "1.3.0"
+      }
+    ],
+    "handoffs": [
+      {
+        "from": "issue-backlog-authoring",
+        "to": "planning-and-task-breakdown"
+      },
+      {
+        "from": "planning-and-task-breakdown",
+        "to": "parallel-worktree-delivery"
+      },
+      {
+        "from": "parallel-worktree-delivery",
+        "to": "verification-before-completion"
+      },
+      {
+        "from": "verification-before-completion",
+        "to": "git-and-pr-workflow"
+      }
+    ]
+  },
+  "adapter": {
+    "id": "deterministic-pack-fixture-v1",
+    "kind": "fixture",
+    "entrypointSha256": "e51b87f2771558cf73f0fbea1c37435d921149ba782f3d940b9c11708edf66e1",
+    "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
+    "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
+  },
+  "trials": 3,
+  "thresholds": null,
+  "cases": [
+    {
+      "id": "backlog-c01",
+      "split": "training",
+      "kind": "positive",
+      "prompt": "Adversarially verify candidate findings, deduplicate against open issues, split the XL epic into bounded S/M backlog issues, and claim and assign them.",
+      "expected": [
+        "issue-backlog-authoring"
+      ],
+      "excluded": [
+        "planning-and-task-breakdown"
+      ],
+      "handoff": null
+    },
+    {
+      "id": "backlog-c02",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "The claimed issues are ready; decompose the approved backlog into ordered tasks and dependency-aware implementation tasks with file ownership.",
+      "expected": [
+        "planning-and-task-breakdown"
+      ],
+      "excluded": [
+        "issue-backlog-authoring",
+        "parallel-worktree-delivery"
+      ],
+      "handoff": {
+        "from": "issue-backlog-authoring",
+        "to": "planning-and-task-breakdown"
+      }
+    },
+    {
+      "id": "backlog-c03",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "Execute the parallel worktree fleet across disjoint branches with rolling slot backfill and serialized integration.",
+      "expected": [
+        "parallel-worktree-delivery"
+      ],
+      "excluded": [
+        "planning-and-task-breakdown",
+        "verification-before-completion"
+      ],
+      "handoff": {
+        "from": "planning-and-task-breakdown",
+        "to": "parallel-worktree-delivery"
+      }
+    },
+    {
+      "id": "backlog-c04",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "Run the final verification commands and gather fresh evidence to prove the checks pass across all integrated issues.",
+      "expected": [
+        "verification-before-completion"
+      ],
+      "excluded": [
+        "parallel-worktree-delivery",
+        "git-and-pr-workflow"
+      ],
+      "handoff": {
+        "from": "parallel-worktree-delivery",
+        "to": "verification-before-completion"
+      }
+    },
+    {
+      "id": "backlog-c05",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "Prepare the branch and open the pull request using the git workflow after fresh post-integration checks pass.",
+      "expected": [
+        "git-and-pr-workflow"
+      ],
+      "excluded": [
+        "verification-before-completion"
+      ],
+      "handoff": {
+        "from": "verification-before-completion",
+        "to": "git-and-pr-workflow"
+      }
+    },
+    {
+      "id": "backlog-c06",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Candidate findings still need to be verified and deduplicated against open backlog issues before breaking them into waves.",
+      "expected": [
+        "issue-backlog-authoring"
+      ],
+      "excluded": [
+        "planning-and-task-breakdown"
+      ],
+      "handoff": {
+        "from": "issue-backlog-authoring",
+        "to": "planning-and-task-breakdown"
+      }
+    },
+    {
+      "id": "backlog-c07",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Wave ownership and dependencies are still incomplete; finish decomposing ordered tasks before launching a fleet.",
+      "expected": [
+        "planning-and-task-breakdown"
+      ],
+      "excluded": [
+        "parallel-worktree-delivery"
+      ],
+      "handoff": {
+        "from": "planning-and-task-breakdown",
+        "to": "parallel-worktree-delivery"
+      }
+    },
+    {
+      "id": "backlog-c08",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Disjoint branches in the worktree fleet are still unmerged; complete serialized integration before claiming final checks.",
+      "expected": [
+        "parallel-worktree-delivery"
+      ],
+      "excluded": [
+        "verification-before-completion"
+      ],
+      "handoff": {
+        "from": "parallel-worktree-delivery",
+        "to": "verification-before-completion"
+      }
+    },
+    {
+      "id": "backlog-c09",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Run the final verification commands first to gather fresh evidence before preparing a pull request.",
+      "expected": [
+        "verification-before-completion"
+      ],
+      "excluded": [
+        "git-and-pr-workflow"
+      ],
+      "handoff": {
+        "from": "verification-before-completion",
+        "to": "git-and-pr-workflow"
+      }
+    },
+    {
+      "id": "backlog-c10",
+      "split": "validation",
+      "kind": "negative",
+      "prompt": "Draft a conference talk abstract and slide deck outline for an upcoming product keynote.",
+      "expected": [],
+      "excluded": [
+        "issue-backlog-authoring",
+        "planning-and-task-breakdown",
+        "parallel-worktree-delivery",
+        "verification-before-completion",
+        "git-and-pr-workflow"
+      ],
+      "handoff": null
+    }
+  ]
+}
