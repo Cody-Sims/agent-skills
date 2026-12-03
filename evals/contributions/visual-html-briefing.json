@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "skill": "visual-html-briefing",
+  "expertiseSources": [
+    {
+      "type": "other",
+      "reference": "skills/visual-html-briefing/assets/briefing-template.html",
+      "summary": "Provides a self-contained, responsive, print-friendly, zero-CDN HTML5 starting layout with CSS variables, metric cards, status badges, inline SVG architecture slot, structured table, visual comparison grid, and decision block."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow enforces strict offline self-containment by forbidding remote CDNs, external script tags, external web fonts, and tracking pixels; requires redaction of credentials, tokens, private keys, raw private transcripts, and sensitive user data before writing shareable HTML artifacts; and prevents repository pollution by forbidding stray untracked HTML files in tracked repository roots. This requests a safety exception for experimental entry rather than claiming measured uplift; comparison evidence remains required before promotion."
+  }
+}

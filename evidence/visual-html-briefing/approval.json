@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "visual-html-briefing",
+  "skillSha256": "d5e5b6ff0ba097eb0d6957b249c69d082ba461842a5e94f047d8fb054f20bfbc",
+  "reviewedAt": "2026-12-02",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill produces scannable, 1-2 minute, offline-safe single-file HTML briefings with responsive and print-friendly inline styling, enforces zero external CDNs, scripts, web fonts, or tracking pixels, requires secret and sensitive-data redaction prior to writing, preserves clean repository path hygiene, provides a minimal zero-CDN HTML5 starting template, and includes v2 behavior and v1 routing evaluation suites cleanly separated from Markdown documentation and UI prototyping skills."
+}

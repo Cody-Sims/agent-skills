@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Briefing Title</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --fail-bg: #fee2e2;
+      --fail-fg: #991b1b;
+      --open-bg: #e0e7ff;
+      --open-fg: #3730a3;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; letter-spacing: 0.01em; }
+    .meta { color: var(--muted); font-size: 0.875rem; margin: 8px 0 0; }
+    .summary { margin: 12px 0 0; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .badge-open { background: var(--open-bg); color: var(--open-fg); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card, section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    section { margin-bottom: 20px; break-inside: avoid; }
+    .metric-label { font-size: 0.8rem; color: var(--muted); margin: 0; }
+    .metric-value { font-size: 1.5rem; font-weight: 700; margin: 4px 0 2px; }
+    .metric-note { font-size: 0.8rem; color: var(--muted); margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    .diagram { width: 100%; overflow-x: auto; }
+    .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    figure { margin: 0; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--bg); }
+    figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .decision {
+      border-left: 4px solid var(--accent);
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .decision:last-child { margin-bottom: 0; }
+    .decision-title { font-weight: 600; margin: 0 0 4px; }
+    .decision-meta { font-size: 0.82rem; color: var(--muted); margin: 0; }
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      main { max-width: none; padding: 0; }
+      header, .card, section { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
+      .badge { border: 1px solid currentColor; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-top">
+        <h1>Executive Briefing Title</h1>
+        <span class="badge badge-pass">Status: Ready</span>
+      </div>
+      <p class="meta">Scope: Component or milestone &middot; Date: YYYY-MM-DD &middot; Audience: Reviewers</p>
+      <p class="summary">Concise 2-4 sentence executive summary covering objective, key outcome, primary risk, and next action.</p>
+    </header>
+
+    <div class="grid" aria-label="Key metrics">
+      <div class="card">
+        <p class="metric-label">Scope Completed</p>
+        <p class="metric-value">0 / 0</p>
+        <p class="metric-note">Deliverables verified</p>
+      </div>
+      <div class="card">
+        <p class="metric-label">Checks Passing</p>
+        <p class="metric-value">0 / 0</p>
+        <p class="metric-note">Fresh post-change runs</p>
+      </div>
+      <div class="card">
+        <p class="metric-label">Open Decisions</p>
+        <p class="metric-value">1</p>
+        <p class="metric-note">Owner assigned</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>Architecture and Dependencies</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 640 110" width="100%" height="110" role="img" aria-label="Component flow diagram">
+          <rect x="10" y="25" width="160" height="56" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="90" y="58" text-anchor="middle" font-size="13" fill="#0f172a">Source Input</text>
+          <line x1="170" y1="53" x2="235" y2="53" stroke="#475569" stroke-width="1.5"/>
+          <rect x="240" y="25" width="160" height="56" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="320" y="58" text-anchor="middle" font-size="13" fill="#0f172a">Core Component</text>
+          <line x1="400" y1="53" x2="465" y2="53" stroke="#475569" stroke-width="1.5"/>
+          <rect x="470" y="25" width="160" height="56" rx="8" fill="#ffffff" stroke="#166534" stroke-width="1.5"/>
+          <text x="550" y="58" text-anchor="middle" font-size="13" fill="#0f172a">Verified Output</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>Findings and Verification Results</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Status</th>
+            <th>Evidence / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary check</td>
+            <td><span class="badge badge-pass">Pass</span></td>
+            <td><code>test-command</code> exited 0</td>
+          </tr>
+          <tr>
+            <td>Secondary check</td>
+            <td><span class="badge badge-warn">Unverified</span></td>
+            <td>Not executed in current environment</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Visual Comparison (Optional)</h2>
+      <div class="compare">
+        <figure>
+          <div>Before asset placeholder</div>
+          <figcaption>Before: baseline state</figcaption>
+        </figure>
+        <figure>
+          <div>After asset placeholder</div>
+          <figcaption>After: updated state</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Open Decisions</h2>
+      <div class="decision">
+        <p class="decision-title"><span class="badge badge-open">Open</span> Decision title</p>
+        <p class="decision-meta">Options: Option A vs Option B &middot; Recommendation: Option A &middot; Owner: TBD</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
