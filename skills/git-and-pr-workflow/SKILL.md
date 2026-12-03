@@ -3,7 +3,7 @@ name: git-and-pr-workflow
 description: "Guides safe Git branches, atomic commits, rebases, conflicts, pull requests, and post-merge cleanup. Use when branching, staging or committing, tidying local history, resolving conflicts, or opening or updating a PR; use parallel-worktree-delivery for multi-agent worktree fleets."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -65,6 +65,9 @@ Skip this for local-only work; local installation is not publishing approval.
 2. Create/update the intended PR without duplicates: what/why, issue links, exact
    checks/results, risks, and exclusions. Read back head/base/URL; creation proves
    neither passing checks nor merge approval.
+3. Read [PR review and promotion](references/pr-review-and-promotion.md) when
+   resolving PR review feedback or opening/updating a promotion PR into a
+   protected branch.
 
 ## Cleanup, only when requested
 
@@ -75,6 +78,8 @@ Skip this for local-only work; local installation is not publishing approval.
    worktrees normally before `git branch -d`; never force a refusal. Remote
    deletion needs authorization and merged/no-unique-work evidence. Return to
    the base only in an available safe checkout.
+3. Read [bulk stale-worktree safety audit](references/worktrees-and-conflicts.md#bulk-stale-worktree-safety-audit)
+   before auditing or removing multiple stale worktrees.
 
 ## Report
 

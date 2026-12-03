@@ -5,17 +5,22 @@
     {
       "type": "runbook",
       "reference": "skills/git-and-pr-workflow/references/worktrees-and-conflicts.md",
-      "summary": "Documents live-checkout preservation, conflict-intent reconciliation, explicit ownership, and safe worktree cleanup."
+      "summary": "Documents live-checkout preservation, conflict-intent reconciliation, explicit ownership, safe worktree cleanup, and Git-portable bulk stale-worktree safety audits."
     },
     {
       "type": "runbook",
       "reference": "skills/git-and-pr-workflow/references/delivery-preflight.md",
       "summary": "Binds a complete delivery inventory to exact authorized base/head, all included changes, required evidence, and supported remote capabilities."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/git-and-pr-workflow/references/pr-review-and-promotion.md",
+      "summary": "Documents independent PR review-thread verification, false-positive rebuttal without blind churn, fresh CI verification, integration-to-main promotion checks, and human merge authority preservation."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow preserves shared Git state, explicit-path staging, and remote authorization. The revision binds delivery preflight to the exact authorized base/head, all unpublished changes and their required evidence, and actual mandatory remote capabilities before readiness or publication. Local installation does not substitute for publish approval, and unavailable protections cannot be bypassed. No fabricated comparison or human approval is recorded."
+    "rationale": "The workflow preserves shared Git state, explicit-path staging, and remote authorization. The revision binds delivery preflight to the exact authorized base/head, requires independent verification of PR review threads and fresh CI on the updated head, preserves human merge authority on integration-to-main promotion PRs, and enforces Git-portable safety audits with explicit user confirmation and no force-removal before bulk worktree cleanup. Local installation does not substitute for publish approval, and unavailable protections cannot be bypassed. No fabricated comparison or human approval is recorded."
   }
 }
