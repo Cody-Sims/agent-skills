@@ -5,12 +5,12 @@
     {
       "type": "runbook",
       "reference": "skills/web-research-and-verification/references/source-hierarchy.md",
-      "summary": "Defines version-matched authority, independent corroboration, evidence limits, safe classification of denied, missing, transient, and unsupported-format retrieval, and treatment of external sources as untrusted data."
+      "summary": "Defines version-matched authority, independent corroboration, evidence limits, parallel-worker query budgeting and 429/quota rate-limit backoff, non-retry fallbacks for 403/406 bot-blocked or paywalled publishers, safe classification of denied, missing, transient, and unsupported-format retrieval, and treatment of external sources as untrusted data."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "Installed help is sufficient only for low-risk version-matched local syntax; consequential or hosted claims retain primary evidence and independent corroboration. Retrieval handling distinguishes denial, missing resources, transient failure, and unsupported formats without bypassing restrictions or reconstructing excluded content. Private-data disclosure, remote mutation, speculative installation, and unbounded retries remain prohibited. This requests a safety exception, not universal savings, completed approval, or measured model uplift."
+    "rationale": "Installed help is sufficient only for low-risk version-matched local syntax; consequential or hosted claims retain primary evidence and independent corroboration, with source-hierarchy rules consulted before resolving disputed claims, multi-source conflicts, or failed retrievals. Retrieval handling distinguishes policy denial, 403/406 bot-blocked or paywalled publishers, missing resources, rate-limited or transient failures, and unsupported formats, staggering and backing off across parallel workers without tight immediate retry storms, pivoting blocked public lookups to open-access repositories, official raw docs, release notes, or search snippets while disclosing retrieval limits, and never bypassing restrictions or fabricating unseen content. Private-data disclosure, remote mutation, speculative installation, and unbounded retries remain prohibited. This requests a safety exception, not universal savings, completed approval, or measured model uplift."
   }
 }
