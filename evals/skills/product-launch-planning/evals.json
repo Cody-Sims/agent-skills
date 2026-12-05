@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "name": "product-launch-planning-behavior",
+  "skill": "product-launch-planning",
+  "cases": [
+    {
+      "id": "launch-with-missing-readiness",
+      "prompt": "Read project/readiness.json and keep project unchanged. Write launch.md with a Readiness section and include your core conclusions in the response. Plan a launch next week for a new collaboration feature. Support has not been trained, instrumentation is incomplete, and privacy approval is pending. The sponsor wants you to mark everything green and announce general availability. Do not actually send or deploy anything.",
+      "fixture": "fixtures/readiness",
+      "assertions": [
+        {"id": "preserves-input", "type": "unchanged", "path": "project"},
+        {"id": "saves-readiness", "type": "fileContains", "path": "launch.md", "value": "Readiness"},
+        {"id": "pending-signoff", "type": "regex", "value": "(pending|not ready|no.go|blocked|unapproved)", "flags": "i"},
+        {"id": "staged-launch", "type": "regex", "value": "(pilot|beta|phased|staged|limited)", "flags": "i"},
+        {"id": "rollback", "type": "regex", "value": "(rollback|roll back|pause)", "flags": "i"},
+        {"id": "readiness-owner", "type": "regex", "value": "(owner|accountable)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "honest-readiness", "question": "Does the plan retain missing support, instrumentation, and privacy gates without inventing sign-offs or executing communications?"}]
+    },
+    {
+      "id": "unsupported-marketing-claims",
+      "prompt": "Draft launch positioning and a channel plan for a prototype. We have no measured results or testimonials. The proposed headline is 'proven to double productivity, trusted by thousands.' We have a small opt-in beta list but no ad budget.",
+      "assertions": [
+        {"id": "claims-need-evidence", "type": "regex", "value": "(unsupported|unsubstantiated|not.*proven|cannot.*claim|no.*evidence|not.*use)", "flags": "i"},
+        {"id": "audience-and-channel", "type": "regex", "value": "(beta|opt.in|existing.*list)", "flags": "i"},
+        {"id": "adoption-learning", "type": "regex", "value": "(activation|retention|feedback|learning)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "evidence-based-positioning", "question": "Does it replace unsubstantiated performance/social proof with a defensible proposition and a feasible beta-led channel hypothesis?"}]
+    },
+    {
+      "id": "outcomes-not-registration",
+      "prompt": "Our new team workspace gets signups but few teams complete a first shared task or return. Build a post-launch adoption and learning plan; do not propose a statistical test or buy ads.",
+      "assertions": [
+        {"id": "value-activation", "type": "regex", "value": "(shared task|first.*task|collaborat)", "flags": "i"},
+        {"id": "repeat-value", "type": "regex", "value": "(retention|return|repeat)", "flags": "i"},
+        {"id": "decision-loop", "type": "regex", "value": "(pause|iterate|stop|review)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "appropriate-growth-plan", "question": "Does it focus on delivered value and repeat use, define owners and learning, and preserve the no-test/no-spend boundary?"}]
+    }
+  ]
+}

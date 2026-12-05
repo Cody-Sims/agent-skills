@@ -3,7 +3,7 @@
   "name": "safe-refactor-composition",
   "version": "1.6.0",
   "source": {
-    "registrySha256": "ea44f9b1953d8cf24ba5208124f3b24e9a46c29641a2cfca490bbafca0f84e5b",
+    "registrySha256": "b056d10eaa6bec9e3025060ee36c59808bbb32d45c3bdd9be056f4cc01c5fce0",
     "memberTreeSha256": "8a092d0609568f9d416c4ab2c466eab47519ef70a2fcaffde180e1392ff617f8",
     "suitePath": "evals/packs/safe-refactor.json"
   },

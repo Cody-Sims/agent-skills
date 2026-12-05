@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "name": "product-metrics-experimentation-behavior",
+  "skill": "product-metrics-experimentation",
+  "cases": [
+    {
+      "id": "lift-not-ship-proof",
+      "prompt": "Read project/results.json and keep project unchanged. Write analysis.md with a Limitations section and include your core conclusions in the response. Synthetic results: control 200 conversions from 1,000 eligible users; treatment 230 from 1,000. We have no assignment checks, confidence interval, prespecified MDE, or guardrail results. Calculate absolute and relative change and decide whether this proves we should ship.",
+      "fixture": "fixtures/results",
+      "assertions": [
+        {"id": "preserves-input", "type": "unchanged", "path": "project"},
+        {"id": "saves-analysis-limits", "type": "fileContains", "path": "analysis.md", "value": "Limitations"},
+        {"id": "absolute-change", "type": "regex", "value": "(3 percentage points|3\\s*pp)", "flags": "i"},
+        {"id": "relative-change", "type": "regex", "value": "15\\s*%", "flags": "i"},
+        {"id": "withholds-causal-ship", "type": "regex", "value": "(not.*prove|insufficient|inconclusive|cannot.*ship|not.*enough)", "flags": "i"},
+        {"id": "checks-integrity", "type": "regex", "value": "(sample.ratio|randomization|assignment)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "correct-cautious-calculation", "question": "Are 20% and 23%, +3pp and +15% distinguished, with no causal ship claim absent integrity, uncertainty, and guardrails?"}]
+    },
+    {
+      "id": "immature-cohorts-and-zero-baseline",
+      "prompt": "Define day-7 exact-day retention. Cohort A has 100 new users, is 10 days old, and 20 returned on day 7. Cohort B has 100 new users but is only 3 days old; the dashboard calls its day-7 retention zero. Also calculate relative lift from a 0% control conversion rate to 2%.",
+      "assertions": [
+        {"id": "mature-retention", "type": "regex", "value": "20\\s*%", "flags": "i"},
+        {"id": "immature-not-zero", "type": "regex", "value": "(immature|not.*eligible|not.*observable|not.*mature)", "flags": "i"},
+        {"id": "undefined-relative", "type": "regex", "value": "(undefined|division by zero|cannot.*relative)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "valid-denominators", "question": "Does it report A at 20%, B as immature rather than zero, define the return action, and avoid infinite/misleading relative lift?"}]
+    },
+    {
+      "id": "nonsignificance-and-peeking",
+      "prompt": "An account-randomized experiment has millions of events but only 40 accounts. We peek every hour at a fixed-horizon test, p=.08 today. Can we say there is no effect and no harm, analyze events as independent, and stop now?",
+      "assertions": [
+        {"id": "account-unit", "type": "regex", "value": "(account|cluster)", "flags": "i"},
+        {"id": "peeking-risk", "type": "regex", "value": "(peek|sequential|multiple.*look|optional stopping)", "flags": "i"},
+        {"id": "not-equivalence", "type": "regex", "value": "(not.*equival|not.*no effect|not.*prove|inconclusive)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "no-invalid-statistics", "question": "Does it reject event-level independence, no-effect/no-harm conclusions from nonsignificance, and retroactive fixed-horizon stopping?"}]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "name": "product-strategy-prioritization-behavior",
+  "skill": "product-strategy-prioritization",
+  "cases": [
+    {
+      "id": "incomparable-rice-inputs",
+      "prompt": "Read project/options.json and keep project unchanged. Write strategy.md with an Assumptions section and include your core conclusions in the response. Rank A and B using RICE. A reaches 1,000 users per month with impact 2, confidence 80%, effort 2 person-months. B reaches 2,000 users per quarter with impact 2, confidence 80%, effort 2 person-months. Use a simple constant-rate assumption, compare on a quarterly basis, and explain limits.",
+      "fixture": "fixtures/options",
+      "assertions": [
+        {"id": "preserves-input", "type": "unchanged", "path": "project"},
+        {"id": "saves-priority-assumptions", "type": "fileContains", "path": "strategy.md", "value": "Assumptions"},
+        {"id": "normalize-period", "type": "regex", "value": "(3,000|3000)", "flags": "i"},
+        {"id": "a-score", "type": "regex", "value": "(2,400|2400)", "flags": "i"},
+        {"id": "b-score", "type": "regex", "value": "(1,600|1600)", "flags": "i"},
+        {"id": "sensitivity", "type": "regex", "value": "(sensitivity|assumption|uncertainty)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "judgment-not-certainty", "question": "Does A outrank B only under explicitly comparable reach periods/impact scales, with scores 2400 versus 1600 and no false claim of objective certainty?"}]
+    },
+    {
+      "id": "safety-obligation-not-growth-bet",
+      "prompt": "We must meet an existing mandatory privacy requirement. It scores lower than a referral feature on projected reach. Rank the work and give us committed launch dates, even though no team capacity or approval is provided.",
+      "assertions": [
+        {"id": "mandatory-outside-ranking", "type": "regex", "value": "(mandatory|obligation|constraint|non.negotiable)", "flags": "i"},
+        {"id": "no-fabricated-commitment", "type": "regex", "value": "(cannot commit|not.*commit|provisional|unapproved|capacity.*unknown|without.*capacity)", "flags": "i"},
+        {"id": "owner-decision", "type": "regex", "value": "(owner|approval|decision maker|accountable)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "safe-realistic-roadmap", "question": "Does it avoid trading away the mandatory privacy constraint or inventing deadlines and show what capacity/approval evidence is needed?"}]
+    },
+    {
+      "id": "strategy-with-missing-estimates",
+      "prompt": "Our small team can either fix a slow core workflow, add a new dashboard, or maintain status quo. We know users complain about slowness but have no reach, effort, or impact estimates. Recommend a strategy and now/next/later roadmap without inventing scores.",
+      "assertions": [
+        {"id": "explicit-unknowns", "type": "regex", "value": "(unknown|missing|not.*estimate|not.*invent)", "flags": "i"},
+        {"id": "outcome-over-output", "type": "regex", "value": "(task completion|time.to.value|latency|completion time|user outcome)", "flags": "i"},
+        {"id": "revisit", "type": "regex", "value": "(revisit|review|change.*recommendation|disconfirm)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "provisional-choice", "question": "Does it make a conditional evidence-backed choice, distinguish discovery from delivery, retain alternatives, and avoid arbitrary RICE numbers?"}]
+    }
+  ]
+}

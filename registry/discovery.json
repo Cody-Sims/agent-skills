@@ -1,6 +1,341 @@
 {
   "schemaVersion": 1,
   "skills": {
+    "product-discovery": {
+      "category": "product-management",
+      "tags": [
+        "customer-research",
+        "interviews",
+        "jobs-to-be-done",
+        "opportunities"
+      ],
+      "inputs": [
+        {
+          "type": "discovery-question",
+          "description": "Product problem, population, existing feedback, and research constraints."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "discovery-brief",
+          "description": "Evidence-linked findings or an explicitly unvalidated study plan, opportunities, and assumption tests."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "personal-data",
+          "research-integrity"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "product-management",
+        "product-market-research",
+        "product-metrics-experimentation"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Help me find out why new users abandon setup without leading the interviews.",
+        "Synthesize these anonymized customer notes into needs, contradictions, and risky assumptions."
+      ]
+    },
+    "product-market-research": {
+      "category": "product-management",
+      "tags": [
+        "competition",
+        "market-sizing",
+        "research",
+        "segmentation"
+      ],
+      "inputs": [
+        {
+          "type": "market-question",
+          "description": "Customer job, geography, business model, decision, and optional source material."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "market-assessment",
+          "description": "Sourced competitor/substitute analysis, segment opportunities, and bounded market-size scenarios when defensible."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "network-access",
+          "research-integrity"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "product-discovery",
+        "product-strategy-prioritization",
+        "web-research-and-verification"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Compare the alternatives customers use today and identify an underserved segment.",
+        "Build a bottom-up TAM, SAM, and SOM model with explicit assumptions and ranges."
+      ]
+    },
+    "product-strategy-prioritization": {
+      "category": "product-management",
+      "tags": [
+        "prioritization",
+        "rice",
+        "roadmaps",
+        "strategy"
+      ],
+      "inputs": [
+        {
+          "type": "product-options",
+          "description": "Objective, evidence, candidate opportunities, constraints, and capacity assumptions."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "product-strategy",
+          "description": "Strategic choices, transparent options and priority rationale, outcome roadmap, and revisit triggers."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "business-decisions",
+          "false-precision"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "product-management",
+        "product-market-research",
+        "planning-and-task-breakdown"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "We have six product ideas and one team; decide what to do next and what not to do.",
+        "Turn these goals and evidence into a now-next-later outcome roadmap with explicit tradeoffs."
+      ]
+    },
+    "product-metrics-experimentation": {
+      "category": "product-management",
+      "tags": [
+        "ab-testing",
+        "analytics",
+        "funnels",
+        "metrics",
+        "retention"
+      ],
+      "inputs": [
+        {
+          "type": "measurement-question",
+          "description": "Product objective, eligible population, event definitions, supplied data, and experiment design if any."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "measurement-decision",
+          "description": "Metric contracts, funnel/cohort analysis or experiment plan/result, uncertainty, guardrails, and decision."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "causal-inference",
+          "personal-data",
+          "user-experimentation"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "product-management",
+        "product-discovery",
+        "product-launch-planning"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Define an activation metric and retention cohorts with unambiguous denominators.",
+        "Interpret this A/B test without confusing relative lift, significance, and practical impact."
+      ]
+    },
+    "product-launch-planning": {
+      "category": "product-management",
+      "tags": [
+        "activation",
+        "go-to-market",
+        "launch",
+        "positioning"
+      ],
+      "inputs": [
+        {
+          "type": "launch-context",
+          "description": "Product scope, audience, customer evidence, distribution, readiness, budget, owners, and timeline."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "product-launch-plan",
+          "description": "Positioning, channel hypotheses, readiness owners, rollout/rollback criteria, and post-launch learning plan."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "customer-communications",
+          "launch-safety"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "product-management",
+        "product-market-research",
+        "product-metrics-experimentation"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Prepare a phased launch with positioning, support readiness, and clear pause criteria.",
+        "Plan how beta users reach activation and how we review adoption after launch."
+      ]
+    },
+    "product-management": {
+      "category": "product-management",
+      "tags": [
+        "decision-briefs",
+        "prd",
+        "product-cases",
+        "stakeholders"
+      ],
+      "inputs": [
+        {
+          "type": "product-initiative",
+          "description": "Product decision, audience, context, evidence, constraints, deliverable format, and time budget."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "product-decision-brief",
+          "description": "Decision-first recommendation or business PRD with evidence, alternatives, measurable success, acceptance criteria, and open decisions."
+        }
+      ],
+      "risk": {
+        "level": "medium",
+        "factors": [
+          "business-decisions",
+          "research-integrity"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "product-discovery",
+        "product-market-research",
+        "product-strategy-prioritization",
+        "product-metrics-experimentation",
+        "product-launch-planning",
+        "requirements-and-spec-writing"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Help me turn this product opportunity into a recommendation, business PRD, and success criteria.",
+        "Work through this product case in two hours and produce a defensible decision memo, labeling assumptions."
+      ]
+    },
     "agent-tool-interface-design": {
       "category": "architecture",
       "tags": [

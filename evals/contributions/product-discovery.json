@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "product-discovery",
+  "expertiseSources": [
+    {"type": "other", "reference": "docs/product/product-management-skills.md", "summary": "Cross-source research, original workflow design, scope boundaries, and explicit evidence limits."}
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Maintainer explicitly approved experimental safety-exception entry, local commit, and installation on 2026-12-04 Pacific time. The skill prohibits fabricated interviews/quotes/personas and unauthorized participant contact or recording, minimizes personal data, preserves contradictory evidence, and prevents qualitative counts being presented as population prevalence. This is a risk-reduction exception, not measured quality uplift or independent behavior verification; maturity remains unverified."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "product-launch-planning-routing",
+  "trials": 3,
+  "cases": [
+    {"id": "go-to-market", "split": "training", "prompt": "Prepare the go-to-market launch plan: target audience, positioning, channels, and support readiness.", "expected": ["product-launch-planning"], "excluded": ["product-market-research"]},
+    {"id": "phased-launch", "split": "validation", "prompt": "Plan a beta-to-general-availability rollout with go/no-go gates, owners, and rollback criteria.", "expected": ["product-launch-planning"], "excluded": ["planning-and-task-breakdown"]},
+    {"id": "adoption-learning", "split": "validation", "prompt": "Our beta is ready. How should we help users reach first value and review adoption after launch?", "expected": ["product-launch-planning"], "excluded": ["product-management"]},
+    {"id": "statistics-near-miss", "split": "training", "prompt": "Design a powered A/B test with primary metric, guardrails, and stopping rules.", "expected": ["product-metrics-experimentation"], "excluded": ["product-launch-planning"]},
+    {"id": "technical-tasks-near-miss", "split": "validation", "prompt": "Break the approved deployment specification into ordered implementation tasks.", "expected": ["planning-and-task-breakdown"], "excluded": ["product-launch-planning"]}
+  ]
+}

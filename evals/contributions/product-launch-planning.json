@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "product-launch-planning",
+  "expertiseSources": [
+    {"type": "other", "reference": "docs/product/product-management-skills.md", "summary": "Research synthesis cites GitLab and Atlassian for proportionate launch readiness, audience, positioning, and learning."}
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Maintainer explicitly approved experimental safety-exception entry, local commit, and installation on 2026-12-04 Pacific time. The workflow requires readiness evidence and pause/rollback plans, forbids invented approvals or testimonials and unsupported claims, and separates planning from deployment, customer messaging, ad spending, and pricing changes. Safety and privacy gates cannot be traded for dates. No measured uplift or independent behavior verification is claimed; maturity remains unverified."
+  }
+}

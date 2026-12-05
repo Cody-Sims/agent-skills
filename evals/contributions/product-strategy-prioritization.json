@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "product-strategy-prioritization",
+  "expertiseSources": [
+    {"type": "other", "reference": "docs/product/product-management-skills.md", "summary": "Research synthesis cites Atlassian and SVPG guidance for evidence-backed prioritization, focus, and strategic choices."}
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Maintainer explicitly approved experimental safety-exception entry, local commit, and installation on 2026-12-04 Pacific time. The workflow keeps mandatory safety/legal obligations outside optional growth-score rankings, prevents fabricated capacity commitments or approvals, and exposes incomparable units, unknown inputs, sensitivity, and false precision. This is an experimental risk-reduction exception, not proof of model quality or measured uplift; maturity remains unverified."
+  }
+}

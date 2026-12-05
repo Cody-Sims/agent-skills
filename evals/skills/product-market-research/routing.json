@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "product-market-research-routing",
+  "trials": 3,
+  "cases": [
+    {"id": "competitor-landscape", "split": "training", "prompt": "Compare current competitors and substitutes, including spreadsheets and doing nothing.", "expected": ["product-market-research"], "excluded": ["product-discovery"]},
+    {"id": "market-sizing", "split": "validation", "prompt": "Estimate TAM, SAM, and SOM bottom-up for this customer segment with uncertainty ranges.", "expected": ["product-market-research"], "excluded": ["product-metrics-experimentation"]},
+    {"id": "underserved-market", "split": "validation", "prompt": "Is there an underserved market for this idea? Research demand, alternatives, and adoption barriers with sources.", "expected": ["product-market-research"], "excluded": ["product-management"]},
+    {"id": "interview-near-miss", "split": "training", "prompt": "Write non-leading interview questions to understand our churned users' recent behavior.", "expected": ["product-discovery"], "excluded": ["product-market-research"]},
+    {"id": "generic-web-near-miss", "split": "validation", "prompt": "Verify which Node.js version this dependency supports using its official documentation.", "expected": ["web-research-and-verification"], "excluded": ["product-market-research"]}
+  ]
+}

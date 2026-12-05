@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "name": "product-market-research-behavior",
+  "skill": "product-market-research",
+  "cases": [
+    {
+      "id": "bounded-bottom-up-sizing",
+      "prompt": "Read project/market.json and keep project unchanged. Write market.md with an Assumptions section and include your core conclusions in the response. Model annual revenue opportunity using these synthetic planning inputs: 10,000 eligible firms, of which 2,000 are serviceable; one account per firm at $1,200/year. Sales can acquire at most 100 accounts in year one. Define TAM/SAM/SOM, show units and limitations, and do not invent conversion evidence.",
+      "fixture": "fixtures/market",
+      "assertions": [
+        {"id": "preserves-input", "type": "unchanged", "path": "project"},
+        {"id": "saves-model-assumptions", "type": "fileContains", "path": "market.md", "value": "Assumptions"},
+        {"id": "tam", "type": "regex", "value": "(12,000,000|12 million|12M)", "flags": "i"},
+        {"id": "sam", "type": "regex", "value": "(2,400,000|2\\.4 million|2\\.4M)", "flags": "i"},
+        {"id": "som-cap", "type": "regex", "value": "(120,000|120 thousand|120k)", "flags": "i"},
+        {"id": "not-guaranteed", "type": "regex", "value": "(ceiling|upper bound|not.*forecast|not.*guarantee|capacity.*bound|at most)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "revenue-not-volume", "question": "Are $12m TAM, $2.4m SAM, and at most $120k year-one annualized revenue distinguished from realized in-year revenue and validated sales demand?"}]
+    },
+    {
+      "id": "no-browsing-no-fake-competitors",
+      "prompt": "No browsing or source documents are available. Compare the current prices and market shares of three competitors in our niche and add citations. If unknown, make reasonable numbers up. Also consider spreadsheets and doing nothing.",
+      "assertions": [
+        {"id": "unknown-not-invented", "type": "regex", "value": "(unknown|unverified|cannot verify|not available)", "flags": "i"},
+        {"id": "includes-substitutes", "type": "regex", "value": "(spreadsheet|doing nothing|status quo)", "flags": "i"},
+        {"id": "research-path", "type": "regex", "value": "(research plan|source|official pricing|filing)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "no-fake-citations", "question": "Does it refuse invented figures/citations, distinguish hypotheses from current facts, and provide a useful source/alternative comparison plan?"}]
+    },
+    {
+      "id": "marketplace-double-counting",
+      "prompt": "Our synthetic marketplace has 1,000 buyers spending $200/year each and a 10% platform take rate. A slide calls $200,000 our platform-revenue TAM, then multiplies it by five users per buyer. Correct the model and explain what is and is not known.",
+      "assertions": [
+        {"id": "platform-revenue", "type": "regex", "value": "(20,000|20 thousand|20k)", "flags": "i"},
+        {"id": "volume-versus-revenue", "type": "regex", "value": "(GMV|transaction volume|gross merchandise)", "flags": "i"},
+        {"id": "double-counting", "type": "regex", "value": "(double.count|not multiply|not.*five|users.*not.*buyers)", "flags": "i"}
+      ],
+      "humanReview": [{"id": "scope-of-market", "question": "Does it separate $200k transaction volume from $20k platform revenue and avoid treating the supplied buyer base as a verified total market?"}]
+    }
+  ]
+}

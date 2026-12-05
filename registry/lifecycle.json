@@ -1,6 +1,78 @@
 {
   "schemaVersion": 1,
   "skills": {
+    "product-discovery": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-05",
+      "reviewDueAt": "2027-12-05",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+        "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+      }
+    },
+    "product-market-research": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-05",
+      "reviewDueAt": "2027-12-05",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+        "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+      }
+    },
+    "product-strategy-prioritization": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-05",
+      "reviewDueAt": "2027-12-05",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+        "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+      }
+    },
+    "product-metrics-experimentation": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-05",
+      "reviewDueAt": "2027-12-05",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+        "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+      }
+    },
+    "product-launch-planning": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-05",
+      "reviewDueAt": "2027-12-05",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+        "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+      }
+    },
+    "product-management": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-05",
+      "reviewDueAt": "2027-12-05",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+        "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+      }
+    },
     "agent-tool-interface-design": {
       "status": "active",
       "license": "MIT",

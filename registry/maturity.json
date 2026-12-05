@@ -1,6 +1,36 @@
 {
   "schemaVersion": 1,
   "skills": {
+    "product-discovery": {
+      "status": "unverified",
+      "lastEvaluatedAt": null,
+      "evidence": []
+    },
+    "product-market-research": {
+      "status": "unverified",
+      "lastEvaluatedAt": null,
+      "evidence": []
+    },
+    "product-strategy-prioritization": {
+      "status": "unverified",
+      "lastEvaluatedAt": null,
+      "evidence": []
+    },
+    "product-metrics-experimentation": {
+      "status": "unverified",
+      "lastEvaluatedAt": null,
+      "evidence": []
+    },
+    "product-launch-planning": {
+      "status": "unverified",
+      "lastEvaluatedAt": null,
+      "evidence": []
+    },
+    "product-management": {
+      "status": "unverified",
+      "lastEvaluatedAt": null,
+      "evidence": []
+    },
     "agent-tool-interface-design": {
       "status": "unverified",
       "lastEvaluatedAt": null,

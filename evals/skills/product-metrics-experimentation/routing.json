@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "product-metrics-experimentation-routing",
+  "trials": 3,
+  "cases": [
+    {"id": "metric-contract", "split": "training", "prompt": "Define a North Star and activation metrics with denominators, windows, and guardrails.", "expected": ["product-metrics-experimentation"], "excluded": ["product-management"]},
+    {"id": "experiment-analysis", "split": "validation", "prompt": "Our A/B test moved conversion from 20% to 23%. Explain lift, uncertainty, and whether we should ship.", "expected": ["product-metrics-experimentation"], "excluded": ["product-discovery"]},
+    {"id": "retention-diagnosis", "split": "validation", "prompt": "People sign up but do not return. Help me define cohorts and inspect where the funnel breaks.", "expected": ["product-metrics-experimentation"], "excluded": ["product-launch-planning"]},
+    {"id": "sizing-near-miss", "split": "training", "prompt": "Size the serviceable market and compare competitor pricing.", "expected": ["product-market-research"], "excluded": ["product-metrics-experimentation"]},
+    {"id": "interview-near-miss", "split": "validation", "prompt": "Plan qualitative customer interviews to understand why setup is confusing.", "expected": ["product-discovery"], "excluded": ["product-metrics-experimentation"]}
+  ]
+}

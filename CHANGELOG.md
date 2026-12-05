@@ -27,6 +27,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add six general product-management skills (`1.0.0`, experimental):
+  `product-management`, `product-discovery`, `product-market-research`,
+  `product-strategy-prioritization`, `product-metrics-experimentation`, and
+  `product-launch-planning`. Include research and implementation guidance,
+  practical templates, 18 behavior cases, 30 per-skill routing cases, six global
+  routing cases, and catalog/contribution metadata. Safety-exception entry is
+  maintainer approved; maturity and measured model uplift remain unverified.
 - Add six experimental portable skills (`1.0.0`) with evaluation suites,
   contribution evidence, and experimental-entry validation/approval artifacts:
   `issue-backlog-authoring` (#10), `codebase-quality-audit` (#11),

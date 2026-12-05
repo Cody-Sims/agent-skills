@@ -1124,6 +1124,515 @@
       ]
     },
     {
+      "name": "product-discovery",
+      "description": "Investigates customer needs through interviews, jobs-to-be-done, feedback synthesis, and assumption tests. Use when planning customer research or deciding which user problem is worth solving; not for market sizing, competitor research, PRDs, or statistical A/B analysis.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "product-management",
+        "tags": [
+          "customer-research",
+          "interviews",
+          "jobs-to-be-done",
+          "opportunities"
+        ],
+        "inputs": [
+          {
+            "type": "discovery-question",
+            "description": "Product problem, population, existing feedback, and research constraints."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "discovery-brief",
+            "description": "Evidence-linked findings or an explicitly unvalidated study plan, opportunities, and assumption tests."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "personal-data",
+            "research-integrity"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "product-management",
+          "product-market-research",
+          "product-metrics-experimentation"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Help me find out why new users abandon setup without leading the interviews.",
+          "Synthesize these anonymized customer notes into needs, contradictions, and risky assumptions."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-05",
+        "reviewDueAt": "2027-12-05",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+          "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+        }
+      },
+      "path": "skills/product-discovery",
+      "skillFile": "skills/product-discovery/SKILL.md",
+      "sha256": "bd8e2365a3b72ed445e276edca817082568566d1e24fc12c81cc46d9f57c707a",
+      "resources": [
+        "assets/research-worksheet.md"
+      ]
+    },
+    {
+      "name": "product-launch-planning",
+      "description": "Plans product launches, go-to-market positioning, adoption, and post-launch learning with readiness and rollback gates. Use when preparing a release launch, choosing launch audiences and channels, or planning activation and growth; not for executing deployments, buying ads, or designing statistical experiments.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "product-management",
+        "tags": [
+          "activation",
+          "go-to-market",
+          "launch",
+          "positioning"
+        ],
+        "inputs": [
+          {
+            "type": "launch-context",
+            "description": "Product scope, audience, customer evidence, distribution, readiness, budget, owners, and timeline."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "product-launch-plan",
+            "description": "Positioning, channel hypotheses, readiness owners, rollout/rollback criteria, and post-launch learning plan."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "customer-communications",
+            "launch-safety"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "product-management",
+          "product-market-research",
+          "product-metrics-experimentation"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Prepare a phased launch with positioning, support readiness, and clear pause criteria.",
+          "Plan how beta users reach activation and how we review adoption after launch."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-05",
+        "reviewDueAt": "2027-12-05",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+          "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+        }
+      },
+      "path": "skills/product-launch-planning",
+      "skillFile": "skills/product-launch-planning/SKILL.md",
+      "sha256": "82d07064100b8bd8f942cdb3c3e6c9e91eee90d4c5267a1c03b9a076747d5dd6",
+      "resources": []
+    },
+    {
+      "name": "product-management",
+      "description": "Coordinates end-to-end product decisions and writes product briefs and business PRDs from evidence, priorities, and success criteria. Use when a product initiative or product case needs a complete recommendation, stakeholder narrative, or product requirements document; not for isolated PM analyses, technical specifications, or implementation execution.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "product-management",
+        "tags": [
+          "decision-briefs",
+          "prd",
+          "product-cases",
+          "stakeholders"
+        ],
+        "inputs": [
+          {
+            "type": "product-initiative",
+            "description": "Product decision, audience, context, evidence, constraints, deliverable format, and time budget."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "product-decision-brief",
+            "description": "Decision-first recommendation or business PRD with evidence, alternatives, measurable success, acceptance criteria, and open decisions."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "business-decisions",
+            "research-integrity"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "product-discovery",
+          "product-launch-planning",
+          "product-market-research",
+          "product-metrics-experimentation",
+          "product-strategy-prioritization",
+          "requirements-and-spec-writing"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Help me turn this product opportunity into a recommendation, business PRD, and success criteria.",
+          "Work through this product case in two hours and produce a defensible decision memo, labeling assumptions."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-05",
+        "reviewDueAt": "2027-12-05",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+          "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+        }
+      },
+      "path": "skills/product-management",
+      "skillFile": "skills/product-management/SKILL.md",
+      "sha256": "cd3471f47e64f02da1822259d728f3db666e9ca62455ed611e6562bc0bdd0107",
+      "resources": [
+        "assets/product-brief.md"
+      ]
+    },
+    {
+      "name": "product-market-research",
+      "description": "Researches markets, competitors, customer segments, and market size with traceable evidence and uncertainty ranges. Use when assessing demand, alternatives, TAM/SAM/SOM, or competitive positioning; not for customer interviews, generic fact lookup, or delivery planning.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "product-management",
+        "tags": [
+          "competition",
+          "market-sizing",
+          "research",
+          "segmentation"
+        ],
+        "inputs": [
+          {
+            "type": "market-question",
+            "description": "Customer job, geography, business model, decision, and optional source material."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "market-assessment",
+            "description": "Sourced competitor/substitute analysis, segment opportunities, and bounded market-size scenarios when defensible."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "network-access",
+            "research-integrity"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "product-discovery",
+          "product-strategy-prioritization",
+          "web-research-and-verification"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Compare the alternatives customers use today and identify an underserved segment.",
+          "Build a bottom-up TAM, SAM, and SOM model with explicit assumptions and ranges."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-05",
+        "reviewDueAt": "2027-12-05",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+          "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+        }
+      },
+      "path": "skills/product-market-research",
+      "skillFile": "skills/product-market-research/SKILL.md",
+      "sha256": "050bbf74e11eb6ccec5883f178087adaf1f6d218c11ae81a6adc4f5ff35aceff",
+      "resources": []
+    },
+    {
+      "name": "product-metrics-experimentation",
+      "description": "Defines product success metrics and evaluates funnels, retention cohorts, and controlled experiments. Use when choosing a North Star, diagnosing conversion or retention, planning an A/B test, or interpreting experiment results; not for market sizing, qualitative interviews, or changing production analytics.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "product-management",
+        "tags": [
+          "ab-testing",
+          "analytics",
+          "funnels",
+          "metrics",
+          "retention"
+        ],
+        "inputs": [
+          {
+            "type": "measurement-question",
+            "description": "Product objective, eligible population, event definitions, supplied data, and experiment design if any."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "measurement-decision",
+            "description": "Metric contracts, funnel/cohort analysis or experiment plan/result, uncertainty, guardrails, and decision."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "causal-inference",
+            "personal-data",
+            "user-experimentation"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "product-discovery",
+          "product-launch-planning",
+          "product-management"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Define an activation metric and retention cohorts with unambiguous denominators.",
+          "Interpret this A/B test without confusing relative lift, significance, and practical impact."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-05",
+        "reviewDueAt": "2027-12-05",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+          "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+        }
+      },
+      "path": "skills/product-metrics-experimentation",
+      "skillFile": "skills/product-metrics-experimentation/SKILL.md",
+      "sha256": "a43dfe6977c7c2184183afeb5183ff5774c72716e250ceb7d46cb1dffb35930b",
+      "resources": [
+        "references/measurement-checks.md"
+      ]
+    },
+    {
+      "name": "product-strategy-prioritization",
+      "description": "Sets product direction and ranks opportunities using outcomes, strategic choices, explicit tradeoffs, and capacity-aware roadmaps. Use when choosing what to build next, evaluating RICE or ICE, or creating product strategy and outcome roadmaps; not for implementation task breakdown, research collection, or experiment analysis.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "product-management",
+        "tags": [
+          "prioritization",
+          "rice",
+          "roadmaps",
+          "strategy"
+        ],
+        "inputs": [
+          {
+            "type": "product-options",
+            "description": "Objective, evidence, candidate opportunities, constraints, and capacity assumptions."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "product-strategy",
+            "description": "Strategic choices, transparent options and priority rationale, outcome roadmap, and revisit triggers."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "business-decisions",
+            "false-precision"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "planning-and-task-breakdown",
+          "product-management",
+          "product-market-research"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "We have six product ideas and one team; decide what to do next and what not to do.",
+          "Turn these goals and evidence into a now-next-later outcome roadmap with explicit tradeoffs."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-05",
+        "reviewDueAt": "2027-12-05",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "07904bc117f86ae64c84f9b23b37b6d7513a83e9",
+          "commit": "07904bc117f86ae64c84f9b23b37b6d7513a83e9"
+        }
+      },
+      "path": "skills/product-strategy-prioritization",
+      "skillFile": "skills/product-strategy-prioritization/SKILL.md",
+      "sha256": "22832c4e026be2df692c06ffc44c9d1bc119c40b14af1480dcb92712350c5b24",
+      "resources": []
+    },
+    {
       "name": "refactoring-and-dead-code-removal",
       "description": "Refactors structure and removes proven dead code without changing observable behavior. Use when simplifying, extracting, renaming, moving, or deleting suspected unused code; requires a passing baseline and deletion evidence, not a defect fix or new behavior.",
       "version": "1.1.1",

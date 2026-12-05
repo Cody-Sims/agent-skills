@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "product-strategy-prioritization-routing",
+  "trials": 3,
+  "cases": [
+    {"id": "product-bets", "split": "training", "prompt": "We have five promising product ideas and one team. Help decide what to build next and what not to do.", "expected": ["product-strategy-prioritization"], "excluded": ["planning-and-task-breakdown", "product-management"]},
+    {"id": "rice-sensitivity", "split": "validation", "prompt": "Rank these opportunities using transparent RICE estimates and show sensitivity to confidence assumptions.", "expected": ["product-strategy-prioritization"], "excluded": ["product-metrics-experimentation"]},
+    {"id": "outcome-roadmap", "split": "validation", "prompt": "Turn our customer evidence and business goals into strategic choices and a now-next-later outcome roadmap.", "expected": ["product-strategy-prioritization"], "excluded": ["planning-and-task-breakdown"]},
+    {"id": "approved-spec-near-miss", "split": "training", "prompt": "Break this approved engineering specification into implementation tasks and dependencies.", "expected": ["planning-and-task-breakdown"], "excluded": ["product-strategy-prioritization"]},
+    {"id": "research-near-miss", "split": "validation", "prompt": "Research the current competitor landscape and market size; do not choose a product direction yet.", "expected": ["product-market-research"], "excluded": ["product-strategy-prioritization"]}
+  ]
+}

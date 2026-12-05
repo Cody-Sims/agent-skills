@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "product-metrics-experimentation",
+  "expertiseSources": [
+    {"type": "other", "reference": "docs/product/product-management-skills.md", "summary": "Research synthesis cites Amplitude and Microsoft on explicit goals, guardrails, and experiment integrity."}
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Maintainer explicitly approved experimental safety-exception entry, local commit, and installation on 2026-12-04 Pacific time. The skill prevents unauthorized user experiments and private data access, harmful/deceptive treatments, invalid causal ship claims, p-value/equivalence misinterpretation, immature-cohort errors, and fabricated sample-size calculations. Guardrails and design-integrity checks precede recommendations. No measured uplift or independent behavior verification is claimed; maturity remains unverified."
+  }
+}

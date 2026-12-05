@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "product-management-routing",
+  "trials": 3,
+  "cases": [
+    {"id": "end-to-end-product-case", "split": "training", "prompt": "Help me work through a product case from problem framing to alternatives, recommendation, success metrics, and stakeholder memo.", "expected": ["product-management"], "excluded": ["planning-and-task-breakdown"]},
+    {"id": "business-prd", "split": "validation", "prompt": "Write a proposed business PRD with customer evidence, goals, non-goals, requirements, and acceptance criteria; no technical design yet.", "expected": ["product-management"], "excluded": ["requirements-and-spec-writing"]},
+    {"id": "novice-decision", "split": "validation", "prompt": "I am not a PM. Turn this product opportunity into a clear decision brief in two hours and explain what I am assuming.", "expected": ["product-management"], "excluded": ["product-discovery"]},
+    {"id": "technical-spec-near-miss", "split": "training", "prompt": "Write the engineering specification for this endpoint with API contracts, authorization rules, failure states, and requester agreement.", "expected": ["requirements-and-spec-writing"], "excluded": ["product-management"]},
+    {"id": "narrow-analysis-near-miss", "split": "validation", "prompt": "Only analyze this A/B test's confidence intervals and sample-ratio mismatch; do not prepare a general product brief.", "expected": ["product-metrics-experimentation"], "excluded": ["product-management"]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "product-discovery-routing",
+  "trials": 3,
+  "cases": [
+    {"id": "interview-plan", "split": "training", "prompt": "Help me interview churned customers without leading them toward our feature idea.", "expected": ["product-discovery"], "excluded": ["product-market-research", "product-management"]},
+    {"id": "feedback-synthesis", "split": "validation", "prompt": "Find the unmet needs and contradictory signals in these anonymized support notes.", "expected": ["product-discovery"], "excluded": ["product-market-research"]},
+    {"id": "problem-validation", "split": "validation", "prompt": "We keep building things nobody uses. How can we learn which customer problem matters before choosing a solution?", "expected": ["product-discovery"], "excluded": ["product-strategy-prioritization"]},
+    {"id": "competitor-near-miss", "split": "training", "prompt": "Compare competitor pricing and build a bottom-up market-size estimate.", "expected": ["product-market-research"], "excluded": ["product-discovery"]},
+    {"id": "statistical-near-miss", "split": "validation", "prompt": "Analyze significance and sample-ratio mismatch in these A/B test results.", "expected": ["product-metrics-experimentation"], "excluded": ["product-discovery"]}
+  ]
+}

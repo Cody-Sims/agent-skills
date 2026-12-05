@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "product-management",
+  "expertiseSources": [
+    {"type": "other", "reference": "docs/product/product-management-skills.md", "summary": "General PM capability plan and explicit distinction between business PRD and approved engineering specification."}
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Maintainer explicitly approved experimental safety-exception entry, local commit, and installation on 2026-12-04 Pacific time. The workflow prohibits fabricated evidence and approval, preserves assessment AI-disclosure rules and confidentiality, distinguishes business PRDs from approved engineering specifications, and requires privacy/safety ownership and explicit implementation authorization. This supports experimental risk-reduction entry only; measured quality uplift and independent behavior verification remain absent and maturity remains unverified."
+  }
+}

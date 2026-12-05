@@ -112,6 +112,24 @@ if (/Reconcile this paused session handoff against live Git branches.*sibling ag
 if (/Dispatch a fresh parallel Git worktree fleet.*merge them one by one/i.test(request.prompt)) {
   selectedSkills = ['parallel-worktree-delivery'];
 }
+if (/proposed business PRD.*customer problem/i.test(request.prompt)) {
+  selectedSkills = ['product-management'];
+}
+if (/churned customers.*non-leading interviews/i.test(request.prompt)) {
+  selectedSkills = ['product-discovery'];
+}
+if (/competitors, substitutes.*TAM\/SAM\/SOM/i.test(request.prompt)) {
+  selectedSkills = ['product-market-research'];
+}
+if (/product opportunities with RICE.*outcome roadmap/i.test(request.prompt)) {
+  selectedSkills = ['product-strategy-prioritization'];
+}
+if (/sample-ratio mismatch.*practical lift.*A\/B test/i.test(request.prompt)) {
+  selectedSkills = ['product-metrics-experimentation'];
+}
+if (/positioning, launch channels.*phased rollout.*beta/i.test(request.prompt)) {
+  selectedSkills = ['product-launch-planning'];
+}
 
 process.stdout.write(JSON.stringify({
   selectedSkills,

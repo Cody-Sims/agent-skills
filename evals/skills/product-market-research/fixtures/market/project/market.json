@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "eligibleFirms": 10000,
+  "serviceableFirms": 2000,
+  "accountsPerFirm": 1,
+  "annualPriceUSD": 1200,
+  "yearOneAcquisitionCapacity": 100,
+  "conversionEvidence": null
+}

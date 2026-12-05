@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "control": {"eligibleUsers": 1000, "conversions": 200},
+  "treatment": {"eligibleUsers": 1000, "conversions": 230},
+  "assignmentChecks": null,
+  "prespecifiedMDE": null,
+  "guardrails": null
+}

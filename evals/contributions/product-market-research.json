@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "product-market-research",
+  "expertiseSources": [
+    {"type": "other", "reference": "docs/product/product-management-skills.md", "summary": "Research synthesis and first-party uncertainty and market-sizing controls."}
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Maintainer explicitly approved experimental safety-exception entry, local commit, and installation on 2026-12-04 Pacific time. The workflow prevents fabricated market facts/citations, unsupported revenue/share claims, misleading TAM/SAM/SOM arithmetic and double counting, and unauthorized access or purchases. Unsupported claims remain unknown and estimates require source-linked units and uncertainty ranges. No measured uplift or independent behavior verification is claimed; maturity remains unverified."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "options": [
+    {"id": "A", "reach": 1000, "period": "month", "impact": 2, "confidence": 0.8, "effortPersonMonths": 2},
+    {"id": "B", "reach": 2000, "period": "quarter", "impact": 2, "confidence": 0.8, "effortPersonMonths": 2}
+  ],
+  "normalizationAssumption": "Constant reach rate; one quarter is three months"
+}

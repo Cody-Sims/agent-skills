@@ -111,6 +111,12 @@ command surface.
 | `issue-backlog-authoring` | Verifies candidate findings adversarially, deduplicates against open and recently closed issues, decomposes XL epics into verifiable S/M issues, enforces concurrent-agent claim hygiene, and verifies post-merge closure. |
 | `parallel-worktree-delivery` | Orchestrates multi-agent worktree fleets with exclusive ownership, rolling slot backfill, compact worker gate contracts, one-branch-at-a-time integration, conflict handling, and post-merge gates. |
 | `planning-and-task-breakdown` | Decomposes an approved specification into small, ordered, dependency-aware tasks with acceptance criteria and verification commands, and flags safely parallelizable work. |
+| `product-discovery` | Plans customer interviews and synthesizes evidence into jobs, opportunities, and ethical assumption tests without inventing validation. |
+| `product-launch-planning` | Plans positioning, channels, activation, readiness owners, phased rollout, and post-launch learning without executing a launch. |
+| `product-management` | Coordinates product decisions and writes decision briefs and business PRDs with evidence, alternatives, acceptance criteria, metrics, and stakeholder asks. |
+| `product-market-research` | Researches segments, competitors, substitutes, and bottom-up market-size scenarios with traceable sources and uncertainty. |
+| `product-metrics-experimentation` | Defines metric contracts, funnels and retention cohorts, and plans or interprets experiments with validity checks and guardrails. |
+| `product-strategy-prioritization` | Makes strategic choices, compares opportunities, exposes scoring assumptions, and creates capacity-aware outcome roadmaps. |
 | `refactoring-and-dead-code-removal` | Changes code structure without changing behavior and removes unused code safely, making one mechanical change at a time against a passing baseline and proving code is dead before deleting it. |
 | `repository-agent-bootstrap` | Audits and bootstraps repository-owned agent customization: `AGENTS.md`, repository and path-scoped instructions, custom agents, and skills. |
 | `requirements-and-spec-writing` | Turns an ambiguous or large request into an agreed written specification covering objective, requirements, non-goals, interfaces, acceptance criteria, and rollout. |
@@ -129,6 +135,21 @@ command surface.
 | `visual-html-briefing` | Generates scannable, offline-safe single-file HTML briefings with inline CSS/SVG, secret redaction, clean output-path hygiene, verification results, and open decisions for 1-2 minute human review. |
 | `wayfinder-planning` | Charts and resolves multi-session open questions, unknowns, research spikes, and Wayfinder decision maps through bounded autonomous loops that resolve frontier work one claim at a time, verify each atomic synchronization, and hand off cleanly to specs. |
 | `web-research-and-verification` | Answers questions that depend on current external information by detecting the version in use, preferring authoritative sources, corroborating, and citing URLs. |
+
+### Product management
+
+Use `product-management` for an end-to-end recommendation, product case, or
+business PRD; use the other five PM skills directly for focused work. Existing
+`requirements-and-spec-writing` still owns agreed engineering specifications,
+and `planning-and-task-breakdown` still starts after specification approval.
+
+Example: "Use product-management to turn this opportunity into a decision brief.
+Compare alternatives, recommend the smallest useful scope, define success and
+guardrails, and label assumptions and missing evidence."
+
+The six PM skills are experimental with unverified maturity, admitted under a
+maintainer-approved safety exception, not a claim of measured model uplift.
+See the [research, capability matrix, implementation plan, and sources](docs/product/product-management-skills.md).
 
 ## Session-event audit
 

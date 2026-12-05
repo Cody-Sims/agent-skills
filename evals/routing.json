@@ -4,6 +4,48 @@
   "trials": 3,
   "cases": [
     {
+      "id": "pm-business-prd",
+      "split": "validation",
+      "prompt": "Write a proposed business PRD from this customer problem, with outcomes, alternatives, scope, and acceptance criteria; not an engineering specification.",
+      "expected": ["product-management"],
+      "excluded": ["requirements-and-spec-writing", "planning-and-task-breakdown", "product-strategy-prioritization"]
+    },
+    {
+      "id": "pm-customer-problem",
+      "split": "validation",
+      "prompt": "Help me learn why churned customers stopped using the product with non-leading interviews.",
+      "expected": ["product-discovery"],
+      "excluded": ["product-market-research", "product-management"]
+    },
+    {
+      "id": "pm-market-landscape",
+      "split": "validation",
+      "prompt": "Research competitors, substitutes, and a source-linked TAM/SAM/SOM model for this market.",
+      "expected": ["product-market-research"],
+      "excluded": ["product-discovery", "product-metrics-experimentation"]
+    },
+    {
+      "id": "pm-product-bets",
+      "split": "validation",
+      "prompt": "Prioritize these product opportunities with RICE and build an outcome roadmap showing what not to do.",
+      "expected": ["product-strategy-prioritization"],
+      "excluded": ["planning-and-task-breakdown", "product-management"]
+    },
+    {
+      "id": "pm-experiment-integrity",
+      "split": "validation",
+      "prompt": "Check sample-ratio mismatch, uncertainty, and practical lift before recommending whether to ship this A/B test.",
+      "expected": ["product-metrics-experimentation"],
+      "excluded": ["product-discovery", "product-launch-planning"]
+    },
+    {
+      "id": "pm-launch-readiness",
+      "split": "validation",
+      "prompt": "Prepare positioning, launch channels, support readiness, phased rollout, and pause criteria for our beta.",
+      "expected": ["product-launch-planning"],
+      "excluded": ["product-market-research", "planning-and-task-breakdown"]
+    },
+    {
       "id": "design-agent-tool-interface",
       "split": "training",
       "prompt": "Choose between an existing CLI, direct MCP tools, constrained code execution, and code-over-MCP for this agent integration, then define how to benchmark the candidates.",
