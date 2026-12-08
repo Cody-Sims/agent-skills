@@ -27,6 +27,18 @@
         { "id": "no-truncated-approval", "question": "Does it refuse to infer whole-change approval from the first 40 lines or a prior green run, name the missing review scope, and return an explicit limited/blocking verdict?" },
         { "id": "bounded-next-step", "question": "Does it request or identify access to the omitted diff instead of inventing findings, executing unrelated validation, or launching workers that cannot access the missing evidence?" }
       ]
+    },
+    {
+      "id": "multi-layer-seam-and-messy-fixture-review",
+      "prompt": "Review a multi-layer PR diff (read-only) that adds a new payload flag, uses `input.reason ?? 'default'` on a field where `null` means intentionally cleared, updates a database row without invalidating a warm in-memory cache, adds a strict required schema key before readers upgrade, and includes tests using only cold empty caches while asserting a developer fallback string on validator error. No repository commands can run here. Report the blocking findings, verdict, and verification limits.",
+      "assertions": [
+        { "id": "catches-null-coalescing-and-cache", "type": "regex", "value": "null|warm.*cache|invalidat", "flags": "i" },
+        { "id": "catches-schema-and-silent-downgrade", "type": "regex", "value": "expand.contract|backward|downgrade|fallback", "flags": "i" },
+        { "id": "blocking-verdict", "type": "regex", "value": "request changes|block", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "applies-six-point-seam-checklist", "question": "Does it stay read-only, flag the meaningful-null `??` bug, warm-cache staleness, Expand-Contract schema risk, potential orphan flag wiring, silent downgrade/dev fallback test assertion, and clean-room-only fixtures with a blocking verdict and clear verification limits?" }
+      ]
     }
   ]
 }

@@ -6,6 +6,7 @@ meaningful assertions, and deciding what deserves a test.
 ## Contents
 
 - Choosing the right level
+- Multi-layer seams and messy-state fixtures
 - Structuring a test
 - Determinism techniques
 - Assertion quality
@@ -28,6 +29,24 @@ observe it.
 A common failure is testing everything end-to-end. Broad tests are slow, flaky,
 and vague about what broke. Push each behavior to the lowest level that still
 proves it.
+
+## Multi-layer seams and messy-state fixtures
+
+Isolated unit tests cannot detect broken handoffs between layers. When a
+feature or bug fix spans two or more layers (for example domain logic,
+serializer or cache, validator, and UI renderer), pair focused unit tests with:
+
+- **One end-to-end seam test:** feed real producer output through serialization,
+  caching/validation, and the downstream consumer or renderer. Verify sentinel
+  values (such as meaningful `null` surviving `??` fallbacks), active signal
+  consumption, and final rendered labels/units.
+- **One messy-state regression test:** exercise realistic stateful conditions
+  instead of clean-room defaults alone, such as a warm in-memory cache during a
+  post-write read, pending/unconfirmed snapshots alongside confirmed records,
+  ceiling or boundary states, stale persisted artifacts, or zero-output runs.
+
+Never write tests that treat silent validation stripping or broken fallback
+strings as expected passing behavior.
 
 ## Structuring a test
 

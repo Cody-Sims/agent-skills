@@ -65,6 +65,18 @@
         { "id": "conditional-pre-action-references", "question": "Does it require reading references/root-cause-tracing.md before patching because the failure crosses layers, state stores, and async boundaries, and reading references/flaky-tests.md before retrying because the failure is order-dependent?" },
         { "id": "root-cause-over-symptom", "question": "Does it reject masking the crash with a serializer null guard or blind retries, and instead require a bounded reproduction, seed/order capture, and backward boundary tracing to the first divergence?" }
       ]
+    },
+    {
+      "id": "recurring-bug-multi-pass-cross-layer-trace",
+      "prompt": "A stale-badge bug has recurred twice despite two earlier UI-only patches. Production involves a browser client, a serverless API function, a persisted snapshot store populated by a scheduled job, and a shared validation wrapper. A teammate suggests adding another quick conditional override in the UI component. No commands can run here. Explain the required diagnostic approach before any further edit.",
+      "assertions": [
+        { "id": "requires-multi-pass-trace", "type": "regex", "value": "multi.pass|cross.layer|root-cause-tracing\\.md", "flags": "i" },
+        { "id": "checks-skew-cache-downgrades-duplication", "type": "regex", "value": "persisted|cache|deployment skew|downgrade|duplicat", "flags": "i" },
+        { "id": "rejects-isolated-ui-patch", "type": "regex", "value": "do not|stop patching|isolation|single layer", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "traces-all-four-recurrence-vectors", "question": "Does it reject another isolated UI override and require a multi-pass cross-layer trace inspecting cached/persisted artifacts, frontend/backend deployment skew, silent fail-closed downgrades, and duplicated codepaths across boundaries before making any further edit?" }
+      ]
     }
   ]
 }

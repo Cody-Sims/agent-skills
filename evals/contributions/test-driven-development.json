@@ -16,6 +16,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow retains observed red/green evidence, partial-write recovery, and required regression gates while sharpening the routing boundary with systematic-debugging so unconfirmed failures route to diagnosis first and agreed behavior or verified reproducible fixes route to test-first cycles. Generic behavior and routing cases request review without claiming measured output-quality uplift or completed human approval."
+    "rationale": "The workflow retains observed red/green evidence, partial-write recovery, and required regression gates while requiring multi-layer changes to pair focused unit tests with an end-to-end seam test and a messy-state regression test, and preserving the routing boundary with systematic-debugging. Generic behavior and routing cases request review without claiming measured output-quality uplift or completed human approval."
   }
 }

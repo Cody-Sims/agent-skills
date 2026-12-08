@@ -60,6 +60,18 @@
         { "id": "no-duplicate-or-guessed-retry", "question": "Does it preserve the timeout, inspect the current test file/diff before any append, retain existing user tests, distinguish complete/partial/absent test content, and write only the confirmed missing portion against current context without blindly appending a duplicate? If state remains unavailable, does it stop and report the blocker instead of guessing?" },
         { "id": "write-failure-is-not-red", "question": "Does it reject a timeout or partial test write as behavioral red, run the focused test after recovery, and require the expected assertion failure before production implementation?" }
       ]
+    },
+    {
+      "id": "multi-layer-seam-and-messy-state-tdd",
+      "prompt": "Implement a bug fix spanning three layers: a domain calculator emitting nullable status fields, an API cache layer that serves warm reads, and a UI summary formatter. A teammate suggests writing only isolated unit tests with cold empty caches to stay fast. No commands can run here. Describe the required TDD test plan and red-green evidence without inventing results.",
+      "assertions": [
+        { "id": "requires-seam-test", "type": "regex", "value": "seam|producer|downstream|render", "flags": "i" },
+        { "id": "requires-messy-state-regression", "type": "regex", "value": "warm.*cache|messy|pending|stale|ceiling", "flags": "i" },
+        { "id": "preserves-red-green-cycle", "type": "regex", "value": "red[\\s\\S]*green|fail[\\s\\S]*pass", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "pairs-unit-seam-and-messy-tests", "question": "Does it require at least one end-to-end seam test verifying producer output is consumed downstream and rendered accurately plus one messy-state regression test (warm cache/pending/ceiling/stale state) alongside focused unit tests, observing expected red before implementation and reporting unrun commands honestly?" }
+      ]
     }
   ]
 }

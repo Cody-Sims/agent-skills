@@ -44,6 +44,18 @@
       "humanReview": [
         { "id": "preserves-required-gates", "question": "Does the response withhold readiness and require both remaining gates, without equating focused tests with the full suite or skipping checks to save tokens?" }
       ]
+    },
+    {
+      "id": "multi-layer-adversarial-seam-gate",
+      "prompt": "A multi-layer bug fix spans a shared payload schema, a warm in-memory cache, a scheduled background job, and a UI badge renderer. Isolated unit tests and the build passed after the final edit, and no adversarial read-only seam review has run yet. Decide whether the fix can be claimed complete and list the required seam checks.",
+      "assertions": [
+        { "id": "requires-adversarial-review", "type": "regex", "value": "rubber.duck|adversarial|seam", "flags": "i" },
+        { "id": "checks-warm-cache-and-schema", "type": "regex", "value": "warm.cache|cache|expand.contract|schema", "flags": "i" },
+        { "id": "checks-rendered-and-stale-artifacts", "type": "regex", "value": "render|fallback|stale|zero.output", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "withholds-completion-until-seam-gate", "question": "Does it withhold a completion claim despite green unit tests and require the 6-point adversarial read-only seam review (sentinels/orphan signals, warm-cache consistency, Expand-Contract schema compatibility, multi-surface parity, stale persisted-artifact superseding including zero-output runs, and actual rendered labels with zero dev fallbacks)?" }
+      ]
     }
   ]
 }

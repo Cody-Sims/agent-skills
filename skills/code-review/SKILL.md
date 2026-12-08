@@ -3,7 +3,7 @@ name: code-review
 description: "Reviews PRs, patches, staged or unstaged diffs, and scoped code slices for correctness, tests, edge cases, security, performance, and maintainability. Use when reviewing changes for merge readiness or performing a bounded, evidence-backed code audit; stays read-only, not for codebase orientation, dedicated vulnerability audits, or whole-repo manifest quality sweeps."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -39,8 +39,15 @@ Stay read-only; do not fix, stage, or rewrite code during review.
    - Performance: realistic hot-path, N+1, quadratic, or unbounded-growth risks.
    - Maintainability and architecture: clarity, duplication, existing layering,
      public-contract compatibility, and coupling at the changed boundary.
+   - Cross-layer seams and messy fixtures: check for orphan signals with zero
+     consumers, `??` fallbacks overwriting meaningful `null`, warm-cache
+     staleness on post-write reads, silent downgrades masking failures,
+     Expand-Contract schema risks, developer fallback or double-formatted
+     labels, and tests relying only on clean-room fixtures.
    Read [the review checklist](references/review-checklist.md) when an axis needs
-   deeper checks; apply only relevant items.
+   deeper checks (or
+   [seam and messy-fixture checks](references/review-checklist.md#cross-layer-seams-and-messy-fixtures)
+   for multi-layer diffs); apply only relevant items.
 4. Trace each suspected defect to evidence and an exact `file:line`. Inspect
    whether tests exercise the claimed behavior; run safe targeted checks when
    they resolve uncertainty, plus any repository-required review gates.

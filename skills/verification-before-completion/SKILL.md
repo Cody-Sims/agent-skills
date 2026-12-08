@@ -3,7 +3,7 @@ name: verification-before-completion
 description: "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before claiming edits, fixes, builds, tests, or subagent deliverables are done, fixed, passing, working, or ready; evidence must match the current state and claimed scope. Not for read-only lookups or exploratory answers."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -33,7 +33,21 @@ Verify the final relevant state without rerunning unchanged checks ceremonially.
 6. For delegated work, inspect actual artifacts and recorded command output/exit
    status. Do not trust only a completion message. Verify shared integration
    separately; serialize gates that write the same generated or temporary state.
-7. **Verify completeness before stopping.** Re-read the original request and
+7. **Run an adversarial read-only seam gate for multi-layer changes.** Before
+   claiming a multi-layer feature or bug fix (spanning two or more architectural
+   layers, shared schemas, caching, async/background pipelines, or AI/LLM
+   verifiers) is done, perform a read-only `rubber-duck` or structured seam
+   review checking:
+   - Seam and sentinel preservation (`null` vs `undefined`, `??` fallbacks
+     overwriting meaningful `null`, orphan signals with zero consumers).
+   - Warm-cache invalidation and write-through consistency on post-write reads.
+   - Schema backward compatibility (Expand-Contract rollout and strict key
+     validation).
+   - Local versus cloud or multi-surface parity.
+   - Stale persisted-artifact superseding and expiry, including zero-output runs.
+   - Actual rendered output and labels (units, badges, CTAs, and zero developer
+     fallback strings).
+8. **Verify completeness before stopping.** Re-read the original request and
    confirm every requested sub-item, target area, in-scope open issue, and
    surfaced finding is resolved or explicitly reported as blocked. Never stop
    after the first pass, a single wave, or an arbitrary quota (such as 50 or
@@ -41,7 +55,7 @@ Verify the final relevant state without rerunning unchanged checks ceremonially.
    lower-priority or structural findings discovered during execution. When UI,
    push, issue closure, or deployment is in scope, verify the actual rendered,
    pushed, or deployed state and confirm no regressions to existing behavior.
-8. Widen or repeat checks for failures, integration risk, changed tested state,
+9. Widen or repeat checks for failures, integration risk, changed tested state,
    or required gates, not merely a new handoff. Preserve every required case and
    assertion; disclose pre-existing or unavailable checks rather than hiding them.
 
@@ -49,6 +63,8 @@ Verify the final relevant state without rerunning unchanged checks ceremonially.
 
 - Build success does not prove tests, lint, types, or runtime behavior.
 - A focused test does not prove a full suite.
+- Unit tests passing in isolation do not prove cross-layer seams, warm-cache
+  consistency, or rendered output accuracy.
 - Correct-looking code does not prove the original symptom is fixed.
 - Shorter instructions or smaller outputs do not prove lower billed usage,
   faster completion, or better task quality; those require matched measurements.

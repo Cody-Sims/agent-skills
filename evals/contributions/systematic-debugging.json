@@ -21,6 +21,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow preserves evidence-backed diagnosis, prerequisite classification, and bounded regression checks while sharpening pre-action triggers for cross-layer root-cause tracing and order-dependent flaky tests, plus clarifying the routing boundary with test-driven-development. It reconciles partial mutations before retry rather than assuming atomic failure or reverting user work. This requests a safety exception without fabricated efficiency evidence or human approval."
+    "rationale": "The workflow preserves evidence-backed diagnosis, prerequisite classification, and bounded regression checks while requiring a multi-pass cross-layer trace for recurring bugs (cached/persisted artifacts, deployment skew, silent fail-closed downgrades, and duplicated codepaths), sharpening pre-action triggers for cross-layer tracing and flaky tests, and reconciling partial mutations before retry. This requests a safety exception without fabricated efficiency evidence or human approval."
   }
 }

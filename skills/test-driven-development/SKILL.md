@@ -3,7 +3,7 @@ name: test-driven-development
 description: "Implements new or changed behavior and fixes confirmed reproducible defects through a verified red-green-refactor cycle. Use when adding a feature, changing behavior, fixing a verified reproducible bug test-first, or explicitly working test-first; not for diagnosing an unconfirmed failure, auditing existing test credibility, or behavior-preserving cleanup alone."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -21,8 +21,14 @@ repository runner. Write a behavior test and observe its expected failure
 1. Read applicable instructions, the target interface, and nearby tests. Choose
    one small observable behavior. Use existing test files/tooling and the lowest
    level that proves it: unit for logic, integration for boundary collaboration,
-   end-to-end only for critical flows. No automatic worker or broad repository
-   exploration is needed for a known test/change site.
+   end-to-end only for critical flows. When a feature or bug fix spans two or
+   more layers (such as domain, API/cache, and UI), include at least one
+   end-to-end seam test verifying real producer output is consumed downstream
+   and rendered accurately, plus at least one messy-state regression test
+   (warm cache during post-write reads, pending alongside confirmed state,
+   boundary ceiling, or stale persisted item) alongside focused unit tests. No
+   automatic worker or broad repository exploration is needed for a known
+   test/change site.
 2. **Red:** write the smallest public-interface test for that behavior. Run the
    focused case with the repository runner and inspect the failure. It must fail
    because behavior is missing, not because of syntax, imports, missing tools,

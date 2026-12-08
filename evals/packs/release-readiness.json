@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "name": "release-readiness-composition",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "source": {
-    "registrySha256": "b056d10eaa6bec9e3025060ee36c59808bbb32d45c3bdd9be056f4cc01c5fce0",
-    "memberTreeSha256": "4c9f8b3ab8ab1f8b5dc52830d2ca6e89e01950bd6eb69baed7214822762c6fc1",
+    "registrySha256": "d2295da3cdf37ed9336ff7ca3e4f56b61b9c035333806242f11a49b982145acf",
+    "memberTreeSha256": "2562eaff8f6b74e98fe00e7ce1e342b53255a8456a48c0b9dd8e50c2be8f7841",
     "suitePath": "evals/packs/release-readiness.json"
   },
   "pack": {
     "name": "release-readiness",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "members": [
       {
         "name": "code-review",
-        "version": "1.3.0"
+        "version": "1.4.0"
       },
       {
         "name": "documentation-maintenance",
@@ -29,7 +29,7 @@
       },
       {
         "name": "verification-before-completion",
-        "version": "1.3.0"
+        "version": "1.4.0"
       }
     ],
     "handoffs": [

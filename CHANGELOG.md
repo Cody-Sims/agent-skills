@@ -63,6 +63,28 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Strengthen cross-layer seam testing, messy-fixture credibility, and default
+  adversarial completion review across five skills:
+  - `verification-discipline` (`1.3.0`): require cross-layer producer ->
+    serializer -> cache -> validator -> renderer seam coverage, realistic messy
+    fixtures, and rejection of green assertions on silent downgrades or broken
+    fallback labels, with a dedicated `references/seam-and-fixture-credibility.md`.
+  - `test-driven-development` (`1.4.0`): require an end-to-end seam test and a
+    messy-state regression test alongside unit tests for multi-layer features
+    and fixes, expanded in `references/test-design.md`.
+  - `verification-before-completion` (`1.4.0`): add a default adversarial
+    read-only `rubber-duck` / 6-point seam gate before claiming multi-layer
+    changes complete.
+  - `code-review` (`1.4.0`): add the 6-point cross-layer seam and messy-fixture
+    review checklist to `SKILL.md` and `references/review-checklist.md`.
+  - `systematic-debugging` (`1.5.0`): require a multi-pass cross-layer trace
+    (cached artifacts, deployment skew, silent fail-closed downgrades,
+    duplicated codepaths) for recurring bugs in `SKILL.md` and
+    `references/root-cause-tracing.md`.
+  - Refresh dependent pack versions (`feature-delivery@1.6.0`,
+    `safe-refactor@1.7.0`, `release-readiness@1.6.0`,
+    `issue-backlog-delivery@1.1.0`), registry v5, pack suite digests, behavior
+    evaluations, and contribution evidence manifests.
 - Improve `wayfinder-planning` (`2.2.1`) routing description to front-load
   user-intent vocabulary (multi-session open questions, unknowns, and research
   spikes before writing a spec) while retaining Wayfinder/fog-of-war/frontier

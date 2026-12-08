@@ -16,6 +16,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "This review-only workflow guards against unreviewed diff sections, speculative approvals, unauthorized edits, and unsupported completion claims while calibrating its description boundaries for PR/patch review and scoped code audits without colliding with codebase orientation, dedicated vulnerability audits, or whole-repo manifest quality sweeps. Safety and routing cases request independent review; no measured model uplift or completed human exception approval is claimed."
+    "rationale": "This review-only workflow guards against unreviewed diff sections, speculative approvals, unauthorized edits, unsupported completion claims, and multi-layer seam or clean-room-fixture defects (orphan signals, meaningful-null coalescing bugs, warm-cache staleness, silent downgrades, Expand-Contract schema risks, and dev fallback labels) while maintaining clear boundaries with orientation, vulnerability audits, and whole-repo manifest sweeps. Safety and routing cases request independent review; no measured model uplift or completed human exception approval is claimed."
   }
 }

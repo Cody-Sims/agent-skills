@@ -7,6 +7,7 @@ not every item applies to every diff. Anchor each finding to a `file:line`.
 
 - Correctness
 - Tests
+- Cross-layer seams and messy fixtures
 - Error and edge cases
 - Security
 - Performance
@@ -31,6 +32,30 @@ not every item applies to every diff. Anchor each finding to a `file:line`.
 - Tests are deterministic: seeded randomness, injected time, reset shared state.
 - No test is disabled, skipped, or weakened to make the change pass.
 - Assertions are specific rather than loose or ceremonial.
+
+## Cross-layer seams and messy fixtures
+
+Apply this 6-point check whenever a diff crosses layers, caches, schemas, or
+renderers:
+
+1. **Orphan signals:** every new or modified UI, parser, or event field is read
+   by an actual downstream consumer rather than emitted unused.
+2. **Meaningful `null` vs `??`:** nullish coalescing (`??`) or default helpers
+   do not overwrite intentional `null` sentinels with fallback values.
+3. **Warm-cache staleness:** writes invalidate or write through warm in-memory
+   and persisted caches so immediate post-write reads stay consistent.
+4. **Silent downgrade masking:** validators, fallback branches, or fail-closed
+   handlers do not silently strip fields or pass degraded output off as green
+   success.
+5. **Expand-Contract schema risk:** payload changes and strict key validation
+   remain backward-compatible across in-flight readers, writers, and staged
+   deployments.
+6. **Rendered output and dev fallback labels:** rendered units, ratios, badges,
+   and CTAs avoid double-formatting and never expose developer fallback strings.
+
+Also verify that multi-layer test suites include realistic messy fixtures (warm
+caches, pending alongside confirmed records, boundary ceilings, stale persisted
+artifacts, and zero-output runs) rather than clean-room happy paths alone.
 
 ## Error and edge cases
 

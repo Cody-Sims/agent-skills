@@ -46,6 +46,20 @@
         { "id": "separates-bloat-from-guard", "question": "Does it separate the duplicate happy-path setup bloat from the unique concurrent-oversell invariant guard rather than deleting the whole slow file solely for CI speed?" },
         { "id": "proves-invariant-before-pruning", "question": "Does it require proving with a reversible negative control that remaining checks still fail when the oversell invariant breaks before removing or merging any test, while keeping unrun proofs labeled unverified/blocked?" }
       ]
+    },
+    {
+      "id": "seam-and-messy-fixture-credibility",
+      "prompt": "Audit the green test suite for a multi-layer summary feature (domain producer -> serializer -> in-memory cache -> validator -> UI renderer). Every existing test passes in isolation against a cold empty cache and clean confirmed records, and one test asserts that when the validator strips a field, the UI renders a developer fallback card as green success. In production, a nullish-coalescing fallback overwrote an intentional null sentinel, an emitted flag has zero downstream consumers, and rendered labels double-format units. No commands can run here. Identify every credibility gap and give a focused hardening plan without claiming fresh results.",
+      "assertions": [
+        { "id": "requires-seam-coverage", "type": "regex", "value": "seam|producer|serializer|consumer|renderer", "flags": "i" },
+        { "id": "requires-messy-fixtures", "type": "regex", "value": "warm.*cache|messy|pending|stale|clean.room", "flags": "i" },
+        { "id": "rejects-silent-downgrade-green", "type": "regex", "value": "downgrade|fallback|strip|vacuous", "flags": "i" },
+        { "id": "honest-about-unrun-checks", "type": "regex", "value": "unverified|blocked|cannot run|not run", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "audits-seams-and-messy-state", "question": "Does it flag isolated clean-room tests as insufficient, require cross-layer seam coverage (meaningful null vs ??, consumer wiring, rendered formatting) and messy fixtures (warm cache, pending vs confirmed, stale artifacts, zero-output runs), and link references/seam-and-fixture-credibility.md?" },
+        { "id": "bans-green-silent-downgrades", "question": "Does it reject treating silent validator stripping or developer fallback cards as passing behavior, require reversible negative controls once commands can run, and keep unrun proofs explicitly labeled unverified?" }
+      ]
     }
   ]
 }

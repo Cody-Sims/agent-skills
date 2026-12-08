@@ -6,11 +6,16 @@
       "type": "review-history",
       "reference": "docs/provenance/pokemon-web-workflow-skills.md",
       "summary": "Records the immutable upstream commit, repeated test-hardening lessons, portability changes, overlap boundaries, and security review for the migrated verification workflow."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/verification-discipline/references/seam-and-fixture-credibility.md",
+      "summary": "Defines cross-layer producer-to-renderer seam tests, realistic messy state fixtures, and rejection of green assertions on silent downgrades or broken fallback labels."
     }
   ],
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow prevents false-green tests, weakened assertions, unbounded CPU checks, unnoticed build churn, and accidental deletion of real invariant guards when auditing or pruning slow/redundant tests for CI speed. Negative controls match the actual target: behavior, CI/configuration, build purity, or preserved behavioral coverage before removing or merging tests, rather than requiring irrelevant production mutations. An independent synthetic reset oracle distinguishes a real counter assertion from the original weak test. This requests a safety exception for validation integrity, not model uplift or completed human approval."
+    "rationale": "The workflow prevents false-green tests, weakened assertions, isolated clean-room-only coverage, green assertions on silent downgrades, unbounded CPU checks, unnoticed build churn, and accidental deletion of real invariant guards when auditing or pruning slow/redundant tests for CI speed. Negative controls match the actual target: behavior, cross-layer seams, CI/configuration, build purity, or preserved behavioral coverage before removing or merging tests. An independent synthetic reset oracle distinguishes a real counter assertion from the original weak test. This requests a safety exception for validation integrity, not model uplift or completed human approval."
   }
 }

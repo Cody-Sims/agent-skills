@@ -16,6 +16,6 @@
   "comparison": null,
   "exception": {
     "type": "compliance",
-    "rationale": "Maintains the portable Agent Skills frontmatter profile and calibrates the description with an explicit negative boundary excluding simple read-only lookups or exploratory answers while preserving post-change completion verification gates; routing cases request review without claiming measured routing uplift."
+    "rationale": "Maintains the portable Agent Skills frontmatter profile and explicit negative boundaries while adding a default adversarial read-only seam review gate (sentinels/orphan signals, warm-cache consistency, Expand-Contract schema compatibility, multi-surface parity, stale persisted-artifact superseding, and actual rendered labels) before claiming multi-layer changes complete; behavior and routing cases request review without claiming measured uplift."
   }
 }

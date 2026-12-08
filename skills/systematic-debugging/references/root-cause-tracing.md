@@ -10,6 +10,7 @@ first becomes wrong.
 - Bisecting history
 - Instrumentation at boundaries
 - Differential diagnosis against a known-good state
+- Multi-pass cross-layer trace for recurring bugs
 - Partial or uncertain mutations
 
 ## Reading a stack trace
@@ -77,6 +78,25 @@ When behavior differs between two environments, revisions, or inputs:
 3. List every difference, then eliminate them one by one until the behavior
    changes. The factor that flips the behavior is the cause.
 4. Keep the known-good state runnable so you can re-compare after each step.
+
+## Multi-pass cross-layer trace for recurring bugs
+
+When a bug recurs after one or more prior fixes, stop patching a single layer in
+isolation. Trace the end-to-end lifecycle across every boundary before editing:
+
+1. **Cached and persisted artifacts:** inspect warm in-memory caches, stored
+   snapshots, and previously persisted outputs (including records left behind by
+   zero-output runs or older schema versions) that bypass fresh computation.
+2. **Deployment skew across boundaries:** compare deployed revisions and payload
+   contracts between frontend clients, backend APIs, and background functions,
+   including strict key validators or Expand-Contract schema mismatches.
+3. **Silent fail-closed downgrades:** check validators, fallback branches, and
+   error wrappers that strip fields, substitute defaults (such as `??` over
+   meaningful `null`), or emit degraded user-facing cards while returning a
+   passing status.
+4. **Duplicated codepaths across layers:** search for parallel implementations
+   (local versus cloud paths, secondary formatters, or mirrored mappers) where
+   an earlier fix updated only one copy.
 
 ## Partial or uncertain mutations
 

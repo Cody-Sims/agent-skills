@@ -3,7 +3,7 @@ name: verification-discipline
 description: "Audits and hardens existing tests and CI gates against vacuous assertions, copied production logic, unbounded checks, unenforced invariants, and dirty builds. Use when investigating suspicious green tests, repairing test credibility, or enforcing validation; not for ordinary test-first features or routine completion checks."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -20,9 +20,19 @@ skip cases, or copy production logic to obtain green; failures are findings.
    its production call/assertion. Stay within this target; do not chase coverage.
 2. **Strengthen observation.** Assert externally visible behavior, fixed examples,
    independent fixtures, or invariants through the real module, not just names,
-   return types, or absence of a throw. Read
+   return types, or absence of a throw. Unit tests passing in isolation do not
+   prove cross-layer behavior: cover producer -> serializer -> cache ->
+   validator -> renderer seams (such as `??` fallbacks preserving meaningful
+   `null`, emitted signals having downstream consumers, and rendered units or
+   labels avoiding double-formatting). Flag clean-room-only suites and require
+   realistic messy fixtures (warm caches during post-write reads, pending
+   alongside confirmed records, ceiling/boundary states, stale persisted
+   artifacts, and zero-output runs). Never assert silent validation stripping or
+   broken fallback cards/labels as expected green behavior. Read
    [red-green proof](references/red-green-proof.md) when adding/strengthening
-   assertions or investigating vacuity.
+   assertions or investigating vacuity, and
+   [seam and fixture credibility](references/seam-and-fixture-credibility.md)
+   when auditing multi-layer seams or messy-state fixtures.
 3. **Prove sensitivity.** Use a reversible negative control matching the target:
    mutate production for behavior assertions, or isolated CI/config/build inputs
    for gate and build properties. The real guard must fail on the intended
