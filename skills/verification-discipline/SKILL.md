@@ -3,7 +3,7 @@ name: verification-discipline
 description: "Audits and hardens existing tests and CI gates against vacuous assertions, copied production logic, unbounded checks, unenforced invariants, and dirty builds. Use when investigating suspicious green tests, repairing test credibility, or enforcing validation; not for ordinary test-first features or routine completion checks."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -22,17 +22,22 @@ skip cases, or copy production logic to obtain green; failures are findings.
    independent fixtures, or invariants through the real module, not just names,
    return types, or absence of a throw. Unit tests passing in isolation do not
    prove cross-layer behavior: cover producer -> serializer -> cache ->
-   validator -> renderer seams (such as `??` fallbacks preserving meaningful
-   `null`, emitted signals having downstream consumers, and rendered units or
-   labels avoiding double-formatting). Flag clean-room-only suites and require
-   realistic messy fixtures (warm caches during post-write reads, pending
-   alongside confirmed records, ceiling/boundary states, stale persisted
-   artifacts, and zero-output runs). Never assert silent validation stripping or
-   broken fallback cards/labels as expected green behavior. Read
+   validator -> renderer seams (such as `??` preserving meaningful `null`,
+   `!== undefined` preserving explicit unlinks, strict-key payload checks and
+   downstream writeability, non-hollow entity creation verified on its
+   destination view, emitted signals having downstream consumers, and rendered
+   units or labels avoiding double-formatting). Flag clean-room-only and
+   fixture-only suites: require realistic messy fixtures (warm caches, pending
+   alongside confirmed snapshots with stable-ID retractions, ceiling/boundary
+   states, stale persisted artifacts, future overrides, and zero-output runs),
+   bounded live upstream smoke probes and live-model multi-domain quality audits
+   where external providers or LLMs are involved, and direct desktop/mobile
+   theme screenshot inspection for UI changes. Never assert silent validation
+   stripping or dead advisory fallback cards/labels as expected green behavior. Read
    [red-green proof](references/red-green-proof.md) when adding/strengthening
    assertions or investigating vacuity, and
    [seam and fixture credibility](references/seam-and-fixture-credibility.md)
-   when auditing multi-layer seams or messy-state fixtures.
+   when auditing multi-layer seams, live probes, or messy-state fixtures.
 3. **Prove sensitivity.** Use a reversible negative control matching the target:
    mutate production for behavior assertions, or isolated CI/config/build inputs
    for gate and build properties. The real guard must fail on the intended

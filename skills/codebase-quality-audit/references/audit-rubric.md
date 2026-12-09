@@ -47,7 +47,38 @@ every candidate.
 ### A. Verified runtime and logic bugs
 - **Include:** null/undefined dereferences, off-by-one bounds, division by zero,
   unhandled error paths, swallowed exceptions, leaked handles/timers/listeners,
-  race conditions, broken state invariants, and silent data corruption.
+  race conditions, broken state invariants, silent data corruption, and
+  high-frequency cross-layer defect patterns:
+  - *Graph & superseded-node walks:* checking only direct set membership instead
+    of cycle-safe transitive descendants, or falling back to active/superseded
+    nodes instead of returning `null`.
+  - *Asymmetric staleness & negation/retraction flaws:* prose-vs-state guards
+    checking only `missing` or only `stale` (without stripping negated clauses),
+    positive substring/keyword matches lacking full-clause negation guards, and
+    multi-source readers failing to reconcile confirmed + pending snapshots by
+    stable ID (latest wins so retractions cancel earlier ready signals).
+  - *Silent downgrade-as-feature:* degrading unambiguous or unexecutable action
+    proposals into dead advisory-only cards instead of deterministic payload
+    synthesis (fail-closed on conflicts/gated targets) or quarantine.
+  - *Writeability, asset parity & hollow creation:* generated payloads skipping
+    strict-key validation, targeting unwriteable metrics or unverified
+    prerequisites, mismatching structural metadata with demonstration media, or
+    creation flows persisting hollow records / routing CTAs to generic brief or
+    inbox dead ends without destination rendering.
+  - *Allowlist, capability & store/override drift:* tool or endpoint drift
+    across capability manifests, data/control isolation, directive sanitization,
+    payload allowlists, and local/remote/serverless parity; unverified
+    authoritative store identity (local vs cloud); and future dated overrides
+    shadowing upgraded base definitions.
+  - *Draft, unlink & runtime-flag leaks:* falsy `||` clobbering explicit unlink
+    inputs (`!== undefined`), hand-built URLs dropping persistent runtime query
+    flags, stale drafted previews surviving input edits, and partial multi-step
+    writes dropping submission IDs before reconciliation.
+  - *Mock/fixture & visual blind spots:* mock-only assumptions hiding real
+    upstream response byte limits, provider retention flags, reasoning-model
+    token/budget alignment, stale parallel build outputs, live-model fallback
+    rates, or desktop/mobile light/dark theme ergonomic defects (mid-word wraps,
+    duplicate drawer headings, clipped modal checklists, `< 44px` tap targets).
 - **Exclude:** stylistic preferences, speculative "could fail if contract
   changes" claims without a reachable trigger, and already-guarded code paths.
 

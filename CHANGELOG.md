@@ -63,6 +63,32 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Codify twelve cross-layer reliability, state-integrity, external-limit, and
+  ergonomics defect classes across four skills:
+  - `code-review` (`1.5.0`): expand `SKILL.md` and
+    `references/review-checklist.md` with cycle-safe transitive graph walks,
+    symmetric prose-vs-state staleness and full-clause negation guards,
+    deterministic action synthesis/quarantine, strict-key/writeability/asset
+    parity, non-hollow entity creation, cross-layer allowlist/capability
+    parity, explicit `!== undefined` unlinks, draft/URL-flag hygiene, and
+    future-override reconciliation.
+  - `systematic-debugging` (`1.6.0`): extend multi-pass cross-layer tracing in
+    `SKILL.md` and `references/root-cause-tracing.md` to verify authoritative
+    state stores, future dated overrides, live upstream limits vs mocks,
+    build-output freshness, allowlist/capability skew, and graph/negation
+    precedence.
+  - `verification-discipline` (`1.4.0`): strengthen `SKILL.md` and
+    `references/seam-and-fixture-credibility.md` to pair offline mocks/E2E with
+    bounded live upstream smoke probes, bounded live-model quality audits,
+    strict-key/writeability and non-hollow creation proofs, and direct desktop/
+    mobile theme screenshot inspection.
+  - `codebase-quality-audit` (`1.1.0`): expand Lens A in `SKILL.md` and
+    `references/audit-rubric.md` to sweep whole repositories for all twelve
+    systemic cross-layer defect patterns (transitioning experimental maturity
+    status to `unverified` pending re-review).
+  - Refresh dependent pack versions (`feature-delivery@1.7.0`,
+    `safe-refactor@1.8.0`, `release-readiness@1.7.0`), registry v5, pack suite
+    digests, tests, and docs.
 - Strengthen cross-layer seam testing, messy-fixture credibility, and default
   adversarial completion review across five skills:
   - `verification-discipline` (`1.3.0`): require cross-layer producer ->

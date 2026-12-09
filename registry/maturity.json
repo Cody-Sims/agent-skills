@@ -68,8 +68,8 @@
       ]
     },
     "codebase-quality-audit": {
-      "status": "verified",
-      "lastEvaluatedAt": "2026-12-02",
+      "status": "unverified",
+      "lastEvaluatedAt": null,
       "evidence": [
         {
           "type": "structural-validation",

@@ -16,7 +16,7 @@ requests, and combined context accounting.
 Use a pack name or exact `name@version`:
 
 ```bash
-npm run install:pack -- feature-delivery@1.6.0
+npm run install:pack -- feature-delivery@1.7.0
 npm run install:pack -- issue-backlog-delivery@1.1.0
 npm run install:pack -- research-to-backlog@1.0.0
 npm run check:pack -- feature-delivery
@@ -30,7 +30,7 @@ member-version-mismatched packs fail before mutation. `list` reports available
 packs and the target receipt's catalog and pack selections; `list --pack NAME`
 reports that pack's exact members.
 
-`safe-refactor@1.7.0` follows exploration, refactoring, review, and completion
+`safe-refactor@1.8.0` follows exploration, refactoring, review, and completion
 verification. Refactoring starts from a passing baseline and any needed
 characterization, not an artificial failing new-behavior test. Actual defects
 or behavior changes leave this pure-refactor chain for an appropriate tested

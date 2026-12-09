@@ -3,7 +3,7 @@ name: codebase-quality-audit
 description: "Audits an entire codebase or subsystem read-only via 100% file-manifest partitioning, parallel quality scans, and adversarial verification. Use when auditing repository health for bugs, dead code, bloat, duplication, or stale docs; not for PR/diff review (code-review), onboarding orientation (codebase-exploration), executing refactors (refactoring-and-dead-code-removal), vulnerability audits (security-review), or .shadow graphs (shadow-observe)."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -34,7 +34,11 @@ mutation inside the audit and hand off verified findings instead.
 3. **Scan every slice across five quality lenses.** Inspect every file in each
    slice for:
    - **Verified runtime and logic bugs:** null/boundary faults, broken
-     invariants, swallowed errors, resource leaks, and concurrency/state flaws.
+     invariants, swallowed errors, resource leaks, concurrency/state flaws,
+     and recurring cross-layer anti-patterns (direct-neighbor-only graph walks,
+     asymmetric staleness or missing negation guards, silent action downgrades,
+     hollow creations, `||` unlink bugs, future-override shadowing, and
+     allowlist/capability or local-vs-remote drift).
    - **Provable dead code:** unreachable branches, unused exports, orphaned
      modules, and obsolete feature/config paths confirmed against callers.
    - **Overengineering and bloat:** single-use abstractions, pass-through

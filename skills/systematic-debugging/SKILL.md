@@ -3,7 +3,7 @@ name: systematic-debugging
 description: "Diagnoses failures, bugs, and regressions by reproducing exact errors, testing one hypothesis at a time, and isolating the root cause before fixing. Use when diagnosing an unconfirmed bug, regression, failing test or build, crash, exception, wrong output, or intermittent failure; not for implementing agreed behavior or a confirmed reproducible fix test-first, reviewing a patch, or auditing already-green tests."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -41,9 +41,11 @@ an evidence-backed explanation; diagnostic probes are allowed.
    the failure crosses layers, state stores, or async boundaries, or when stack
    analysis, instrumentation, history/input bisection, or differential diagnosis
    is needed. When a bug recurs after prior fixes, do not patch one layer in
-   isolation: run a multi-pass cross-layer trace checking cached persisted
-   artifacts, frontend/backend deployment skew, silent fail-closed downgrades,
-   and duplicated codepaths across boundaries (see
+   isolation: run a multi-pass cross-layer trace checking authoritative state
+   store identity, cached/persisted artifacts and future overrides, live
+   upstream limits vs mocks and build-output freshness, frontend/backend
+   deployment and allowlist skew, silent fail-closed downgrades, and duplicated
+   codepaths across boundaries (see
    [multi-pass cross-layer trace](references/root-cause-tracing.md#multi-pass-cross-layer-trace-for-recurring-bugs)).
 5. Correct the proven origin. Do not swallow errors, clamp bad state, add blind
    retries, or special-case the observed input to hide the symptom. Once the

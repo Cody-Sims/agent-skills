@@ -3,7 +3,7 @@
   "packs": [
     {
       "name": "feature-delivery",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "description": "Carries an agreed feature from requirements through implementation review, documentation, and completion verification.",
       "skills": [
         {
@@ -20,7 +20,7 @@
         },
         {
           "name": "code-review",
-          "version": "1.4.0"
+          "version": "1.5.0"
         },
         {
           "name": "documentation-maintenance",
@@ -121,7 +121,7 @@
     },
     {
       "name": "safe-refactor",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "description": "Guides a behavior-preserving refactor from codebase mapping and tests through review and completion verification.",
       "skills": [
         {
@@ -134,7 +134,7 @@
         },
         {
           "name": "code-review",
-          "version": "1.4.0"
+          "version": "1.5.0"
         },
         {
           "name": "verification-before-completion",
@@ -171,12 +171,12 @@
     },
     {
       "name": "release-readiness",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "description": "Coordinates correctness, security, documentation, and final evidence checks before release-related Git work.",
       "skills": [
         {
           "name": "code-review",
-          "version": "1.4.0"
+          "version": "1.5.0"
         },
         {
           "name": "security-review",

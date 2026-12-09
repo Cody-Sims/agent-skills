@@ -35,23 +35,46 @@ not every item applies to every diff. Anchor each finding to a `file:line`.
 
 ## Cross-layer seams and messy fixtures
 
-Apply this 6-point check whenever a diff crosses layers, caches, schemas, or
-renderers:
+Apply these checks whenever a diff crosses layers, graphs, caches, schemas,
+allowlists, or renderers:
 
 1. **Orphan signals:** every new or modified UI, parser, or event field is read
    by an actual downstream consumer rather than emitted unused.
-2. **Meaningful `null` vs `??`:** nullish coalescing (`??`) or default helpers
-   do not overwrite intentional `null` sentinels with fallback values.
-3. **Warm-cache staleness:** writes invalidate or write through warm in-memory
-   and persisted caches so immediate post-write reads stay consistent.
-4. **Silent downgrade masking:** validators, fallback branches, or fail-closed
-   handlers do not silently strip fields or pass degraded output off as green
-   success.
-5. **Expand-Contract schema risk:** payload changes and strict key validation
-   remain backward-compatible across in-flight readers, writers, and staged
-   deployments.
-6. **Rendered output and dev fallback labels:** rendered units, ratios, badges,
-   and CTAs avoid double-formatting and never expose developer fallback strings.
+2. **Meaningful `null`, `??`, and explicit unlinks (`!== undefined`):** nullish
+   coalescing (`??`) does not overwrite intentional `null` sentinels, and
+   clearable/unlinkable fields check `!== undefined` instead of falsy `||`.
+3. **Warm-cache staleness & future-override shadowing:** writes invalidate or
+   write through warm caches, and base-definition upgrades clear or reconcile
+   future dated overrides that would otherwise shadow them.
+4. **Deterministic resolution & quarantine over silent downgrade:** unambiguous
+   action payloads are deterministically synthesized or resolved (failing closed
+   on conflicts or gated targets), while unexecutable or invalid proposals are
+   quarantined rather than stripped into dead advisory-only cards.
+5. **Transitive graph walks & superseded nodes:** recommendation and dependency
+   lookups walk cycle-safe transitive descendants rather than direct set
+   membership, returning `null` instead of falling back to an already-active or
+   superseded node.
+6. **Symmetric staleness, full-clause negation & multi-source reconciliation:**
+   prose-vs-state guards check both `missing` and `stale` contradictions after
+   stripping negated clauses; positive keyword/substring matchers run after
+   full-clause negation guards; confirmed and pending snapshots reconcile by
+   stable ID so newer retractions cancel earlier ready signals.
+7. **Strict-key validation, writeability, asset parity & non-hollow creation:**
+   generated payloads pass strict-key validation, reference writeable downstream
+   targets and verified prerequisites, keep structural/directional metadata
+   aligned with visual assets, and persist complete non-hollow entities verified
+   on their destination view (never routing creation CTAs to generic inbox or
+   brief handlers).
+8. **Cross-layer allowlist, capability & draft/URL parity:** new tools and
+   endpoints are audited end-to-end across capability manifests, data/control
+   isolation, directive sanitization, payload allowlists, and local/remote/
+   serverless handler parity; persistent runtime query flags flow through shared
+   URL builders; input edits invalidate drafted previews; partial multi-step
+   writes retain submission IDs until reconciled.
+9. **Expand-Contract schema risk & rendered output:** payload changes and strict
+   key checks remain compatible across staged deployments; rendered units,
+   ratios, badges, and CTAs avoid double-formatting and never expose developer
+   fallback strings.
 
 Also verify that multi-layer test suites include realistic messy fixtures (warm
 caches, pending alongside confirmed records, boundary ceilings, stale persisted

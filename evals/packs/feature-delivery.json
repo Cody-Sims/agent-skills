@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "name": "feature-delivery-composition",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "source": {
-    "registrySha256": "d2295da3cdf37ed9336ff7ca3e4f56b61b9c035333806242f11a49b982145acf",
-    "memberTreeSha256": "d5f1926ff5389575ad3f08c5509007d4334d6cf405cceab500e20b6ece4c912a",
+    "registrySha256": "4907f7220af2a4112c659bf1a74c59920edef361f8ce43eac8e582e0685fab5a",
+    "memberTreeSha256": "490821285205e4ef57e3bbbdb609beda59b186f5c21016a210dcdcec741dff4b",
     "suitePath": "evals/packs/feature-delivery.json"
   },
   "pack": {
     "name": "feature-delivery",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "members": [
       {
         "name": "code-review",
-        "version": "1.4.0"
+        "version": "1.5.0"
       },
       {
         "name": "documentation-maintenance",

@@ -84,18 +84,34 @@ When behavior differs between two environments, revisions, or inputs:
 When a bug recurs after one or more prior fixes, stop patching a single layer in
 isolation. Trace the end-to-end lifecycle across every boundary before editing:
 
-1. **Cached and persisted artifacts:** inspect warm in-memory caches, stored
-   snapshots, and previously persisted outputs (including records left behind by
-   zero-output runs or older schema versions) that bypass fresh computation.
-2. **Deployment skew across boundaries:** compare deployed revisions and payload
-   contracts between frontend clients, backend APIs, and background functions,
-   including strict key validators or Expand-Contract schema mismatches.
-3. **Silent fail-closed downgrades:** check validators, fallback branches, and
-   error wrappers that strip fields, substitute defaults (such as `??` over
-   meaningful `null`), or emit degraded user-facing cards while returning a
-   passing status.
-4. **Duplicated codepaths across layers:** search for parallel implementations
-   (local versus cloud paths, secondary formatters, or mirrored mappers) where
+1. **Authoritative store, caches & future overrides:** confirm which store
+   (local versus remote/cloud) is authoritative before reading or patching;
+   inspect warm in-memory caches, stored snapshots, zero-output-run leftovers,
+   and future dated overrides that silently shadow upgraded base definitions.
+2. **Deployment, build-output & allowlist skew:** compare deployed revisions,
+   separate build output directories, capability manifests, data/control
+   isolation rules, directive sanitizers, payload allowlists, and strict-key
+   validators across clients, local servers, remote APIs, and serverless
+   functions.
+3. **Live-external limits hidden by mocks:** run a bounded live upstream probe
+   when unit mocks pass but production fails—check real payload/HTML byte
+   ceilings, provider retention or safety flags, reasoning-model token budgets
+   and aligned budget reservations, and live-model fallback rates.
+4. **Silent fail-closed downgrades & state-update leaks:** check validators and
+   fallback branches that strip action payloads into dead advisory cards, `??`
+   clobbering meaningful `null`, `||` clobbering explicit unlink writes
+   (`!== undefined`), stale drafted previews surviving input edits, hand-built
+   URLs dropping persistent runtime query flags, and lost partial multi-step
+   submission IDs.
+5. **Graph, negation & multi-source precedence defects:** verify whether graph
+   checks inspect only direct neighbors instead of cycle-safe transitive
+   descendants (or fall back to active/superseded nodes instead of `null`),
+   whether prose-vs-state guards check both `missing` and `stale`, whether
+   positive keyword matches fire inside negated clauses, and whether confirmed
+   plus pending records reconcile by stable ID with latest-snapshot-wins
+   retraction handling.
+6. **Duplicated codepaths across layers:** search for parallel implementations
+   (local versus remote paths, secondary formatters, or mirrored mappers) where
    an earlier fix updated only one copy.
 
 ## Partial or uncertain mutations
