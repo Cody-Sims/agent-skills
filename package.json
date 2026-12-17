@@ -33,6 +33,7 @@
     "improvement:preflight": "node scripts/continuous-improvement.mjs preflight",
     "improvement:verify": "node scripts/continuous-improvement.mjs verify",
     "improvement:plan": "node scripts/continuous-improvement.mjs plan",
+    "learning": "node scripts/learn-skills.mjs",
     "pilot:validate": "node scripts/validate-pilot-report.mjs",
     "drift:detect": "node scripts/detect-drift.mjs",
     "install:agents": "node scripts/manage-skills.mjs install",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,7 +9,7 @@ import {
   validateEvaluationResult,
   validateEvaluationSuite,
 } from './lib/evaluations.mjs';
-import { sha256Tree } from './lib/paths.mjs';
+import { assertNoSymlinkComponents, assertNoSymlinks, sha256Tree } from './lib/paths.mjs';
 import { runJsonAdapter } from './lib/process-adapter.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +35,22 @@ function requiredArgument(name) {
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function readBaselineSkill() {
+  const flag = '--baseline-skill-root';
+  const occurrences = process.argv.slice(2).filter((value) => value === flag || value.startsWith(`${flag}=`));
+  if (occurrences.length === 0) return undefined;
+  const rootArg = argument('baseline-skill-root');
+  if (occurrences.length !== 1 || occurrences[0] !== flag || !rootArg?.trim() || rootArg.startsWith('--')) {
+    throw new Error(`${flag} requires exactly one directory argument.`);
+  }
+  const root = assertNoSymlinkComponents(rootArg);
+  const skillFile = assertNoSymlinks(root, 'SKILL.md');
+  if (!lstatSync(skillFile, { throwIfNoEntry: false })?.isFile()) {
+    throw new Error(`${flag} must point directly to a directory with a regular SKILL.md.`);
+  }
+  return { root, content: readFileSync(skillFile, 'utf8'), sha256: sha256Tree(root) };
 }
 
 function createProcessAdapter({ command, args, timeoutMs, environmentNames }) {
@@ -101,6 +117,7 @@ async function main() {
     skillRoot,
     skillContent,
     skillSha256: sha256Tree(skillRoot),
+    baselineSkill: readBaselineSkill(),
     adapter: { id: adapterId, model },
     execute: createProcessAdapter({ command: adapter, args: adapterArgs, timeoutMs, environmentNames }),
   });

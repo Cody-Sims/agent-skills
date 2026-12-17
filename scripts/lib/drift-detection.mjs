@@ -114,6 +114,7 @@ function assertComparableInputs(input) {
     'skill',
     'suiteSha256',
     'skillSha256',
+    'baselineSkillSha256',
     'adapter',
     'adapterId',
     'model',

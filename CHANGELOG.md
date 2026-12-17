@@ -27,6 +27,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add on-demand skill learning from recurring session signals. Stage repairs and
+  new skills locally, compare them against the active skill or no skill, and
+  record held-out and routing results without changing the active catalog.
 - Add six general product-management skills (`1.0.0`, experimental):
   `product-management`, `product-discovery`, `product-market-research`,
   `product-strategy-prioritization`, `product-metrics-experimentation`, and

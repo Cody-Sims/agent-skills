@@ -10,7 +10,8 @@ ms.topic: how-to
 Behavior evaluations compare the same prompt and objective assertions in two
 separate adapter processes:
 
-* The baseline receives no skill content.
+* By default the baseline receives no skill content. For a version comparison,
+  pass `--baseline-skill-root` with the exact previous skill directory.
 * The candidate receives the current complete skill tree and `SKILL.md` content.
 
 Each execution gets a distinct temporary working directory. Optional fixtures
@@ -130,6 +131,10 @@ and branch protection must ensure the evidence was produced and reviewed through
 the approved process; a contributor can otherwise hand-author internally
 consistent JSON.
 
+Declare `previous-release` only for a paired artifact with a distinct baseline
+skill tree hash. The reviewer must confirm that hash against the selected
+release. A `no-skill` comparison must not include a baseline skill hash.
+
 ## Adapter Protocol
 
 The runner starts a new adapter process for every case and variant. It sends one
@@ -142,15 +147,15 @@ JSON object on standard input:
   "prompt": "Evaluation prompt",
   "variant": "candidate",
   "skillPath": "/isolated/workspace/.candidate-skill",
-  "skillContent": "Complete SKILL.md content or null for baseline"
+  "skillContent": "Complete SKILL.md content or null for a no-skill baseline"
 }
 ```
 
-Candidate runs receive the complete skill tree at the stable `.candidate-skill`
-path inside their isolated workspace, including declared references, scripts,
-and assets. `skillPath` is `null` for baseline runs, and the candidate tree is
-not staged there. Adapters should resolve bundled resources from `skillPath`
-rather than assuming a repository checkout.
+Skill-enabled runs receive their arm's complete skill tree at the stable
+`.candidate-skill` path in their isolated workspace. A no-skill baseline has
+`skillPath: null` and receives no tree. Version comparisons record
+`baselineSkillSha256` separately from the candidate's `skillSha256`. Resolve
+bundled resources from `skillPath` rather than assuming a repository checkout.
 
 The adapter writes one JSON object to standard output:
 

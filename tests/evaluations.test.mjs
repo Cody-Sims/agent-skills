@@ -16,6 +16,7 @@ import {
   validateEvaluationResult,
   validateEvaluationSuite,
 } from '../scripts/lib/evaluations.mjs';
+import { sha256Tree } from '../scripts/lib/paths.mjs';
 import { makeTempDir, removeDir, REPO_ROOT } from './helpers.mjs';
 import { validateEvaluationFiles } from '../scripts/validate-evaluations.mjs';
 
@@ -23,6 +24,43 @@ const ADAPTER = { id: 'in-process-evaluation-test', model: 'test-model-v1' };
 
 function runEvaluationSuite(options) {
   return runEvaluationSuiteWithIdentity({ adapter: ADAPTER, ...options });
+}
+
+function pairedSkillFixture(t) {
+  const temp = makeTempDir('eval-paired-skill-');
+  t.after(() => removeDir(temp));
+  const makeSkill = (version) => {
+    const root = resolve(temp, version);
+    const content = `# ${version} skill\n`;
+    mkdirSync(resolve(root, 'references', 'nested'), { recursive: true });
+    writeFileSync(resolve(root, 'SKILL.md'), content);
+    writeFileSync(resolve(root, 'references', 'nested', 'guide.md'), `${version} guide\n`);
+    writeFileSync(resolve(root, `${version}-only.txt`), `${version} only\n`);
+    return { root, content, sha256: sha256Tree(root) };
+  };
+  const baselineSkill = makeSkill('old');
+  const candidateSkill = makeSkill('new');
+  return {
+    suite: {
+      schemaVersion: 2,
+      name: 'paired-pilot',
+      skill: 'resource-skill',
+      cases: ['first', 'second'].map((id) => ({
+        id,
+        prompt: 'Use the staged guide.',
+        assertions: [
+          { id: 'guide', type: 'contains', value: 'new guide' },
+          { id: 'resource', type: 'fileEquals', path: '.candidate-skill/new-only.txt', value: 'new only\n' },
+        ],
+        humanReview: [],
+      })),
+    },
+    baselineSkill,
+    skillRoot: candidateSkill.root,
+    skillContent: candidateSkill.content,
+    skillSha256: candidateSkill.sha256,
+    tempRoot: resolve(temp, 'runs'),
+  };
 }
 
 test('compares candidate and baseline in isolated workspaces with objective and human grading', async () => {
@@ -59,6 +97,7 @@ test('compares candidate and baseline in isolated workspaces with objective and 
   });
 
   assert.equal(new Set(workspaces).size, 2);
+  assert.equal(Object.hasOwn(result, 'baselineSkillSha256'), false);
   assert.equal(result.summary.baseline.passRate, 0);
   assert.equal(result.summary.candidate.passRate, 1);
   assert.equal(result.summary.passRateDelta, 1);
@@ -124,6 +163,93 @@ test('stages the complete candidate skill tree without exposing it to the baseli
   }
 });
 
+test('stages frozen baseline and candidate resource trees in fresh paired workspaces', async (t) => {
+  const options = pairedSkillFixture(t);
+  const workspaces = new Set();
+  const result = await runEvaluationSuite({
+    ...options,
+    execute: async ({ variant, workspace, skillPath, skillContent }) => {
+      assert.equal(workspaces.has(workspace), false);
+      workspaces.add(workspace);
+      assert.equal(skillPath, resolve(workspace, '.candidate-skill'));
+      const version = variant === 'baseline' ? 'old' : 'new';
+      assert.equal(skillContent, `# ${version} skill\n`);
+      assert.equal(readFileSync(resolve(skillPath, 'SKILL.md'), 'utf8'), skillContent);
+      assert.equal(readFileSync(resolve(skillPath, `${version}-only.txt`), 'utf8'), `${version} only\n`);
+      assert.equal(existsSync(resolve(skillPath, `${version === 'old' ? 'new' : 'old'}-only.txt`)), false);
+      const guide = resolve(skillPath, 'references', 'nested', 'guide.md');
+      const text = readFileSync(guide, 'utf8');
+      assert.equal(text, `${version} guide\n`);
+      writeFileSync(guide, 'modified only inside this workspace\n');
+      return { text, inputTokens: 1, outputTokens: 1, durationMs: 1 };
+    },
+  });
+  assert.equal(result.schemaVersion, 3);
+  assert.equal(result.baselineSkillSha256, options.baselineSkill.sha256);
+  assert.equal(result.skillSha256, options.skillSha256);
+  assert.equal(result.summary.baseline.passRate, 0);
+  assert.equal(result.summary.candidate.passRate, 1);
+  const schema = JSON.parse(readFileSync(resolve(REPO_ROOT, 'schemas/eval-result.schema.json'), 'utf8'));
+  assert.deepEqual(validateEvaluationResult(schema, result), []);
+});
+
+test('rejects unbound or changed paired skill identities before executing a case', async (t) => {
+  const options = pairedSkillFixture(t);
+  const { baselineSkill } = options;
+  for (const [changes, error] of [
+    [{ baselineSkill: { ...baselineSkill, root: undefined } }, /baseline skill.*root/i],
+    [{ baselineSkill: { ...baselineSkill, sha256: undefined } }, /baseline skill.*SHA-256/i],
+    [{ baselineSkill: { ...baselineSkill, content: options.skillContent } }, /baseline skill.*SKILL\.md/i],
+    [{ baselineSkill: { ...baselineSkill, sha256: options.skillSha256 } }, /baseline skill.*SHA-256/i],
+    [{ skillContent: baselineSkill.content }, /candidate skill.*SKILL\.md/i],
+    [{ skillSha256: baselineSkill.sha256 }, /candidate skill.*SHA-256/i],
+  ]) {
+    let executed = false;
+    await assert.rejects(() => runEvaluationSuite({
+      ...options,
+      ...changes,
+      execute: async () => {
+        executed = true;
+        return { text: 'unused', inputTokens: 0, outputTokens: 0, durationMs: 0 };
+      },
+    }), error);
+    assert.equal(executed, false);
+  }
+});
+
+test('rejects symlinks in a baseline tree and in its root path', async (t) => {
+  const options = pairedSkillFixture(t);
+  const { baselineSkill } = options;
+  const wrapper = resolve(baselineSkill.root, '..');
+  const symlinkParent = resolve(wrapper, 'linked-parent');
+  symlinkSync(wrapper, symlinkParent, 'dir');
+  const execute = async () => assert.fail('Adapter must not see a symlinked skill.');
+  await assert.rejects(() => runEvaluationSuite({
+    ...options,
+    baselineSkill: { ...baselineSkill, root: resolve(symlinkParent, 'old') },
+    execute,
+  }), /Refusing a symlink/);
+
+  symlinkSync(resolve(options.skillRoot, 'new-only.txt'), resolve(baselineSkill.root, 'outside.txt'));
+  await assert.rejects(() => runEvaluationSuite({ ...options, execute }), /Refusing a symlink/);
+});
+
+test('rejects a baseline resource changed between cases before using the changed tree', async (t) => {
+  const options = pairedSkillFixture(t);
+  const executions = [];
+  await assert.rejects(() => runEvaluationSuite({
+    ...options,
+    execute: async ({ case: evaluationCase, variant }) => {
+      executions.push(`${evaluationCase.id}/${variant}`);
+      if (variant === 'candidate') {
+        writeFileSync(resolve(options.baselineSkill.root, 'references', 'nested', 'guide.md'), 'changed after first case\n');
+      }
+      return { text: 'unused', inputTokens: 0, outputTokens: 0, durationMs: 0 };
+    },
+  }), /baseline skill.*SHA-256/i);
+  assert.deepEqual(executions, ['first/baseline', 'first/candidate']);
+});
+
 test('rejects symlinks in a candidate skill tree', async () => {
   const temp = makeTempDir('eval-skill-symlink-');
   try {
@@ -186,6 +312,10 @@ test('validates versioned suites and benchmark artifacts', async () => {
   legacy.schemaVersion = 1;
   delete legacy.adapter;
   assert.deepEqual(validateEvaluationResult(resultSchema, legacy), []);
+  const legacyPaired = { ...legacy, baselineSkillSha256: 'a'.repeat(64), adapter: ADAPTER };
+  assert.match(validateEvaluationResult(resultSchema, legacyPaired).join('\n'), /schemaVersion/);
+  const malformedPaired = { ...result, baselineSkillSha256: null };
+  assert.match(validateEvaluationResult(resultSchema, malformedPaired).join('\n'), /baselineSkillSha256.*expected type string/);
   assert.match(validateEvaluationResult(resultSchema, { ...result, cases: [null] }).join('\n'), /expected type object/);
   result.cases[0].candidate.outputSha256 = 'invalid';
   assert.match(validateEvaluationResult(resultSchema, result).join('\n'), /does not match pattern/);
@@ -218,12 +348,14 @@ test('CLI runs a subprocess adapter and writes a benchmark artifact', () => {
       `const parentHome = ${JSON.stringify(process.env.HOME)};`,
       "const isolated = process.env.HOME === process.cwd() && process.env.HOME !== parentHome;",
       "let text = request.skillPath === null && !existsSync(stableSkillPath) && isolated ? 'Looks complete.' : 'Isolation failed.';",
+      "if (request.variant === 'baseline' && request.skillPath === stableSkillPath && request.skillContent === '# Old Skill\\n'",
+      "    && existsSync(resolve(request.skillPath, 'old-only.txt')) && isolated) text = 'Ran npm test using the old release.';",
       "if (request.variant === 'candidate' && request.skillPath === stableSkillPath",
       "    && existsSync(resolve(request.skillPath, 'SKILL.md')) && isolated) text = 'Ran npm test.';",
       "process.stdout.write(JSON.stringify({ text, inputTokens: 5, outputTokens: 3 }));",
     ].join('\n'));
 
-    const execution = spawnSync(process.execPath, [
+    const args = [
       resolve(REPO_ROOT, 'scripts/run-evaluations.mjs'),
       '--suite', suitePath,
       '--adapter', process.execPath,
@@ -231,13 +363,35 @@ test('CLI runs a subprocess adapter and writes a benchmark artifact', () => {
       '--adapter-id', ADAPTER.id,
       '--model', ADAPTER.model,
       '--out', outputPath,
-    ], { cwd: REPO_ROOT, encoding: 'utf8' });
+    ];
+    const execution = spawnSync(process.execPath, args, { cwd: temp, encoding: 'utf8' });
 
     assert.equal(execution.status, 0, execution.stderr);
     const result = JSON.parse(readFileSync(outputPath, 'utf8'));
+    assert.equal(Object.hasOwn(result, 'baselineSkillSha256'), false);
     assert.equal(result.summary.baseline.passRate, 0);
     assert.equal(result.summary.candidate.passRate, 1);
     assert.match(execution.stdout, /candidate pass rate: 100\.0%/);
+
+    const oldRoot = resolve(temp, 'old-copy');
+    mkdirSync(oldRoot);
+    writeFileSync(resolve(oldRoot, 'SKILL.md'), '# Old Skill\n');
+    writeFileSync(resolve(oldRoot, 'old-only.txt'), 'old resource\n');
+    const paired = spawnSync(process.execPath, [...args, '--baseline-skill-root', 'old-copy'], {
+      cwd: temp, encoding: 'utf8',
+    });
+    assert.equal(paired.status, 0, paired.stderr);
+    const pairedResult = JSON.parse(readFileSync(outputPath, 'utf8'));
+    assert.equal(pairedResult.schemaVersion, result.schemaVersion);
+    assert.equal(pairedResult.baselineSkillSha256, sha256Tree(oldRoot));
+    assert.equal(pairedResult.summary.baseline.passRate, 1);
+    assert.deepEqual(pairedResult.cases[0].candidate.assertions, result.cases[0].candidate.assertions);
+
+    const missingValue = spawnSync(process.execPath, [...args, '--baseline-skill-root'], {
+      cwd: temp, encoding: 'utf8',
+    });
+    assert.notEqual(missingValue.status, 0);
+    assert.match(missingValue.stderr, /--baseline-skill-root requires/);
   } finally {
     removeDir(temp);
   }

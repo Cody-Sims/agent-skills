@@ -19,6 +19,11 @@ a second live queue.
 
 Recurring execution remains disabled until the measured pilot in SI-010 passes.
 
+For an explicitly requested local experiment, see
+[On-demand skill learning](on-demand-learning.md). It can produce an isolated
+candidate and review receipt but cannot approve an item, change the live queue,
+or bypass this runbook's merge and promotion requirements.
+
 The local planner is read-only and cannot enable a schedule. It consumes queue
 state with `items`, `completedItemIds`, `activeRuns`, `monthlyUsage`,
 `lastLearningAt`, and `lastImplementationAt`, then emits one versioned decision:

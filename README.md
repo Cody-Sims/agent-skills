@@ -293,11 +293,12 @@ agent-skills/
 | `npm run improvement:preflight -- --item <item.json> --run <run.json>` | Improvement preflight | Validate approval, lease, scope, and budgets before editing. |
 | `npm run improvement:verify -- --item <item.json> --run <run.json>` | Improvement verification | Validate required checks and terminal run evidence. |
 | `npm run improvement:plan -- --queue <queue.json> [--now <timestamp>]` | Recurring planner | Emit a read-only `learn`, `implement`, or `no-op` decision under kill-switch, lease, cadence, dependency, and budget gates. |
+| `npm run learning -- --help` | [On-demand learning](docs/on-demand-learning.md) | Find recurring skill gaps, stage one candidate, and collect independent comparison evidence without installing it. |
 | `npm run pilot:validate -- --report <report.json>` | Pilot report validator | Enforce versioned graduation thresholds, evidence counts, and maintainer approval. |
 | `npm run drift:detect -- [artifact pairs] --lifecycle <manifest> --as-of <date> [--out <report>]` | Drift detector | Compare behavior, routing, runtime, cost, and lifecycle evidence and emit a sanitized corrective proposal. |
 | `npm run eval:validate` | Evaluation suite validator | Validate behavior/routing suites and fixture, setup, and oracle resources without executing them. |
 | `npm run eval:smoke` | Synthetic evaluation smoke test | Exercise isolation, grading, metrics, and artifact generation. |
-| `npm run eval -- --suite <suite> --adapter <command> --adapter-id <id> --model <version> --out <result>` | Behavior evaluation runner | Compare baseline and candidate outputs through an identified model adapter. |
+| `npm run eval -- --suite <suite> --adapter <command> --adapter-id <id> --model <version> --out <result>` | Behavior evaluation runner | Compare an identified adapter's outputs with and without a skill, or compare versions using `--baseline-skill-root`. |
 | `npm run routing:smoke` | Synthetic routing smoke test | Exercise repeated trials and confusion reporting. |
 | `npm run routing -- --suite <suite> --adapter <command> --adapter-id <id> --model <version> --out <result>` | Routing evaluation runner | Measure activation, precision, recall, collisions, tokens, and duration through an identified adapter. |
 | `npm run pack:validate [-- --result <artifact>]` | Structural pack validator | Run precommit structural validation without claiming source provenance. |
