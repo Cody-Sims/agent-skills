@@ -112,6 +112,20 @@ test('accepts sourced evidence with independently reviewed uplift', () => {
   }
 });
 
+test('requires the declared baseline to match the evaluated variant', (t) => {
+  const { root, artifact, manifest } = fixture();
+  t.after(() => removeDir(root));
+  manifest.comparison.baseline = 'previous-release';
+  assert.match(validate(manifest, root).join('\n'), /previous-release.*baseline skill/i);
+
+  artifact.schemaVersion = 2;
+  artifact.baselineSkillSha256 = 'a'.repeat(64);
+  writeFileSync(resolve(root, 'result.json'), JSON.stringify(artifact));
+  assert.deepEqual(validate(manifest, root), []);
+  manifest.comparison.baseline = 'no-skill';
+  assert.match(validate(manifest, root).join('\n'), /no-skill.*baseline skill/i);
+});
+
 test('rejects missing expertise evidence and comparisons without uplift', () => {
   const { root, artifact, manifest } = fixture();
   try {

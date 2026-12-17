@@ -73,6 +73,7 @@ test('rejects unlike suite, skill, adapter, and model identities', () => {
   for (const mutate of [
     (input) => { input.currentBehavior.suite = 'other-suite'; },
     (input) => { input.currentBehavior.skill = 'other-skill'; },
+    (input) => { input.currentBehavior.baselineSkillSha256 = 'a'.repeat(64); },
     (input) => { input.currentRuntime.runtimes[0].adapter.id = 'other-adapter'; },
     (input) => {
       input.baselineRouting.model = { id: 'model-a' };

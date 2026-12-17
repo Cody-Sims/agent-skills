@@ -77,6 +77,15 @@ export function validateContributionEvidence(schema, manifest, { artifactRoot, r
       errors.push(`$.comparison.artifact: ${error}`);
     }
     if (resultErrors.length > 0) return errors;
+    const paired = Object.hasOwn(artifact, 'baselineSkillSha256');
+    if (manifest.comparison.baseline === 'previous-release' && !paired) {
+      errors.push('$.comparison.baseline: previous-release requires a baseline skill tree hash.');
+    } else if (manifest.comparison.baseline === 'no-skill' && paired) {
+      errors.push('$.comparison.baseline: no-skill cannot include a baseline skill tree hash.');
+    }
+    if (paired && artifact.baselineSkillSha256 === artifact.skillSha256) {
+      errors.push('$.comparison.artifact: paired uplift requires different baseline and candidate skill trees.');
+    }
     if (artifact.skill !== manifest.skill) {
       errors.push('$.comparison.artifact: result skill does not match manifest skill.');
     }
