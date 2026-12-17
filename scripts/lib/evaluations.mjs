@@ -12,7 +12,7 @@ import {
 import { dirname, isAbsolute, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { assertNoSymlinks, pathEntryExists, sha256, walkFiles } from './paths.mjs';
+import { assertNoSymlinkComponents, assertNoSymlinks, pathEntryExists, sha256, sha256Tree, walkFiles } from './paths.mjs';
 import { validateAgainstSchema } from './jsonschema.mjs';
 import { gradeRegex } from './regex-grader.mjs';
 import { runJsonAdapterAsync } from './process-adapter.mjs';
@@ -94,6 +94,9 @@ export function validateEvaluationResult(schema, result) {
   if (errors.length > 0) return errors;
   if (result.schemaVersion >= 2 && !result.adapter) {
     errors.push('$.adapter: versioned results require adapter and exact model identity.');
+  }
+  if (result.schemaVersion === 1 && Object.hasOwn(result, 'baselineSkillSha256')) {
+    errors.push('$.baselineSkillSha256: paired evidence requires result schemaVersion 2 or 3.');
   }
   if (result.cases?.length === 0) errors.push('$.cases: at least one case result is required.');
   for (const [caseIndex, entry] of (result.cases ?? []).entries()) {
@@ -313,20 +316,51 @@ function copyFixture({ suiteDirectory, fixture, workspace }) {
   }
 }
 
-function stageCandidateSkill({ skillRoot, skillContent, workspace }) {
+function skillTreeIdentity(root, content, label) {
+  const skillFile = assertNoSymlinks(root, 'SKILL.md');
+  if (!lstatSync(skillFile, { throwIfNoEntry: false })?.isFile()) {
+    throw new Error(`${label} root must contain a regular SKILL.md.`);
+  }
+  if (!readFileSync(skillFile).equals(Buffer.from(content))) {
+    throw new Error(`${label} content does not match SKILL.md.`);
+  }
+  return sha256Tree(root);
+}
+
+function bindPairedSkill({ root, content, sha256: expectedHash } = {}, label, requireTree = false) {
+  if ((requireTree || root !== undefined) && (typeof root !== 'string' || !root.trim())) {
+    throw new Error(`${label} requires an exact directory root.`);
+  }
+  if (typeof content !== 'string') throw new Error(`${label} requires SKILL.md content.`);
+  if (requireTree && (typeof expectedHash !== 'string' || !/^[0-9a-f]{64}$/.test(expectedHash))) {
+    throw new Error(`${label} requires a complete tree SHA-256.`);
+  }
+  const sourceRoot = root === undefined ? undefined : assertNoSymlinkComponents(root);
+  const sha256Identity = sourceRoot ? skillTreeIdentity(sourceRoot, content, label) : sha256(content);
+  if (expectedHash !== undefined && sha256Identity !== expectedHash) {
+    throw new Error(`${label} SHA-256 does not match its staged input.`);
+  }
+  return { root: sourceRoot, content, sha256: sha256Identity, label };
+}
+
+function stageSkill({ root, content, sha256: expectedHash, label }, workspace) {
   const destinationRoot = assertNoSymlinks(workspace, CANDIDATE_SKILL_DIRECTORY);
   mkdirSync(destinationRoot);
-  if (!skillRoot) {
-    writeFileSync(assertNoSymlinks(destinationRoot, 'SKILL.md'), skillContent);
+  if (!root) {
+    writeFileSync(assertNoSymlinks(destinationRoot, 'SKILL.md'), content);
     return destinationRoot;
   }
 
-  const sourceRoot = assertNoSymlinks(skillRoot, '.');
+  const sourceRoot = label ? assertNoSymlinkComponents(root) : assertNoSymlinks(root, '.');
   for (const relativePath of walkFiles(sourceRoot)) {
     const source = assertNoSymlinks(sourceRoot, relativePath);
     const destination = assertNoSymlinks(destinationRoot, relativePath);
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(source, destination);
+  }
+  // Setup or an earlier case may have changed the source since initial binding.
+  if (label && skillTreeIdentity(destinationRoot, content, label) !== expectedHash) {
+    throw new Error(`${label} staged tree does not match its SHA-256.`);
   }
   return destinationRoot;
 }
@@ -336,7 +370,8 @@ export async function runEvaluationSuite({
   suiteDirectory,
   skillRoot,
   skillContent,
-  skillSha256 = sha256(skillContent),
+  skillSha256,
+  baselineSkill,
   adapter,
   execute,
   tempRoot = resolve('tmp', 'evaluations'),
@@ -346,6 +381,12 @@ export async function runEvaluationSuite({
       || typeof adapter.model !== 'string' || !adapter.model.trim()) {
     throw new Error('Evaluation runs require an explicit adapter and model identity.');
   }
+  const baselineInput = baselineSkill === undefined
+    ? null
+    : bindPairedSkill(baselineSkill ?? {}, 'Baseline skill', true);
+  const candidateInput = baselineInput
+    ? bindPairedSkill({ root: skillRoot, content: skillContent, sha256: skillSha256 }, 'Candidate skill')
+    : { root: skillRoot, content: skillContent, sha256: skillSha256 === undefined ? sha256(skillContent) : skillSha256 };
   mkdirSync(tempRoot, { recursive: true });
   const cases = [];
   for (const evaluationCase of suite.cases) {
@@ -359,9 +400,8 @@ export async function runEvaluationSuite({
           const response = await runTrustedCommand(evaluationCase.setup, { workspace, suiteDirectory }, `Fixture setup ${evaluationCase.id}`);
           if (response?.ready !== true) throw new Error('Fixture setup must confirm ready: true.');
         }
-        const skillPath = variant === 'candidate'
-          ? stageCandidateSkill({ skillRoot, skillContent, workspace })
-          : null;
+        const skill = variant === 'candidate' ? candidateInput : baselineInput;
+        const skillPath = skill ? stageSkill(skill, workspace) : null;
         const snapshots = new Map();
         for (const assertion of evaluationCase.assertions) {
           if (OUTCOME_ASSERTIONS.has(assertion.type)) assertRelativePath(assertion.path);
@@ -372,7 +412,7 @@ export async function runEvaluationSuite({
           variant,
           workspace,
           skillPath,
-          skillContent: variant === 'candidate' ? skillContent : null,
+          skillContent: skill ? skill.content : null,
         });
         validateExecution(execution);
         variants[variant] = await gradeOutput(evaluationCase.assertions, execution, { workspace, suiteDirectory, snapshots });
@@ -402,7 +442,8 @@ export async function runEvaluationSuite({
     suite: suite.name,
     skill: suite.skill,
     suiteSha256: sha256(JSON.stringify(suite)),
-    skillSha256,
+    skillSha256: candidateInput.sha256,
+    ...(baselineInput ? { baselineSkillSha256: baselineInput.sha256 } : {}),
     generatedAt,
     adapter: { ...adapter },
     cases,
