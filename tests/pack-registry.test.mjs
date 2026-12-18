@@ -425,10 +425,10 @@ test('committed manifest defines the complete valid pack catalog', () => {
       },
       {
         name: 'research-to-backlog',
-        version: '1.0.0',
+        version: '1.0.1',
         description: 'Turns cited external discovery into agreed specifications, scannable offline HTML briefings, and verified, deduplicated tracker issues.',
         skills: [
-          { name: 'web-research-and-verification', version: '1.2.0' },
+          { name: 'web-research-and-verification', version: '1.2.1' },
           { name: 'requirements-and-spec-writing', version: '1.1.1' },
           { name: 'visual-html-briefing', version: '1.0.0' },
           { name: 'issue-backlog-authoring', version: '1.0.0' },

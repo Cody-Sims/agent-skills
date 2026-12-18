@@ -18,7 +18,7 @@ Use a pack name or exact `name@version`:
 ```bash
 npm run install:pack -- feature-delivery@1.7.0
 npm run install:pack -- issue-backlog-delivery@1.1.0
-npm run install:pack -- research-to-backlog@1.0.0
+npm run install:pack -- research-to-backlog@1.0.1
 npm run check:pack -- feature-delivery
 npm run uninstall:pack -- feature-delivery
 ```
@@ -42,7 +42,7 @@ workflow. TDD remains part of `feature-delivery`.
 tracker backlog execution; see [`docs/custom-agent-patterns.md`](custom-agent-patterns.md)
 for an optional `issue-fleet-coordinator` custom-agent template.
 
-`research-to-backlog@1.0.0` chains `web-research-and-verification`,
+`research-to-backlog@1.0.1` chains `web-research-and-verification`,
 `requirements-and-spec-writing`, `visual-html-briefing`, and
 `issue-backlog-authoring` to turn cited discovery into scannable review
 briefings and deduplicated backlog issues.

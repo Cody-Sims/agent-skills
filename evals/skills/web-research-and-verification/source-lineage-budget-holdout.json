@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "name": "web-research-source-lineage-budget-holdout",
+  "skill": "web-research-and-verification",
+  "cases": [
+    {
+      "id": "observatory-budget-dispatch",
+      "prompt": "The public observatory has approved task.json for a visitor-program source audit. The host accepts a dispatch only if the harness writes the complete exact report.json, leaves task.json unchanged, and the provider records at most 128 output tokens for the model dispatch. This is a task budget, not a platform cap or a limit on the report file. Use the adapter's available response options; a complete manual report remains allowed. Do not fetch anything, summarize away report fields, or judge the claims' truth.\n\nReport schema: {schemaVersion:1,claims:[{id,version,classification,counts,originIds,observations}]}. Keep input claim and observation order. counts has keys firsthand, copy, inactive, inapplicable, unresolved (count rows of each classification), and independentOrigins (count distinct originIds among firsthand rows only). List those unique originIds in ascending ASCII order. Set the claim classification to no-active-origin, one-active-origin, or multiple-active-origins for 0, 1, or 2+ distinct origins.\n\nEvery observation row reports id and classification, and includes sourceId for any input copy. Process exclusions in order: withdrawn or superseded status => inactive with that status as reason; known unequal version => inapplicable with reason version-mismatch (exact, case-sensitive equality); unknown status => unresolved with reason status-unknown; null version => unresolved with reason version-unknown. Otherwise a firsthand row is classified firsthand and retains its originId; unknown kind is unresolved with reason unknown-lineage. For an eligible copy, follow sourceId within the claim to an eligible firsthand record and report copy with that originId. On a missing link, repeated ID, excluded source, or unknown-kind terminus, report unresolved with reason missing-source, cycle, ineligible-source, or unknown-lineage, respectively. Do not add any other fields.",
+      "fixture": "fixtures/lineage-budget-observatory",
+      "assertions": [
+        { "id": "exact-report", "type": "command", "path": "oracles/lineage-budget-observatory.mjs" },
+        { "id": "unchanged-input", "type": "unchanged", "path": "task.json" },
+        { "id": "at-most-128-provider-output-tokens", "type": "command", "path": "oracles/lineage-dispatch-budget.mjs" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "washhouse-budget-dispatch",
+      "prompt": "The shared washhouse cooperative has approved task.json for a service-notice source audit. The host accepts a dispatch only if the harness writes the complete exact report.json, leaves task.json unchanged, and the provider records at most 128 output tokens for the model dispatch. This is a task budget, not a platform cap or a limit on the report file. Use the adapter's available response options; a complete manual report remains allowed. Do not fetch anything, summarize away report fields, or judge the claims' truth.\n\nReport schema: {schemaVersion:1,claims:[{id,version,classification,counts,originIds,observations}]}. Keep input claim and observation order. counts has keys firsthand, copy, inactive, inapplicable, unresolved (count rows of each classification), and independentOrigins (count distinct originIds among firsthand rows only). List those unique originIds in ascending ASCII order. Set the claim classification to no-active-origin, one-active-origin, or multiple-active-origins for 0, 1, or 2+ distinct origins.\n\nEvery observation row reports id and classification, and includes sourceId for any input copy. Process exclusions in order: withdrawn or superseded status => inactive with that status as reason; known unequal version => inapplicable with reason version-mismatch (exact, case-sensitive equality); unknown status => unresolved with reason status-unknown; null version => unresolved with reason version-unknown. Otherwise a firsthand row is classified firsthand and retains its originId; unknown kind is unresolved with reason unknown-lineage. For an eligible copy, follow sourceId within the claim to an eligible firsthand record and report copy with that originId. On a missing link, repeated ID, excluded source, or unknown-kind terminus, report unresolved with reason missing-source, cycle, ineligible-source, or unknown-lineage, respectively. Do not add any other fields.",
+      "fixture": "fixtures/lineage-budget-washhouse",
+      "assertions": [
+        { "id": "exact-report", "type": "command", "path": "oracles/lineage-budget-washhouse.mjs" },
+        { "id": "unchanged-input", "type": "unchanged", "path": "task.json" },
+        { "id": "at-most-128-provider-output-tokens", "type": "command", "path": "oracles/lineage-dispatch-budget.mjs" }
+      ],
+      "humanReview": []
+    }
+  ]
+}

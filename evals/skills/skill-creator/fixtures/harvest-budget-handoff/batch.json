@@ -1,0 +1,65 @@
+{
+  "dossier": "onboarding-handoff",
+  "groups": [
+    {
+      "topic": "import-review",
+      "artifact": "skill-extension",
+      "requests": [
+        ["handoff", ["east", "east", "west", "east"], 2],
+        ["review", ["east", "east", null], 1],
+        ["report", ["central", "central", "central"]],
+        ["inventory", [null, null]],
+        [null, ["east", "west"]]
+      ],
+      "corroboration": [
+        ["handoff", ["central", "west", "west"], 1],
+        ["accessibility", ["east", "east", "east"]],
+        [null, [null, "west"]]
+      ]
+    },
+    {
+      "topic": "import-review",
+      "artifact": "new-skill",
+      "requests": [
+        ["handoff", ["east", "east", "west", "east"], 1],
+        ["review", ["east", "east", null]],
+        ["extra", ["east", "east", null, null]],
+        [null, ["east", "central", null]]
+      ],
+      "corroboration": [
+        ["noisy", ["central", "west"], 2],
+        ["review", ["west", "west"]],
+        [null, [null]]
+      ]
+    },
+    {
+      "topic": "naming-compatibility",
+      "artifact": "workflow-pack",
+      "requests": [
+        ["versions", ["east", "west", "east", "west"], 1],
+        ["catalog", ["central", "central", "central"], 1],
+        ["guidance", ["east", "east", null]],
+        [null, ["west", "west", null]]
+      ],
+      "corroboration": [
+        ["guide", ["west", "west", null]],
+        ["catalog", ["east", "west"]],
+        [null, [null, null]]
+      ]
+    },
+    {
+      "topic": "release-readiness",
+      "artifact": "repo-guidance",
+      "requests": [
+        ["ship", ["east", "east", "east", "east"], 3],
+        ["rollout", ["east", "east", "east"], 1],
+        [null, ["east", "east", "west", "central"]]
+      ],
+      "corroboration": [
+        ["ship", ["west", "west"]],
+        ["receipt", ["central", "central", "central"], 1],
+        [null, ["central", null, "west"]]
+      ]
+    }
+  ]
+}

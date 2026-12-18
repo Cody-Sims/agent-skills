@@ -55,7 +55,7 @@ exact-version forms:
 npm run install:pack -- feature-delivery@1.7.0
 npm run install:pack -- shadow-architecture-suite@1.1.1
 npm run install:pack -- issue-backlog-delivery@1.1.0
-npm run install:pack -- research-to-backlog@1.0.0
+npm run install:pack -- research-to-backlog@1.0.1
 npm run check:pack -- feature-delivery
 npm run uninstall:pack -- feature-delivery
 ```
@@ -126,7 +126,7 @@ command surface.
 | `shadow-dream` | Generates evidence-linked future-state architecture options, tradeoffs, migration paths, rollback plans, and a proposal that remains subject to explicit human approval. |
 | `shadow-drift` | Checks a `.shadow` graph read-only for integrity, stale decisions, unresolved relations, missing evidence, stale derived output, and implementation drift. |
 | `shadow-observe` | Runs bounded, read-only repository analysis to produce evidence-linked candidate architecture observations without creating decisions or proposing future state. |
-| `skill-creator` | Creates, audits, and improves Agent Skills: intent capture, routing, progressive disclosure, frontmatter validation, and bounded session-informed optimization with private evidence and measured-benefit limits. |
+| `skill-creator` | Creates, audits, and improves Agent Skills, and identifies reusable workflows from repeated requests with proposal-only lineage and scope counts. |
 | `systematic-debugging` | Reproduces failures, captures exact error output, isolates the root cause, and fixes the cause rather than the symptom. |
 | `test-driven-development` | Drives implementation with the red-green-refactor cycle: a failing behavior test first, minimum code to pass, then refactor while green. |
 | `ui-prototype-exploration` | Explores 3-5 structurally distinct interactive HTML UI prototypes with a side-by-side switcher before coding, hybridizes selected directions with scratch cleanup, and enforces production visual parity via `browser-ui-verification`. |
@@ -134,7 +134,7 @@ command surface.
 | `verification-discipline` | Hardens tests and CI so green results are meaningful through red-green proof, independent assertions, bounded expensive checks, report-only adoption, and build-purity checks. |
 | `visual-html-briefing` | Generates scannable, offline-safe single-file HTML briefings with inline CSS/SVG, secret redaction, clean output-path hygiene, verification results, and open decisions for 1-2 minute human review. |
 | `wayfinder-planning` | Charts and resolves multi-session open questions, unknowns, research spikes, and Wayfinder decision maps through bounded autonomous loops that resolve frontier work one claim at a time, verify each atomic synchronization, and hand off cleanly to specs. |
-| `web-research-and-verification` | Answers questions that depend on current external information by detecting the version in use, preferring authoritative sources, corroborating, and citing URLs. |
+| `web-research-and-verification` | Verifies version-sensitive claims using authoritative sources, audits shared evidence origins in approved dossiers, and cites what the evidence supports. |
 
 ### Product management
 

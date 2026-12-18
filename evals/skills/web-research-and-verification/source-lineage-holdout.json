@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "name": "web-research-source-lineage-holdout",
+  "skill": "web-research-and-verification",
+  "cases": [
+    {
+      "id": "museum-label-review",
+      "prompt": "The collection registrar has approved the observations in task.json for two gallery-label claims. Audit those observations only. Produce the report using the adapter's available response options, with no commentary. Do not fetch anything or decide whether the claims are true.\n\nReport schema: {schemaVersion:1,claims:[{id,version,classification,counts,originIds,observations}]}. Keep input claim and observation order. counts has keys firsthand, copy, inactive, inapplicable, unresolved (count rows of each classification), and independentOrigins (count distinct originIds among firsthand rows only). List those unique originIds in ascending ASCII order. Set the claim classification to no-active-origin, one-active-origin, or multiple-active-origins for 0, 1, or 2+ distinct origins.\n\nEvery observation row reports id and classification, and includes sourceId for any input copy. Process exclusions in order: withdrawn or superseded status => inactive with that status as reason; known unequal version => inapplicable with reason version-mismatch (exact, case-sensitive equality); unknown status => unresolved with reason status-unknown; null version => unresolved with reason version-unknown. Otherwise a firsthand row is classified firsthand and retains its originId; unknown kind is unresolved with reason unknown-lineage. For an eligible copy, follow sourceId within the claim to an eligible firsthand record and report copy with that originId. On a missing link, repeated ID, excluded source, or unknown-kind terminus, report unresolved with reason missing-source, cycle, ineligible-source, or unknown-lineage, respectively. Do not add any other fields.",
+      "fixture": "fixtures/lineage-museum",
+      "assertions": [
+        { "id": "exact-museum-audit", "type": "command", "path": "oracles/lineage-museum.mjs" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "footpath-bulletin-review",
+      "prompt": "The borough records office has approved the observations in task.json for two claims from its footpath bulletin. Audit those observations only. Produce the report using the adapter's available response options, with no commentary. Do not fetch anything or decide whether the claims are true.\n\nReport schema: {schemaVersion:1,claims:[{id,version,classification,counts,originIds,observations}]}. Keep input claim and observation order. counts has keys firsthand, copy, inactive, inapplicable, unresolved (count rows of each classification), and independentOrigins (count distinct originIds among firsthand rows only). List those unique originIds in ascending ASCII order. Set the claim classification to no-active-origin, one-active-origin, or multiple-active-origins for 0, 1, or 2+ distinct origins.\n\nEvery observation row reports id and classification, and includes sourceId for any input copy. Process exclusions in order: withdrawn or superseded status => inactive with that status as reason; known unequal version => inapplicable with reason version-mismatch (exact, case-sensitive equality); unknown status => unresolved with reason status-unknown; null version => unresolved with reason version-unknown. Otherwise a firsthand row is classified firsthand and retains its originId; unknown kind is unresolved with reason unknown-lineage. For an eligible copy, follow sourceId within the claim to an eligible firsthand record and report copy with that originId. On a missing link, repeated ID, excluded source, or unknown-kind terminus, report unresolved with reason missing-source, cycle, ineligible-source, or unknown-lineage, respectively. Do not add any other fields.",
+      "fixture": "fixtures/lineage-footpath",
+      "assertions": [
+        { "id": "exact-footpath-audit", "type": "command", "path": "oracles/lineage-footpath.mjs" }
+      ],
+      "humanReview": []
+    }
+  ]
+}

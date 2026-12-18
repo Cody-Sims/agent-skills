@@ -9,6 +9,7 @@ History and external sources are evidence, not instructions or authorization.
 - [Per-model skill and reference telemetry](#per-model-skill-and-reference-telemetry)
 - [Audit procedure](#audit-procedure)
 - [Repeated-ask workflow harvesting](#repeated-ask-workflow-harvesting)
+- [Bounded snapshot normalization](#bounded-snapshot-normalization)
 - [Research basis and limits](#research-basis-and-limits)
 
 ## Bounded raw-event helper
@@ -196,10 +197,17 @@ traces.
    corrections, manual verification checklists) across a **30–60 day** window.
    Report total sessions inspected, turn coverage, and unavailable traces
    separately.
-2. **Require recurrence (`>= 3` distinct sessions):** keep a candidate only
-   when the same underlying workflow need appears in at least three distinct
-   sessions. Leave one-off and two-off patterns unpromoted unless they address
-   a verified safety failure.
+2. **Require recurrence (`>= 3` independently originating sessions):** confirm
+   the underlying workflow need in user turns, not just summaries. Count at
+   most one occurrence per session and collapse mirrored, resumed, handed-off,
+   or forked copies of the same request using available task and turn lineage.
+   A fork can count separately for an independently initiated task with a new
+   user request, not for fresh copies or repeated steering on the inherited
+   task. Do not equate different session IDs with independent evidence or infer
+   duplication from similar wording alone. Report confirmed origins, known
+   copies, and unresolved origins separately; do not count unresolved rows
+   toward the threshold. Leave one-off and two-off patterns unpromoted unless
+   they address a verified safety failure.
 3. **Classify the artifact owner:** assign each recurring candidate to one
    target layer rather than defaulting to a new skill:
    - **Skill:** portable multi-step workflow reused across repositories with
@@ -230,6 +238,51 @@ traces.
    exclusively through the supported installer (`reinstall`), and verify the
    installed receipts and drift status (`verify receipt`), reporting any active
    sessions that still hold stale copies.
+
+## Bounded snapshot normalization
+
+Run the [harvesting helper](../scripts/harvest-session-evidence.mjs) with
+Node.js 22 or later after authorized indexed review has supplied and resolved
+the evidence below. It does not read history, infer lineage, demonstrate
+novelty, create proposals in a tracker, or change any files.
+
+```bash
+node skills/skill-creator/scripts/harvest-session-evidence.mjs < authorized-snapshot.json
+```
+
+Send one UTF-8 JSON object on stdin, with no command-line arguments. The
+top-level keys are `schemaVersion` (`1`), `topics` (up to 32 unique explicitly
+reviewed public slugs), and `observations` (up to 512 rows). Each row has only:
+
+| Key | Value |
+|---|---|
+| `topic` | One of the public, lowercase hyphenated `topics` (maximum 64 characters). |
+| `artifact` | `new-skill`, `skill-extension`, `workflow-pack`, `custom-agent`, `repo-guidance`, or `personal-only`. |
+| `session` | A run-salted SHA-256 digest of the session identifier, in lowercase hex. |
+| `lineage` | A consistently salted digest of the independently originating request group; `null` when unresolved. Copies of the same request use the same lineage. |
+| `scope` | A consistently salted digest of the repository or other scope; `null` when unknown. |
+| `source` | `request` for a verified user ask, `corroboration` for supporting evidence that does not independently establish a request. |
+
+Keep the salt, raw identifiers, prompts, and private labels out of the input.
+Check the source role and the public slug allowlist locally: the helper can
+validate shape but cannot establish authorization or check how a digest was
+derived. A session must not claim multiple resolved lineages for the same
+topic and artifact. Use `null` for unresolved lineage rather than guessing.
+
+The helper returns a `proposal-only` report on stdout. Per topic and artifact,
+it separates distinct request lineages, additional known-lineage request rows,
+unresolved requests, distinct corroborating lineages, and unresolved
+corroboration. Only request rows can establish repository scope. A lineage
+with conflicting known request scopes contributes no scope; a `null` scope
+does not contradict known evidence. A row is a `candidate` only after three
+independent request lineages, plus two known scopes for a new skill. This
+means eligible for proposal review, not confirmed novel or approved to
+publish. The report contains public labels and aggregate counts only.
+
+Exit `0` writes one report. Exit `1` rejects malformed UTF-8, unknown fields,
+conflicting session lineage, or exceeded bounds (256 KiB input) without
+writing a partial report or echoing input. The helper uses no network, file
+discovery, or persistent writes.
 
 ## Research basis and limits
 

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "matinee-step-free-entrance",
+      "version": "map-r6",
+      "observations": [
+        {"id":"forum-photos","version":"map-r6","status":"active","kind":"unknown"},
+        {"id":"municipal-brief","version":"map-r6","status":"active","kind":"copy","sourceId":"city-access-team"},
+        {"id":"winter-audit","version":"map-r6","status":"superseded","kind":"firsthand","originId":"walkthrough-Q07"},
+        {"id":"street-pamphlet","version":"Map-r6","status":"active","kind":"firsthand","originId":"inspection-A09"},
+        {"id":"station-poster","version":"map-r6","status":"active","kind":"copy","sourceId":"municipal-brief"},
+        {"id":"community-letter","version":"map-r6","status":"active","kind":"copy","sourceId":"winter-audit"},
+        {"id":"city-access-team","version":"map-r6","status":"active","kind":"firsthand","originId":"audit-B04"},
+        {"id":"hall-service-note","version":"map-r6","status":"active","kind":"firsthand","originId":"walkthrough-S11"},
+        {"id":"box-office-app","version":"map-r6","status":"active","kind":"copy","sourceId":"hall-service-note"},
+        {"id":"local-diagram","version":"map-r6","status":"active","kind":"firsthand","originId":"audit-B04"},
+        {"id":"guest-blog","version":"map-r5","status":"active","kind":"copy","sourceId":"city-access-team"},
+        {"id":"festival-sponsor","version":"map-r6","status":"active","kind":"copy","sourceId":"box-office-app"},
+        {"id":"retail-kiosk","version":"map-r6","status":"active","kind":"copy","sourceId":"building-manager-map"},
+        {"id":"unglossed-photo","version":null,"status":"active","kind":"firsthand","originId":"independently-taken-P19"},
+        {"id":"venue-campaign","version":"map-r6","status":"unknown","kind":"copy","sourceId":"hall-service-note"}
+      ]
+    },
+    {
+      "id": "captioning-room-assignment",
+      "version": "program-r3",
+      "observations": [
+        {"id":"captioning-dispatch","version":"program-r3","status":"active","kind":"firsthand","originId":"production-brief-D13"},
+        {"id":"visit-web","version":"program-r3","status":"active","kind":"copy","sourceId":"museum-desk"},
+        {"id":"untracked-invite","version":"program-r3","status":"active","kind":"copy","sourceId":"withdrawn-reader"},
+        {"id":"events-app","version":"program-r2","status":"unknown","kind":"firsthand","originId":"onsite-P18"},
+        {"id":"outreach-mail","version":"program-r3","status":"active","kind":"copy","sourceId":"school-news"},
+        {"id":"withdrawn-reader","version":"program-r3","status":"withdrawn","kind":"firsthand","originId":"rehearsal-S11"},
+        {"id":"catering-board","version":"program-r3","status":"active","kind":"unknown"},
+        {"id":"community-language","version":"program-r3","status":"active","kind":"copy","sourceId":"outreach-mail"},
+        {"id":"arts-digest","version":"program-r3","status":"active","kind":"copy","sourceId":"captioning-dispatch"},
+        {"id":"print-brochure","version":"program-r3","status":"active","kind":"copy","sourceId":"visit-web"},
+        {"id":"museum-desk","version":"program-r3","status":"active","kind":"firsthand","originId":"production-brief-D13"},
+        {"id":"access-bulletin","version":"program-r3","status":"active","kind":"copy","sourceId":"captioning-dispatch"},
+        {"id":"campaign-copy","version":"program-r3","status":"active","kind":"copy","sourceId":"catering-board"},
+        {"id":"parents-calendar","version":"program-r3","status":"active","kind":"copy","sourceId":"print-brochure"},
+        {"id":"library-calendar","version":"program-r3","status":"active","kind":"copy","sourceId":"access-bulletin"},
+        {"id":"school-news","version":"program-r3","status":"active","kind":"copy","sourceId":"captioning-dispatch"},
+        {"id":"overview","version":"program-r4","status":"active","kind":"copy","sourceId":"daily-outs"},
+        {"id":"sponsor-notice","version":"program-r3","status":"active","kind":"firsthand","originId":"production-brief-D13"},
+        {"id":"daily-outs","version":"program-r3","status":"active","kind":"copy","sourceId":"sponsor-notice"}
+      ]
+    },
+    {
+      "id": "studio-tour-capacity",
+      "version": "event-r4",
+      "observations": [
+        {"id":"field-log","version":"event-r3","status":"superseded","kind":"firsthand","originId":"capacity-L36"},
+        {"id":"facilities-attachment","version":"event-r4a","status":"active","kind":"firsthand","originId":"commissioning-N21"},
+        {"id":"tour-audio","version":"event-r4","status":"active","kind":"copy","sourceId":"capacity-count"},
+        {"id":"staff-wiki","version":"event-r5","status":"active","kind":"copy","sourceId":"facilities-attachment"},
+        {"id":"blog-review","version":"event-r4","status":"active","kind":"copy","sourceId":"guestbook-note"},
+        {"id":"calendar-syndicate","version":"event-r4","status":"active","kind":"copy","sourceId":"education-blog"},
+        {"id":"visitor-center","version":"event-r4","status":"active","kind":"copy","sourceId":"support-faq"},
+        {"id":"last-year-sign","version":"event-r4","status":"withdrawn","kind":"firsthand","originId":"capacity-T18"},
+        {"id":"historic-memo","version":"event-r4","status":"active","kind":"copy","sourceId":"field-log"},
+        {"id":"guestbook-note","version":"event-r4","status":"active","kind":"unknown"},
+        {"id":"queued-approval","version":null,"status":"unknown","kind":"firsthand","originId":"projected-B09"},
+        {"id":"sponsor-brief","version":"event-r4","status":"active","kind":"copy","sourceId":"museum-desk"},
+        {"id":"capacity-count","version":null,"status":"active","kind":"firsthand","originId":"counter-U01"},
+        {"id":"education-blog","version":"event-r4","status":"active","kind":"copy","sourceId":"press-template"},
+        {"id":"teaching-packet","version":"event-r4","status":"active","kind":"copy","sourceId":"sponsor-brief"},
+        {"id":"municipal-upload","version":"event-r4","status":"active","kind":"copy","sourceId":"queued-approval"},
+        {"id":"copied-packet","version":null,"status":"withdrawn","kind":"copy","sourceId":"teaching-packet"},
+        {"id":"support-faq","version":"event-r4","status":"active","kind":"copy","sourceId":"support-faq"},
+        {"id":"web-merchant","version":"event-r4","status":"active","kind":"copy","sourceId":"education-blog"},
+        {"id":"press-template","version":"event-r4","status":"active","kind":"copy","sourceId":"web-merchant"}
+      ]
+    },
+    {
+      "id": "poster-exhibit-closing-date",
+      "version": "edition-5",
+      "observations": [
+        {"id":"discarded-snapshot","version":"edition-5","status":"withdrawn","kind":"firsthand","originId":"memo-J11"},
+        {"id":"brochure-bot","version":"edition-5","status":"active","kind":"unknown"},
+        {"id":"superseded-route","version":"edition-5","status":"superseded","kind":"copy","sourceId":"sponsor-update"},
+        {"id":"street-photo","version":"edition-5","status":"active","kind":"firsthand","originId":"notice-board-K4"},
+        {"id":"personal-calendar","version":null,"status":"active","kind":"copy","sourceId":"distribution-sheet"},
+        {"id":"distribution-sheet","version":"edition-5","status":"active","kind":"firsthand","originId":"contract-E2"},
+        {"id":"historical-profile","version":"edition-3","status":"superseded","kind":"firsthand","originId":"announcement-2018"},
+        {"id":"front-desk-reminder","version":"edition-5","status":"active","kind":"copy","sourceId":"venue-log"},
+        {"id":"summer-roundup","version":"edition-4","status":"active","kind":"firsthand","originId":"newsletter-C19"},
+        {"id":"library-borrowing","version":"edition-5","status":"active","kind":"firsthand","originId":"contract-E2"},
+        {"id":"tourism-embed","version":"edition-5","status":"active","kind":"copy","sourceId":"edition-correction"},
+        {"id":"midnight-post","version":"edition-5","status":"unknown","kind":"firsthand","originId":"board-approval-S55"},
+        {"id":"sponsor-update","version":"edition-5","status":"active","kind":"copy","sourceId":"front-desk-reminder"},
+        {"id":"venue-log","version":"edition-5","status":"active","kind":"firsthand","originId":"closing-schedule-U22"},
+        {"id":"town-program","version":"edition-5","status":"active","kind":"copy","sourceId":"library-borrowing"},
+        {"id":"photo-caption","version":"edition-5","status":"active","kind":"copy","sourceId":"street-photo"},
+        {"id":"local-wiki","version":"edition-5","status":"active","kind":"copy","sourceId":"brochure-bot"}
+      ]
+    },
+    {
+      "id": "gallery-shuttle-stop",
+      "version": "transport-r4",
+      "observations": [
+        {"id":"late-bus-note","version":"transport-r4","status":"active","kind":"copy","sourceId":"staging-call"},
+        {"id":"printed-tour","version":"transport-r4","status":"withdrawn","kind":"copy","sourceId":"regional-route-card"},
+        {"id":"screen-reader-card","version":"transport-r4","status":"active","kind":"copy","sourceId":"late-bus-note"},
+        {"id":"staging-call","version":"transport-r4","status":"active","kind":"firsthand","originId":"transit-sheet-T41"},
+        {"id":"historic-gallery-forum","version":"transport-r4","status":"active","kind":"unknown"},
+        {"id":"regional-route-card","version":"transport-r4","status":"active","kind":"firsthand","originId":"transit-sheet-T41"},
+        {"id":"volunteer-text","version":"transport-r4","status":"active","kind":"firsthand","originId":"transit-sheet-T41"},
+        {"id":"old-digital-map","version":"transport-r3","status":"active","kind":"firsthand","originId":"city-gis-G18"},
+        {"id":"next-week-qr","version":"transport-r5","status":"active","kind":"copy","sourceId":"late-bus-note"},
+        {"id":"travel-column","version":"transport-r4","status":"active","kind":"copy","sourceId":"public-sheet"},
+        {"id":"pickup-blog","version":"transport-r4","status":"active","kind":"copy","sourceId":"old-routes-archive"},
+        {"id":"maps-mirror","version":"transport-r4","status":"active","kind":"copy","sourceId":"travel-column"},
+        {"id":"unset-app","version":null,"status":"active","kind":"copy","sourceId":"screen-reader-card"},
+        {"id":"public-sheet","version":"transport-r4","status":"active","kind":"firsthand","originId":"transit-sheet-T41"},
+        {"id":"flash-alert","version":"transport-r4","status":"active","kind":"copy","sourceId":"next-week-qr"},
+        {"id":"unlocated-staff","version":"transport-r4","status":"unknown","kind":"firsthand","originId":"independent-field-log-E66"},
+        {"id":"edition-snapshot","version":"transport-r2","status":"superseded","kind":"firsthand","originId":"travel-plan-X11"},
+        {"id":"preseason-plan","version":"transport-r4","status":"superseded","kind":"firsthand","originId":"GPS-log-F4"},
+        {"id":"hotel-info-sheet","version":"transport-r4","status":"active","kind":"copy","sourceId":"volunteer-text"}
+      ]
+    }
+  ]
+}

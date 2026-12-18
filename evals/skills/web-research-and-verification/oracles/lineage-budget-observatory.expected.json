@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "dome-matinee-time",
+      "version": "program-r5",
+      "classification": "multiple-active-origins",
+      "counts": {"firsthand":3,"copy":2,"inactive":1,"inapplicable":1,"unresolved":3,"independentOrigins":2},
+      "originIds": ["clock-photo-M7","roster-p14"],
+      "observations": [
+        {"id":"volunteer-rota","classification":"inactive","reason":"superseded"},
+        {"id":"east-ticket","classification":"copy","sourceId":"dispatcher","originId":"roster-p14"},
+        {"id":"arrival-photo","classification":"firsthand","originId":"clock-photo-M7"},
+        {"id":"newsletter","classification":"copy","sourceId":"east-ticket","originId":"roster-p14"},
+        {"id":"third-party","classification":"unresolved","sourceId":"volunteer-rota","reason":"ineligible-source"},
+        {"id":"dispatcher","classification":"firsthand","originId":"roster-p14"},
+        {"id":"calendar","classification":"unresolved","sourceId":"dispatcher","reason":"version-unknown"},
+        {"id":"campus-roundup","classification":"unresolved","sourceId":"missing-annex","reason":"missing-source"},
+        {"id":"amateur-society","classification":"firsthand","originId":"clock-photo-M7"},
+        {"id":"ticket-kiosk","classification":"inapplicable","sourceId":"dispatcher","reason":"version-mismatch"}
+      ]
+    },
+    {
+      "id": "observation-log-print-setting",
+      "version": "program-r5",
+      "classification": "one-active-origin",
+      "counts": {"firsthand":2,"copy":2,"inactive":1,"inapplicable":1,"unresolved":4,"independentOrigins":1},
+      "originIds": ["form-sheet-R1"],
+      "observations": [
+        {"id":"front-log","classification":"firsthand","originId":"form-sheet-R1"},
+        {"id":"observation-forum","classification":"unresolved","sourceId":"blogpost","reason":"cycle"},
+        {"id":"alt-manual","classification":"copy","sourceId":"front-log","originId":"form-sheet-R1"},
+        {"id":"archived-ui","classification":"inapplicable","reason":"version-mismatch"},
+        {"id":"museum-link","classification":"copy","sourceId":"alt-manual","originId":"form-sheet-R1"},
+        {"id":"signup-form","classification":"unresolved","reason":"status-unknown"},
+        {"id":"poster-reproduction","classification":"firsthand","originId":"form-sheet-R1"},
+        {"id":"blogpost","classification":"unresolved","sourceId":"observation-forum","reason":"cycle"},
+        {"id":"unverified-mask","classification":"unresolved","reason":"status-unknown"},
+        {"id":"archived-handoff","classification":"inactive","sourceId":"alt-manual","reason":"withdrawn"}
+      ]
+    }
+  ]
+}

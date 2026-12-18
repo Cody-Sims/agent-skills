@@ -1,0 +1,69 @@
+{
+  "dossier": "regional-delivery",
+  "groups": [
+    {
+      "topic": "manifest-parity",
+      "artifact": "new-skill",
+      "requests": [
+        ["intake", ["orchard", "orchard", "orchard", "orchard", "orchard", "orchard"], 2],
+        ["mirror", ["orchard", "orchard", "orchard", "orchard"]],
+        ["batch", ["ridgeline", "ridgeline", null, "ridgeline"]],
+        ["archive", ["bay", "orchard", "bay", "orchard"]],
+        ["ledger", [null, null, null]],
+        [null, ["bay", null, "orchard"]]
+      ],
+      "corroboration": [
+        ["archive", ["bay", "bay"], 1],
+        ["followup", ["bay", null, "bay"]],
+        ["batch", ["orchard"]],
+        [null, [null, "orchard"]]
+      ]
+    },
+    {
+      "topic": "manifest-parity",
+      "artifact": "skill-extension",
+      "requests": [
+        ["intake", ["orchard", "orchard", "orchard"], 1],
+        ["mirror", ["orchard", null]],
+        ["ledger", [null, null]],
+        [null, ["orchard"]]
+      ],
+      "corroboration": [
+        ["intake", ["bay", "ridgeline"]],
+        ["review", ["bay", "bay", "bay"]]
+      ]
+    },
+    {
+      "topic": "retention-audit",
+      "artifact": "new-skill",
+      "requests": [
+        ["intake", ["ridgeline", "ridgeline", "ridgeline", "ridgeline"], 1],
+        ["alternate", ["ridgeline", null, "ridgeline"]],
+        ["archive", ["bay", "ridgeline"]],
+        ["unscoped", [null, null, null]],
+        [null, ["ridgeline", "shore", null]]
+      ],
+      "corroboration": [
+        ["old", ["shore", "shore", "shore"], 1],
+        ["archive", ["junction"]],
+        ["test", ["junction", "junction"]],
+        [null, [null, null]]
+      ]
+    },
+    {
+      "topic": "template-rollout",
+      "artifact": "workflow-pack",
+      "requests": [
+        ["gateway", ["bay", "bay", "bay", "bay"], 2],
+        ["second", ["shore", "shore", "shore"]],
+        [null, ["bay", "shore", "shore", null]]
+      ],
+      "corroboration": [
+        ["third", ["orchard", "orchard", "orchard"]],
+        ["fourth", ["bay", "bay"], 1],
+        ["second", [null, "bay"]],
+        [null, [null]]
+      ]
+    }
+  ]
+}

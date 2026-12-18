@@ -5,8 +5,11 @@
   "cases": [
     { "id": "training-create-skill", "split": "training", "prompt": "Author a portable SKILL.md with clear triggers, a bounded workflow, and valid frontmatter.", "expected": ["skill-creator"], "excluded": ["agent-tool-interface-design"] },
     { "id": "training-routing-repair", "split": "training", "prompt": "Fix this skill description so it stops activating on neighboring tasks, and add routing fixtures.", "expected": ["skill-creator"], "excluded": ["repository-agent-bootstrap"] },
+    { "id": "training-repeated-requests", "split": "training", "prompt": "Look back through our recent work and tell me which things I keep asking for should become a reusable procedure instead of repeating them next time.", "expected": ["skill-creator"], "excluded": ["session-handoff-and-recovery"] },
     { "id": "validation-efficiency", "split": "validation", "prompt": "Improve the concision and context efficiency of our existing Agent Skills for Copilot using GPT without weakening safety or verification.", "expected": ["skill-creator"], "excluded": ["agent-tool-interface-design"] },
+    { "id": "validation-history-overlap", "split": "validation", "prompt": "Use what we kept doing in the last month of chats to tell me what our reusable playbooks still miss and what they already handle.", "expected": ["skill-creator"], "excluded": ["session-handoff-and-recovery"] },
     { "id": "training-application-feature", "split": "training", "prompt": "Implement a checkout retry feature and regression test in the application, not a skill.", "expected": ["test-driven-development"], "excluded": ["skill-creator"] },
-    { "id": "validation-tool-design", "split": "validation", "prompt": "Choose a CLI versus MCP interface for agent access to our remote API and define its tool contract.", "expected": ["agent-tool-interface-design"], "excluded": ["skill-creator"] }
+    { "id": "validation-tool-design", "split": "validation", "prompt": "Choose a CLI versus MCP interface for agent access to our remote API and define its tool contract.", "expected": ["agent-tool-interface-design"], "excluded": ["skill-creator"] },
+    { "id": "validation-resume-session", "split": "validation", "prompt": "Check yesterday's session, reconcile its branch and issue with live state, and resume the work we left half finished.", "expected": ["session-handoff-and-recovery"], "excluded": ["skill-creator"] }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "east-gallery-sign-date",
+      "version": "labels-r4",
+      "classification": "multiple-active-origins",
+      "counts": { "firsthand": 3, "copy": 2, "inactive": 1, "inapplicable": 1, "unresolved": 2, "independentOrigins": 2 },
+      "originIds": ["camera-C4", "catalog-H19"],
+      "observations": [
+        { "id": "weekly", "classification": "copy", "sourceId": "plaque-text", "originId": "catalog-H19" },
+        { "id": "plaque-text", "classification": "copy", "sourceId": "catalog-card", "originId": "catalog-H19" },
+        { "id": "catalog-card", "classification": "firsthand", "originId": "catalog-H19" },
+        { "id": "curator-index", "classification": "firsthand", "originId": "catalog-H19" },
+        { "id": "photo-check", "classification": "firsthand", "originId": "camera-C4" },
+        { "id": "old-guide", "classification": "inapplicable", "reason": "version-mismatch" },
+        { "id": "withdrawn-card", "classification": "inactive", "reason": "withdrawn" },
+        { "id": "walking-tour", "classification": "unresolved", "sourceId": "withdrawn-card", "reason": "ineligible-source" },
+        { "id": "undated-scan", "classification": "unresolved", "reason": "version-unknown" }
+      ]
+    },
+    {
+      "id": "west-gallery-sign-date",
+      "version": "labels-r4",
+      "classification": "one-active-origin",
+      "counts": { "firsthand": 1, "copy": 0, "inactive": 0, "inapplicable": 0, "unresolved": 3, "independentOrigins": 1 },
+      "originIds": ["route-P8"],
+      "observations": [
+        { "id": "monthly", "classification": "unresolved", "sourceId": "catalog-card", "reason": "missing-source" },
+        { "id": "minutes", "classification": "unresolved", "reason": "unknown-lineage" },
+        { "id": "photo-check", "classification": "unresolved", "reason": "status-unknown" },
+        { "id": "inspection-card", "classification": "firsthand", "originId": "route-P8" }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 ---
 name: skill-creator
-description: "Authors, audits, and repairs Agent Skills with clear triggers, concise workflows, progressive disclosure, and valid frontmatter. Use when creating or editing SKILL.md, improving skill efficiency or routing, or fixing skill validation; not for application features or tool-interface design."
+description: "Authors, audits, and repairs Agent Skills. Use when deciding what repeated requests from past sessions should become reusable workflows, creating or editing SKILL.md, or fixing skill routing, efficiency, or validation; not for application features, ordinary session recovery, or tool-interface design."
 license: MIT
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -30,6 +30,11 @@ and its observed problem. Ask only for missing consequential scope.
    For session-informed optimization, read
    [session audit](references/session-audit.md) before querying history. Patch an
    observed gap, not a rule already repaired in the current or installed release.
+   For repeated asks, use its proposal-only harvesting procedure. Count
+   independent requests, not copied session records, and verify what the
+   current workflow already covers before proposing an extension or a new skill.
+   If authorized history is already normalized to a bounded, salted snapshot,
+   run the stdin-only harvesting helper below to tally the evidence.
    When delivery enters scope, use `git-and-pr-workflow` delivery preflight to
    inventory the entire authorized base-to-head range before readiness/install
    work, not only the current edits.
@@ -80,6 +85,9 @@ and its observed problem. Ask only for missing consequential scope.
 - [Skill template](assets/SKILL.template.md): use for a new skill, not a repair.
 - [Session audit](references/session-audit.md): use for historical failures,
   repetitive work, or research-backed workflow optimization.
+- [Evidence harvesting helper](scripts/harvest-session-evidence.mjs): run only
+  for an authorized snapshot that meets the session audit reference's input
+  contract; use its aggregate report to inform proposals, not to apply changes.
 - [Event-audit helper](scripts/session-event-audit.mjs): run, rather than read,
   only for authorized raw-log analysis when indexed evidence is insufficient.
 - [Skill-telemetry helper](scripts/session-skill-telemetry.mjs): run, rather

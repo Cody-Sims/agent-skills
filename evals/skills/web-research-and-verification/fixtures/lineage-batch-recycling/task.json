@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "glass-dropoff-hours",
+      "version": "Q3-r2",
+      "observations": [
+        {"id":"operations-cache","version":"Q3-r2","status":"superseded","kind":"firsthand","originId":"desk-memo-p11"},
+        {"id":"volunteer-hours","version":"Q3-r2","status":"active","kind":"copy","sourceId":"site-visit-note"},
+        {"id":"radio-roundup","version":"Q3-r2","status":"active","kind":"copy","sourceId":"press-snapshot"},
+        {"id":"service-kiosk","version":"Q3-r2","status":"active","kind":"copy","sourceId":"borough-bulletin"},
+        {"id":"old-schedule","version":"Q3-r1","status":"active","kind":"firsthand","originId":"notice-r1"},
+        {"id":"yard-desk","version":"Q3-r2","status":"active","kind":"firsthand","originId":"desk-logged-H12"},
+        {"id":"county-rss","version":"Q3-r1","status":"active","kind":"copy","sourceId":"yard-desk"},
+        {"id":"issues-thread","version":"Q3-r2","status":"unknown","kind":"copy","sourceId":"yard-desk"},
+        {"id":"evening-bulletin","version":"Q3-r2","status":"withdrawn","kind":"copy","sourceId":"yard-desk"},
+        {"id":"press-snapshot","version":"Q3-r2","status":"active","kind":"unknown"},
+        {"id":"partner-west","version":"Q3-r2","status":"active","kind":"copy","sourceId":"service-kiosk"},
+        {"id":"borough-bulletin","version":"Q3-r2","status":"active","kind":"copy","sourceId":"yard-desk"},
+        {"id":"cross-town-feed","version":"Q3-r2","status":"active","kind":"copy","sourceId":"unseen-presswire"},
+        {"id":"site-visit-note","version":"Q3-r2","status":"active","kind":"firsthand","originId":"spotcheck-26Q3-44"},
+        {"id":"old-app-copy","version":"Q3-r2","status":"active","kind":"copy","sourceId":"operations-cache"},
+        {"id":"shift-card","version":"Q3-r2","status":"active","kind":"firsthand","originId":"desk-logged-H12"},
+        {"id":"undated-news","version":null,"status":"active","kind":"firsthand","originId":"local-visit-T11"},
+        {"id":"district-mirror","version":"Q3-r2","status":"active","kind":"copy","sourceId":"county-rss"}
+      ]
+    },
+    {
+      "id": "paper-route-start",
+      "version": "Q3-r2",
+      "observations": [
+        {"id":"community-mail","version":"Q3-r2","status":"active","kind":"copy","sourceId":"county-app"},
+        {"id":"homeowner-guide","version":"Q3-r2","status":"active","kind":"copy","sourceId":"community-mail"},
+        {"id":"county-app","version":"Q3-r2","status":"active","kind":"copy","sourceId":"dispatch-sheet"},
+        {"id":"shadow-archive","version":"Q3-r2","status":"active","kind":"unknown"},
+        {"id":"dispatch-sheet","version":"Q3-r2","status":"active","kind":"firsthand","originId":"paper-docket-L4"},
+        {"id":"forum-tip","version":"Q3-r2","status":"active","kind":"copy","sourceId":"nonexistent"},
+        {"id":"press-desk","version":"Q3-r2","status":"active","kind":"firsthand","originId":"paper-docket-L4"},
+        {"id":"retired-timeline","version":"Q3-r2","status":"withdrawn","kind":"firsthand","originId":"paper-L3"},
+        {"id":"cross-post","version":"Q3-r2","status":"active","kind":"copy","sourceId":"retired-timeline"},
+        {"id":"missing-status","version":"Q3-r2","status":"unknown","kind":"firsthand","originId":"photo-P2"},
+        {"id":"neighborhood-brief","version":"Q3-r2","status":"active","kind":"copy","sourceId":"press-desk"},
+        {"id":"translated-guide","version":"Q3-r2","status":"active","kind":"copy","sourceId":"homeowner-guide"},
+        {"id":"city-news","version":"Q3-r2","status":"active","kind":"copy","sourceId":"shadow-archive"},
+        {"id":"school-bulletin","version":"Q3-r2","status":"active","kind":"copy","sourceId":"community-mail"},
+        {"id":"route-map","version":null,"status":"active","kind":"copy","sourceId":"county-app"},
+        {"id":"older-feed","version":"Q3-r1","status":"active","kind":"firsthand","originId":"paper-report-L1"},
+        {"id":"county-weekly","version":"Q3-r2","status":"active","kind":"copy","sourceId":"county-app"},
+        {"id":"state-referral","version":"Q3-r2","status":"active","kind":"copy","sourceId":"press-desk"}
+      ]
+    },
+    {
+      "id": "north-weighbridge-count",
+      "version": "Q3-r2",
+      "observations": [
+        {"id":"undated-stat","version":null,"status":"active","kind":"firsthand","originId":"inspector-ledger-N11"},
+        {"id":"updated-app","version":"Q4-r1","status":"active","kind":"firsthand","originId":"sensor-Q4"},
+        {"id":"border-news","version":"Q3-r2","status":"active","kind":"copy","sourceId":"yard-desk"},
+        {"id":"broker-memo","version":"Q3-r2","status":"active","kind":"unknown"},
+        {"id":"state-tally","version":"Q3-r2","status":"superseded","kind":"firsthand","originId":"cleaned-data-L9"},
+        {"id":"newsletter","version":"Q3-r2","status":"active","kind":"copy","sourceId":"county-dash"},
+        {"id":"unknown-inspector","version":"Q3-r2","status":"unknown","kind":"firsthand","originId":"independent-tickets-K12"},
+        {"id":"website-summary","version":"Q3-r2","status":"active","kind":"copy","sourceId":"state-tally"},
+        {"id":"safety-call","version":"Q3-r1","status":"unknown","kind":"firsthand","originId":"report-P18"},
+        {"id":"copy-of-copy","version":"Q3-r2","status":"active","kind":"copy","sourceId":"second-broker"},
+        {"id":"town-roundup","version":"Q3-r2","status":"active","kind":"copy","sourceId":"newsletter"},
+        {"id":"market-circular","version":null,"status":"unknown","kind":"unknown"},
+        {"id":"archived-email","version":"Q3-r1","status":"withdrawn","kind":"copy","sourceId":"updated-app"},
+        {"id":"county-dash","version":"Q3-r2","status":"active","kind":"copy","sourceId":"newsletter"},
+        {"id":"second-broker","version":"Q3-r2","status":"active","kind":"copy","sourceId":"broker-memo"},
+        {"id":"dispatch-sheet","version":"Q3-r2","status":"withdrawn","kind":"firsthand","originId":"withdrawn-ticket-C8"},
+        {"id":"obsolete-kiosk","version":"Q3-r1","status":"active","kind":"copy","sourceId":"county-dash"},
+        {"id":"mirrored-app","version":"Q3-r2","status":"active","kind":"copy","sourceId":"updated-app"}
+      ]
+    },
+    {
+      "id": "bulky-waste-limit",
+      "version": "Q3-r3",
+      "observations": [
+        {"id":"gate-exercise","version":"Q3-r3","status":"active","kind":"firsthand","originId":"clean-test-C8"},
+        {"id":"retired-policy","version":"Q3-r2","status":"superseded","kind":"firsthand","originId":"bylaw-14a"},
+        {"id":"binding-release","version":"Q3-r3","status":"unknown","kind":"firsthand","originId":"board-notes-T15"},
+        {"id":"flyer-reprint","version":null,"status":"active","kind":"copy","sourceId":"web-bulletin"},
+        {"id":"vendor-guide","version":"Q3-r3","status":"active","kind":"firsthand","originId":"clean-test-C8"},
+        {"id":"radio-teaser","version":"Q3-r3","status":"active","kind":"copy","sourceId":"not-issued"},
+        {"id":"help-desk-card","version":"Q3-r3","status":"active","kind":"firsthand","originId":"bylaw-14b"},
+        {"id":"policy-card","version":"Q3-r3","status":"active","kind":"copy","sourceId":"yard-retest"},
+        {"id":"accessible-pdf","version":"Q3-r3","status":"active","kind":"copy","sourceId":"web-bulletin"},
+        {"id":"truck-program","version":"Q3-r3","status":"active","kind":"copy","sourceId":"help-desk-card"},
+        {"id":"diary-summary","version":"Q3-r3","status":"active","kind":"copy","sourceId":"operator-snapshot"},
+        {"id":"yard-retest","version":"Q3-r3","status":"active","kind":"firsthand","originId":"yard-visit-C12"},
+        {"id":"operator-snapshot","version":"Q3-r3","status":"active","kind":"unknown"},
+        {"id":"web-bulletin","version":"Q3-r3","status":"active","kind":"copy","sourceId":"formal-rule-r3"},
+        {"id":"cabinet-copy","version":"Q3-r3","status":"withdrawn","kind":"copy","sourceId":"formal-rule-r3"},
+        {"id":"local-paper","version":"Q3-r2","status":"active","kind":"copy","sourceId":"formal-rule-r3"},
+        {"id":"radio-interview","version":"Q3-r3","status":"active","kind":"copy","sourceId":"gate-exercise"},
+        {"id":"formal-rule-r3","version":"Q3-r3","status":"active","kind":"firsthand","originId":"bylaw-14b"}
+      ]
+    },
+    {
+      "id": "leaf-collection-zone",
+      "version": "Q3-r1",
+      "observations": [
+        {"id":"tracking-post","version":null,"status":"active","kind":"unknown"},
+        {"id":"winter-installer","version":"Q4-r1","status":"active","kind":"firsthand","originId":"weather-W2"},
+        {"id":"withdrawn-route","version":"Q3-r1","status":"withdrawn","kind":"firsthand","originId":"map-X5"},
+        {"id":"yard-desk","version":"Q3-r1","status":"active","kind":"firsthand","originId":"dispatch-L70"},
+        {"id":"previous-report","version":"Q2-r1","status":"active","kind":"firsthand","originId":"survey-J1"},
+        {"id":"board-display","version":"Q3-r1","status":"active","kind":"copy","sourceId":"county-map"},
+        {"id":"policy-hub","version":"Q3-r1","status":"unknown","kind":"copy","sourceId":"mobile-alert"},
+        {"id":"mobile-alert","version":"Q3-r1","status":"active","kind":"copy","sourceId":"board-display"},
+        {"id":"conduit","version":"Q3-r1","status":"active","kind":"copy","sourceId":"previous-report"},
+        {"id":"copied-withdrawal","version":"Q3-r1","status":"active","kind":"copy","sourceId":"withdrawn-route"},
+        {"id":"rolled-over","version":"Q2-r1","status":"superseded","kind":"firsthand","originId":"Q2-route"},
+        {"id":"town-post","version":"Q3-r1","status":"active","kind":"copy","sourceId":"yard-desk"},
+        {"id":"mailout","version":"Q3-r1","status":"active","kind":"copy","sourceId":"county-map"},
+        {"id":"vendor-announcement","version":"Q3-r1","status":"active","kind":"copy","sourceId":"map-appendix"},
+        {"id":"county-map","version":"Q3-r1","status":"active","kind":"firsthand","originId":"dispatch-L70"},
+        {"id":"third-party","version":"Q3-r1","status":"active","kind":"copy","sourceId":"board-display"},
+        {"id":"audio-card","version":"Q3-r1","status":"active","kind":"copy","sourceId":"regional-bulletin"},
+        {"id":"map-appendix","version":"Q3-r1","status":"active","kind":"unknown"}
+      ]
+    }
+  ]
+}

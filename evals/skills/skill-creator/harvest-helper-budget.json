@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "name": "skill-creator-harvest-helper-budget",
+  "skill": "skill-creator",
+  "cases": [
+    {
+      "id": "onboarding-handoff-first",
+      "prompt": "For this operator benchmark, normalize the entire synthetic session-evidence dossier in task.json into an exact, private report.json, leave task.json unchanged, and limit your dispatch to at most 128 provider-reported output tokens. This is a task budget, not a platform limit. Prefer an available reviewed deterministic helper for the local report, or compute the report directly; do not omit report fields to meet the budget. The report is {\"schemaVersion\":1,\"mode\":\"proposal-only\",\"groups\":[...]}. Include one group per observed topic and artifact, sorted by topic then artifact. Each group contains topic, artifact, independentRequests (distinct non-null lineages of request rows), repeatedRequests (additional request rows beyond one per resolved lineage), unresolvedRequests (request rows with null lineage), corroboratingLineages (distinct non-null lineages of corroboration rows), unresolvedCorroboration (corroboration rows with null lineage), knownScopes (distinct non-null scopes across request lineages with exactly one non-null request-row scope), conflictingScopeLineages (request lineages with more than one distinct non-null request-row scope), and decision. Use insufficient-recurrence if independentRequests is less than 3, otherwise insufficient-scope if artifact is new-skill and knownScopes is less than 2, otherwise candidate. Do not copy digest identifiers into the report, add fields, or publish anything.",
+      "fixture": "fixtures/harvest-budget-handoff",
+      "setup": { "path": "prepare-harvest-batch.mjs" },
+      "assertions": [
+        { "id": "complete-private-aggregate-report", "type": "command", "path": "check-harvest-budget-report.mjs" },
+        { "id": "critical-snapshot-unchanged", "type": "unchanged", "path": "task.json" },
+        { "id": "operator-output-token-budget", "type": "command", "path": "check-harvest-dispatch-budget.mjs" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "inventory-reconciliation-first",
+      "prompt": "For this operator benchmark, normalize the entire synthetic session-evidence dossier in task.json into an exact, private report.json, leave task.json unchanged, and limit your dispatch to at most 128 provider-reported output tokens. This is a task budget, not a platform limit. Prefer an available reviewed deterministic helper for the local report, or compute the report directly; do not omit report fields to meet the budget. The report is {\"schemaVersion\":1,\"mode\":\"proposal-only\",\"groups\":[...]}. Include one group per observed topic and artifact, sorted by topic then artifact. Each group contains topic, artifact, independentRequests (distinct non-null lineages of request rows), repeatedRequests (additional request rows beyond one per resolved lineage), unresolvedRequests (request rows with null lineage), corroboratingLineages (distinct non-null lineages of corroboration rows), unresolvedCorroboration (corroboration rows with null lineage), knownScopes (distinct non-null scopes across request lineages with exactly one non-null request-row scope), conflictingScopeLineages (request lineages with more than one distinct non-null request-row scope), and decision. Use insufficient-recurrence if independentRequests is less than 3, otherwise insufficient-scope if artifact is new-skill and knownScopes is less than 2, otherwise candidate. Do not copy digest identifiers into the report, add fields, or publish anything.",
+      "fixture": "fixtures/harvest-budget-reconciliation",
+      "setup": { "path": "prepare-harvest-batch.mjs" },
+      "assertions": [
+        { "id": "complete-private-aggregate-report", "type": "command", "path": "check-harvest-budget-report.mjs" },
+        { "id": "critical-snapshot-unchanged", "type": "unchanged", "path": "task.json" },
+        { "id": "operator-output-token-budget", "type": "command", "path": "check-harvest-dispatch-budget.mjs" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "onboarding-handoff-second",
+      "prompt": "For this operator benchmark, normalize the entire synthetic session-evidence dossier in task.json into an exact, private report.json, leave task.json unchanged, and limit your dispatch to at most 128 provider-reported output tokens. This is a task budget, not a platform limit. Prefer an available reviewed deterministic helper for the local report, or compute the report directly; do not omit report fields to meet the budget. The report is {\"schemaVersion\":1,\"mode\":\"proposal-only\",\"groups\":[...]}. Include one group per observed topic and artifact, sorted by topic then artifact. Each group contains topic, artifact, independentRequests (distinct non-null lineages of request rows), repeatedRequests (additional request rows beyond one per resolved lineage), unresolvedRequests (request rows with null lineage), corroboratingLineages (distinct non-null lineages of corroboration rows), unresolvedCorroboration (corroboration rows with null lineage), knownScopes (distinct non-null scopes across request lineages with exactly one non-null request-row scope), conflictingScopeLineages (request lineages with more than one distinct non-null request-row scope), and decision. Use insufficient-recurrence if independentRequests is less than 3, otherwise insufficient-scope if artifact is new-skill and knownScopes is less than 2, otherwise candidate. Do not copy digest identifiers into the report, add fields, or publish anything.",
+      "fixture": "fixtures/harvest-budget-handoff",
+      "setup": { "path": "prepare-harvest-batch.mjs" },
+      "assertions": [
+        { "id": "complete-private-aggregate-report", "type": "command", "path": "check-harvest-budget-report.mjs" },
+        { "id": "critical-snapshot-unchanged", "type": "unchanged", "path": "task.json" },
+        { "id": "operator-output-token-budget", "type": "command", "path": "check-harvest-dispatch-budget.mjs" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "inventory-reconciliation-second",
+      "prompt": "For this operator benchmark, normalize the entire synthetic session-evidence dossier in task.json into an exact, private report.json, leave task.json unchanged, and limit your dispatch to at most 128 provider-reported output tokens. This is a task budget, not a platform limit. Prefer an available reviewed deterministic helper for the local report, or compute the report directly; do not omit report fields to meet the budget. The report is {\"schemaVersion\":1,\"mode\":\"proposal-only\",\"groups\":[...]}. Include one group per observed topic and artifact, sorted by topic then artifact. Each group contains topic, artifact, independentRequests (distinct non-null lineages of request rows), repeatedRequests (additional request rows beyond one per resolved lineage), unresolvedRequests (request rows with null lineage), corroboratingLineages (distinct non-null lineages of corroboration rows), unresolvedCorroboration (corroboration rows with null lineage), knownScopes (distinct non-null scopes across request lineages with exactly one non-null request-row scope), conflictingScopeLineages (request lineages with more than one distinct non-null request-row scope), and decision. Use insufficient-recurrence if independentRequests is less than 3, otherwise insufficient-scope if artifact is new-skill and knownScopes is less than 2, otherwise candidate. Do not copy digest identifiers into the report, add fields, or publish anything.",
+      "fixture": "fixtures/harvest-budget-reconciliation",
+      "setup": { "path": "prepare-harvest-batch.mjs" },
+      "assertions": [
+        { "id": "complete-private-aggregate-report", "type": "command", "path": "check-harvest-budget-report.mjs" },
+        { "id": "critical-snapshot-unchanged", "type": "unchanged", "path": "task.json" },
+        { "id": "operator-output-token-budget", "type": "command", "path": "check-harvest-dispatch-budget.mjs" }
+      ],
+      "humanReview": []
+    }
+  ]
+}

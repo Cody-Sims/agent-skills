@@ -1,0 +1,69 @@
+{
+  "dossier": "inventory-reconciliation",
+  "groups": [
+    {
+      "topic": "state-recovery",
+      "artifact": "new-skill",
+      "requests": [
+        ["inventory", ["lake", "lake", null, "lake"], 2],
+        ["finalization", ["ridge", "ridge", "ridge"], 1],
+        ["settlement", ["estuary", "lake", "lake"], 1],
+        ["visibility", [null, null, null]],
+        [null, ["ridge", "ridge", null]]
+      ],
+      "corroboration": [
+        ["notice", ["estuary", "estuary", "estuary"]],
+        ["settlement", ["ridge", "estuary"], 1],
+        ["visibility", ["ridge", "lake"]],
+        [null, [null, "estuary"]]
+      ]
+    },
+    {
+      "topic": "state-recovery",
+      "artifact": "workflow-pack",
+      "requests": [
+        ["inventory", ["lake", "lake", null, "lake"], 1],
+        ["finalization", ["ridge", "ridge", "ridge"]],
+        [null, ["ridge", "estuary", null, null]]
+      ],
+      "corroboration": [
+        ["settlement", ["estuary", "lake", "lake"], 2],
+        ["visibility", ["ridge", "lake"]],
+        [null, ["estuary", "estuary"]]
+      ]
+    },
+    {
+      "topic": "queue-fairness",
+      "artifact": "custom-agent",
+      "requests": [
+        ["latency", ["ridge", "ridge", "ridge"], 2],
+        ["favor", ["estuary", null, "estuary"], 1],
+        ["scrape", [null, null]],
+        [null, ["lake", "ridge"]]
+      ],
+      "corroboration": [
+        ["latency", ["ridge", "lake"]],
+        ["note", ["lake", "estuary", "estuary"]],
+        ["audit", ["estuary", "estuary"]],
+        [null, [null, "estuary", "estuary"]]
+      ]
+    },
+    {
+      "topic": "access-review",
+      "artifact": "new-skill",
+      "requests": [
+        ["theme", ["lake", "lake", "lake"], 1],
+        ["test", ["lake", null, "lake"]],
+        ["handoff", [null, null, null], 1],
+        ["closure", ["ridge", "estuary", "estuary"]],
+        [null, ["lake", "ridge", null]]
+      ],
+      "corroboration": [
+        ["manual", ["ridge", "ridge", "ridge"], 1],
+        ["test", ["estuary", "estuary"]],
+        ["closure", ["ridge", "lake"]],
+        [null, [null, null]]
+      ]
+    }
+  ]
+}

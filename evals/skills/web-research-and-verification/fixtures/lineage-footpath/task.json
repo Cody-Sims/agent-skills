@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "deck-closure-window",
+      "version": "bulletin-7",
+      "observations": [
+        { "id": "weekly-a", "version": "bulletin-7", "status": "active", "kind": "copy", "sourceId": "weekly-b" },
+        { "id": "weekly-b", "version": "bulletin-7", "status": "active", "kind": "copy", "sourceId": "weekly-a" },
+        { "id": "regional-board", "version": "bulletin-7", "status": "active", "kind": "copy", "sourceId": "weekly-a" },
+        { "id": "old-sensor", "version": "bulletin-7", "status": "superseded", "kind": "firsthand", "originId": "sensor-H2" },
+        { "id": "old-feed", "version": "bulletin-6", "status": "active", "kind": "copy", "sourceId": "old-sensor" },
+        { "id": "schedule-repost", "version": "bulletin-7", "status": "active", "kind": "copy", "sourceId": "old-feed" },
+        { "id": "newspaper", "version": "bulletin-7", "status": "active", "kind": "unknown" }
+      ]
+    },
+    {
+      "id": "alternate-route-signs",
+      "version": "bulletin-7",
+      "observations": [
+        { "id": "route-card", "version": "bulletin-7", "status": "active", "kind": "firsthand", "originId": "walkthrough-P2" },
+        { "id": "current-bulletin", "version": "bulletin-7", "status": "active", "kind": "copy", "sourceId": "route-card" },
+        { "id": "junior-check", "version": "bulletin-7", "status": "unknown", "kind": "firsthand", "originId": "walkthrough-J3" },
+        { "id": "photolog", "version": "bulletin-7", "status": "active", "kind": "firsthand", "originId": "photo-L9" },
+        { "id": "county-draft", "version": "Bulletin-7", "status": "unknown", "kind": "firsthand", "originId": "county-N5" }
+      ]
+    }
+  ]
+}
