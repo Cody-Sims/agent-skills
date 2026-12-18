@@ -66,6 +66,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Update `skill-creator` (`1.4.2`) to tally verified request lineages from
+  bounded history snapshots without counting forks as independent evidence.
+  In a live comparison, both versions produced identical reports; the new
+  helper met the explicit dispatch budget in all four held-out pairs.
 - Codify twelve cross-layer reliability, state-integrity, external-limit, and
   ergonomics defect classes across four skills:
   - `code-review` (`1.5.0`): expand `SKILL.md` and

@@ -126,7 +126,7 @@ command surface.
 | `shadow-dream` | Generates evidence-linked future-state architecture options, tradeoffs, migration paths, rollback plans, and a proposal that remains subject to explicit human approval. |
 | `shadow-drift` | Checks a `.shadow` graph read-only for integrity, stale decisions, unresolved relations, missing evidence, stale derived output, and implementation drift. |
 | `shadow-observe` | Runs bounded, read-only repository analysis to produce evidence-linked candidate architecture observations without creating decisions or proposing future state. |
-| `skill-creator` | Creates, audits, and improves Agent Skills: intent capture, routing, progressive disclosure, frontmatter validation, and bounded session-informed optimization with private evidence and measured-benefit limits. |
+| `skill-creator` | Creates, audits, and improves Agent Skills, and identifies reusable workflows from repeated requests with proposal-only lineage and scope counts. |
 | `systematic-debugging` | Reproduces failures, captures exact error output, isolates the root cause, and fixes the cause rather than the symptom. |
 | `test-driven-development` | Drives implementation with the red-green-refactor cycle: a failing behavior test first, minimum code to pass, then refactor while green. |
 | `ui-prototype-exploration` | Explores 3-5 structurally distinct interactive HTML UI prototypes with a side-by-side switcher before coding, hybridizes selected directions with scratch cleanup, and enforces production visual parity via `browser-ui-verification`. |

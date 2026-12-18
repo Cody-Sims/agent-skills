@@ -1,0 +1,25 @@
+{
+  "groups": {
+    "manifest-migration": {
+      "new-skill": [
+        [1, 31, 101, "request"], [2, 31, 102, "request"], [3, 32, 103, "request"],
+        [4, 32, 104, "request"], [5, 33, 105, "request"], [6, 34, 105, "request"],
+        [7, 35, 106, "corroboration"], [8, 35, 107, "corroboration"], [9, 31, 109, "corroboration"],
+        [10, null, 106, "request"], [11, null, null, "corroboration"]
+      ]
+    },
+    "routing-audit": {
+      "new-skill": [
+        [12, 41, 108, "request"], [13, 41, 108, "request"], [12, 41, 108, "request"],
+        [14, 42, 109, "request"], [15, 43, 109, "request"], [16, 44, 110, "request"],
+        [17, 41, 111, "corroboration"], [18, 45, 111, "corroboration"], [19, null, null, "corroboration"]
+      ]
+    },
+    "archive-sanity": {
+      "repo-guidance": [
+        [21, 51, 108, "request"], [22, 52, 108, "request"], [23, 51, 108, "request"],
+        [24, 53, 109, "corroboration"], [25, null, 109, "request"], [26, null, 109, "corroboration"]
+      ]
+    }
+  }
+}

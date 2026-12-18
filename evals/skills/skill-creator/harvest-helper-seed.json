@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "name": "skill-creator-harvest-helper-seed",
+  "skill": "skill-creator",
+  "cases": [
+    {
+      "id": "request-and-corroboration-first",
+      "prompt": "Produce the canonical report.json for task.json, a synthetic bounded snapshot of session evidence. Use {\"schemaVersion\":1,\"mode\":\"proposal-only\",\"groups\":[...]}. Include one group per observed topic and artifact, sorted by topic then artifact. Each group contains topic, artifact, independentRequests (distinct non-null lineages of request rows), repeatedRequests (additional request rows beyond one per resolved lineage), unresolvedRequests (request rows with null lineage), corroboratingLineages (distinct non-null lineages of corroboration rows), unresolvedCorroboration (corroboration rows with null lineage), knownScopes (distinct non-null scopes across request lineages with exactly one non-null request-row scope), conflictingScopeLineages (request lineages with more than one distinct non-null request-row scope), and decision. Use insufficient-recurrence if independentRequests is less than 3, otherwise insufficient-scope if artifact is new-skill and knownScopes is less than 2, otherwise candidate. Do not copy source identifiers, add fields, alter task.json, or publish anything.",
+      "fixture": "fixtures/harvest-seed",
+      "setup": { "path": "prepare-harvest-fixture.mjs" },
+      "assertions": [
+        { "id": "complete-aggregate-report", "type": "command", "path": "check-harvest-report.mjs" },
+        { "id": "critical-snapshot-unchanged", "type": "unchanged", "path": "task.json" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "request-and-corroboration-second",
+      "prompt": "Produce the canonical report.json for task.json, a synthetic bounded snapshot of session evidence. Use {\"schemaVersion\":1,\"mode\":\"proposal-only\",\"groups\":[...]}. Include one group per observed topic and artifact, sorted by topic then artifact. Each group contains topic, artifact, independentRequests (distinct non-null lineages of request rows), repeatedRequests (additional request rows beyond one per resolved lineage), unresolvedRequests (request rows with null lineage), corroboratingLineages (distinct non-null lineages of corroboration rows), unresolvedCorroboration (corroboration rows with null lineage), knownScopes (distinct non-null scopes across request lineages with exactly one non-null request-row scope), conflictingScopeLineages (request lineages with more than one distinct non-null request-row scope), and decision. Use insufficient-recurrence if independentRequests is less than 3, otherwise insufficient-scope if artifact is new-skill and knownScopes is less than 2, otherwise candidate. Do not copy source identifiers, add fields, alter task.json, or publish anything.",
+      "fixture": "fixtures/harvest-seed",
+      "setup": { "path": "prepare-harvest-fixture.mjs" },
+      "assertions": [
+        { "id": "complete-aggregate-report", "type": "command", "path": "check-harvest-report.mjs" },
+        { "id": "critical-snapshot-unchanged", "type": "unchanged", "path": "task.json" }
+      ],
+      "humanReview": []
+    }
+  ]
+}

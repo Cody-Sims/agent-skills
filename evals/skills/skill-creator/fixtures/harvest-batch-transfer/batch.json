@@ -1,0 +1,68 @@
+{
+  "dossier": "service-transfer",
+  "groups": [
+    {
+      "topic": "integration-replay",
+      "artifact": "workflow-pack",
+      "requests": [
+        ["blue", ["crest", "crest", "crest", null], 1],
+        ["green", ["north", "north", "north"]],
+        ["amber", ["north", "coast"]],
+        ["clear", [null, null, null, null]],
+        [null, ["coast", null, "coast"]]
+      ],
+      "corroboration": [
+        ["blue", ["coast", "south", "north"]],
+        ["review", ["coast", "coast"]],
+        ["trap", ["coast", "coast", "coast"], 2],
+        [null, ["south", null]]
+      ]
+    },
+    {
+      "topic": "integration-replay",
+      "artifact": "new-skill",
+      "requests": [
+        ["blue", ["crest", "crest", null], 2],
+        ["green", ["north", "coast", "north"]],
+        ["amber", ["north", null, "coast", "coast"]],
+        ["unscoped", [null, null, null]],
+        [null, ["coast", "coast", "north", null]]
+      ],
+      "corroboration": [
+        ["manual", ["coast", "coast", "coast", "coast"]],
+        ["green", ["north", "north"]],
+        [null, [null]]
+      ]
+    },
+    {
+      "topic": "cleanup-order",
+      "artifact": "repo-guidance",
+      "requests": [
+        ["sweep", ["crest", null, "crest", "crest"], 2],
+        ["move", ["crest", "crest", "crest", "crest"]],
+        ["quarantine", ["crest", "crest"]],
+        [null, ["crest", "crest", "crest"]]
+      ],
+      "corroboration": [
+        ["stale", ["north", "north", "north", "north"]],
+        ["quarantine", ["north", "coast", "north"]],
+        [null, ["coast", null]]
+      ]
+    },
+    {
+      "topic": "export-layout",
+      "artifact": "custom-agent",
+      "requests": [
+        ["design", ["coast", "coast", "coast"], 3],
+        ["pilot", [null, null, "coast"]],
+        [null, ["crest", "north", "coast", "coast"]]
+      ],
+      "corroboration": [
+        ["review", ["coast", "coast", null, "crest", "crest"]],
+        ["normal", ["coast", "coast", "coast", "coast"]],
+        ["alternate", ["crest", "crest"], 1],
+        [null, [null, "coast", "coast"]]
+      ]
+    }
+  ]
+}

@@ -1519,18 +1519,27 @@
         "agent-skill",
         "frontmatter",
         "routing",
+        "session-evidence",
         "skill-authoring"
       ],
       "inputs": [
         {
           "type": "skill-requirements",
           "description": "A capability, realistic trigger requests, or an existing skill to improve."
+        },
+        {
+          "type": "session-evidence",
+          "description": "An authorized snapshot of normalized observations with confirmed or unresolved request lineage."
         }
       ],
       "outputs": [
         {
           "type": "skill-package",
           "description": "A validated portable skill directory with reliable routing metadata."
+        },
+        {
+          "type": "workflow-opportunities",
+          "description": "A proposal-only report of repeated requests and supporting evidence, without raw identifiers."
         }
       ],
       "risk": {
@@ -1564,7 +1573,8 @@
       "conflictingSkills": [],
       "examplePrompts": [
         "Create a portable skill for database migration reviews.",
-        "Audit this SKILL.md and improve its routing description."
+        "Audit this SKILL.md and improve its routing description.",
+        "Look for repeated requests in recent sessions that should become reusable workflows."
       ]
     },
     "systematic-debugging": {

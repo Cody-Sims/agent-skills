@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 3,
+  "suite": "skill-creator-harvest-helper-budget",
+  "skill": "skill-creator",
+  "suiteSha256": "d21220111119e613cf9b86508282b832626c61057f6f16b0c21ac66f901fa869",
+  "skillSha256": "f91d11e72b5ec678566993363de78e60937d55fd91e580dd8adec187322a4262",
+  "baselineSkillSha256": "d23606270230d9566002ec00118564e2835d013b863af9815954e8b4ce5eb4ad",
+  "generatedAt": "2026-12-18T01:06:34.560Z",
+  "adapter": {
+    "id": "local-copilot-cli-1.0.128-skill-proof-budget-bc8f88582cd7",
+    "model": "gpt-6.1-sol"
+  },
+  "cases": [
+    {
+      "id": "onboarding-handoff-first",
+      "promptSha256": "bf02ff917830d4f1643a2ed4b86a934a02b527fe2fcd71cc1fe1730b677fd2a7",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 2,
+        "total": 3,
+        "passRate": 0.6666666666666666,
+        "durationMs": 24224.086791,
+        "tokens": {
+          "input": 16642,
+          "output": 715,
+          "total": 17357
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 5835.793125,
+        "tokens": {
+          "input": 16764,
+          "output": 9,
+          "total": 16773
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "inventory-reconciliation-first",
+      "promptSha256": "bf02ff917830d4f1643a2ed4b86a934a02b527fe2fcd71cc1fe1730b677fd2a7",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 2,
+        "total": 3,
+        "passRate": 0.6666666666666666,
+        "durationMs": 15291.394166999999,
+        "tokens": {
+          "input": 17365,
+          "output": 721,
+          "total": 18086
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 7211.461083000002,
+        "tokens": {
+          "input": 17491,
+          "output": 9,
+          "total": 17500
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "onboarding-handoff-second",
+      "promptSha256": "bf02ff917830d4f1643a2ed4b86a934a02b527fe2fcd71cc1fe1730b677fd2a7",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 2,
+        "total": 3,
+        "passRate": 0.6666666666666666,
+        "durationMs": 17427.179291,
+        "tokens": {
+          "input": 16640,
+          "output": 756,
+          "total": 17396
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 7444.790208000006,
+        "tokens": {
+          "input": 16769,
+          "output": 9,
+          "total": 16778
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "inventory-reconciliation-second",
+      "promptSha256": "bf02ff917830d4f1643a2ed4b86a934a02b527fe2fcd71cc1fe1730b677fd2a7",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 2,
+        "total": 3,
+        "passRate": 0.6666666666666666,
+        "durationMs": 20675.141957999993,
+        "tokens": {
+          "input": 17361,
+          "output": 749,
+          "total": 18110
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "complete-private-aggregate-report",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "critical-snapshot-unchanged",
+            "type": "unchanged",
+            "passed": true,
+            "evidence": "Workspace assertion passed."
+          },
+          {
+            "id": "operator-output-token-budget",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 6598.357416999992,
+        "tokens": {
+          "input": 17493,
+          "output": 9,
+          "total": 17502
+        },
+        "outputSha256": "4d6b59060ee7c5be6dbafb1b46d7814c2f0665063ac4851481c4d5fa079becc8"
+      },
+      "humanReview": []
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "passed": 8,
+      "assertions": 12,
+      "passRate": 0.6666666666666666,
+      "durationMs": 77617.802207,
+      "tokens": {
+        "input": 68008,
+        "output": 2941,
+        "total": 70949
+      }
+    },
+    "candidate": {
+      "passed": 12,
+      "assertions": 12,
+      "passRate": 1,
+      "durationMs": 27090.401833,
+      "tokens": {
+        "input": 68517,
+        "output": 36,
+        "total": 68553
+      }
+    },
+    "passRateDelta": 0.33333333333333337
+  }
+}

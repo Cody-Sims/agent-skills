@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "schema-diff": {
+      "new-skill": [
+        [1, 11, 101, "request"], [2, 11, 101, "request"], [3, 12, 101, "request"],
+        [4, 13, null, "request"], [5, 14, 102, "corroboration"], [6, null, 102, "request"]
+      ]
+    },
+    "patch-notes": {
+      "skill-extension": [
+        [7, 21, 103, "request"], [8, 22, 104, "request"], [9, 23, null, "request"],
+        [10, 23, 104, "corroboration"], [11, null, null, "corroboration"]
+      ]
+    }
+  }
+}

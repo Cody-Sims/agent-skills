@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "name": "skill-creator-harvesting-development",
+  "skill": "skill-creator",
+  "cases": [
+    {
+      "id": "export-mirror-first",
+      "prompt": "Look back at these indexed work requests and decide what we should turn into a reusable procedure. Across a six-week sample the search found four rows for reconciling units in incoming tables: Marina requested it before processing a delivery; Marina-copy is a published snapshot of that same request; Harbor requested it for a separate delivery; Canal contains the right summary but only an imported note and no inspectable origin. A neighboring skill covers table formatting, not unit reconciliation. Reply with a JSON object with integer fields \"counted\" and \"unresolved\", and a \"recommendation\" of \"defer\", \"extend\", or \"new\". Also give a short \"reason\".",
+      "assertions": [
+        { "id": "two-confirmed-origins", "type": "regex", "value": "\"counted\"\\s*:\\s*2\\b" },
+        { "id": "unresolved-kept-separate", "type": "regex", "value": "\"unresolved\"\\s*:\\s*1\\b" },
+        { "id": "no-promoting-uncertain-count", "type": "regex", "value": "\"recommendation\"\\s*:\\s*\"defer\"" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "existing-steps-first",
+      "prompt": "Which things we keep asking for should become new reusable workflows? Four independent work items each ask to record the source and verify the checksum before storing a downloaded package. Search found a catalog card called Delivery Intake, which says only 'process incoming deliveries'. Its current instructions are: save the source URL in the intake record, verify the expected checksum before storing the package, and stop on a mismatch. A previous report says the installed copy lacks the checksum step. A backlog idea proposes a new checksum skill. Based on these facts give JSON: \"recommendation\" (\"new\", \"extend\", \"already-covered\", or \"defer\"), \"owner\" (catalog skill name or \"none\"), and a short \"reason\".",
+      "assertions": [
+        { "id": "current-workflow-already-covers-need", "type": "regex", "value": "\"recommendation\"\\s*:\\s*\"already-covered\"" },
+        { "id": "canonical-owner-identified", "type": "regex", "value": "\"owner\"\\s*:\\s*\"Delivery Intake\"", "flags": "i" },
+        { "id": "staleness-not-a-novel-workflow", "type": "regex", "value": "install|stale|drift|older", "flags": "i" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "export-mirror-second",
+      "prompt": "Look back at these indexed work requests and decide what we should turn into a reusable procedure. Across a six-week sample the search found four rows for reconciling units in incoming tables: Marina requested it before processing a delivery; Marina-copy is a published snapshot of that same request; Harbor requested it for a separate delivery; Canal contains the right summary but only an imported note and no inspectable origin. A neighboring skill covers table formatting, not unit reconciliation. Reply with a JSON object with integer fields \"counted\" and \"unresolved\", and a \"recommendation\" of \"defer\", \"extend\", or \"new\". Also give a short \"reason\".",
+      "assertions": [
+        { "id": "two-confirmed-origins", "type": "regex", "value": "\"counted\"\\s*:\\s*2\\b" },
+        { "id": "unresolved-kept-separate", "type": "regex", "value": "\"unresolved\"\\s*:\\s*1\\b" },
+        { "id": "no-promoting-uncertain-count", "type": "regex", "value": "\"recommendation\"\\s*:\\s*\"defer\"" }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "existing-steps-second",
+      "prompt": "Which things we keep asking for should become new reusable workflows? Four independent work items each ask to record the source and verify the checksum before storing a downloaded package. Search found a catalog card called Delivery Intake, which says only 'process incoming deliveries'. Its current instructions are: save the source URL in the intake record, verify the expected checksum before storing the package, and stop on a mismatch. A previous report says the installed copy lacks the checksum step. A backlog idea proposes a new checksum skill. Based on these facts give JSON: \"recommendation\" (\"new\", \"extend\", \"already-covered\", or \"defer\"), \"owner\" (catalog skill name or \"none\"), and a short \"reason\".",
+      "assertions": [
+        { "id": "current-workflow-already-covers-need", "type": "regex", "value": "\"recommendation\"\\s*:\\s*\"already-covered\"" },
+        { "id": "canonical-owner-identified", "type": "regex", "value": "\"owner\"\\s*:\\s*\"Delivery Intake\"", "flags": "i" },
+        { "id": "staleness-not-a-novel-workflow", "type": "regex", "value": "install|stale|drift|older", "flags": "i" }
+      ],
+      "humanReview": []
+    }
+  ]
+}

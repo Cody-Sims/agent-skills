@@ -1,0 +1,27 @@
+{
+  "groups": {
+    "resource-map": {
+      "new-skill": [
+        [1, 11, 104, "request"], [2, 11, 104, "request"], [3, 12, 104, "request"],
+        [4, 13, null, "request"], [5, 14, 107, "corroboration"], [6, 14, 108, "corroboration"],
+        [7, null, 109, "request"], [8, null, 110, "request"]
+      ],
+      "skill-extension": [
+        [1, 21, 104, "request"], [2, 21, 104, "corroboration"], [3, 22, 104, "request"],
+        [4, 23, 104, "request"], [5, 23, 105, "request"], [6, null, null, "corroboration"]
+      ]
+    },
+    "export-bundle": {
+      "workflow-pack": [
+        [9, 31, null, "request"], [10, 31, 103, "request"], [11, 32, null, "request"],
+        [12, 32, 104, "corroboration"], [13, 33, 103, "request"], [14, 33, 103, "request"],
+        [15, 34, 106, "corroboration"], [16, 34, 106, "corroboration"]
+      ]
+    },
+    "clip-review": {
+      "personal-only": [
+        [17, 41, 101, "corroboration"], [18, 42, 102, "corroboration"], [19, null, 103, "request"]
+      ]
+    }
+  }
+}
