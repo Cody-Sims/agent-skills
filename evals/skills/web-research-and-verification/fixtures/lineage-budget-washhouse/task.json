@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "large-washer-reservation-window",
+      "version": "rules-s7",
+      "observations": [
+        {"id":"sms-reminder","version":"rules-s7","status":"active","kind":"copy","sourceId":"lobby-poster"},
+        {"id":"property-news","version":"rules-s7","status":"active","kind":"firsthand","originId":"schedule-R2"},
+        {"id":"contract-sheet","version":null,"status":"active","kind":"firsthand","originId":"committee-D3"},
+        {"id":"forum-note","version":"rules-s7","status":"active","kind":"unknown"},
+        {"id":"building-log","version":"rules-s7","status":"active","kind":"firsthand","originId":"schedule-R2"},
+        {"id":"archival-issue","version":"rules-s7","status":"active","kind":"copy","sourceId":"withdrawn-ledger"},
+        {"id":"guest-app","version":"rules-s6","status":"active","kind":"copy","sourceId":"sms-reminder"},
+        {"id":"lobby-poster","version":"rules-s7","status":"active","kind":"copy","sourceId":"building-log"},
+        {"id":"workflow-test","version":"rules-s7","status":"active","kind":"firsthand","originId":"reader-test-D8"},
+        {"id":"blog-repost","version":"rules-s7","status":"active","kind":"copy","sourceId":"forum-note"},
+        {"id":"withdrawn-ledger","version":"rules-s7","status":"withdrawn","kind":"firsthand","originId":"reservation-old"}
+      ]
+    },
+    {
+      "id": "low-scent-detergent-stock",
+      "version": "rules-s7",
+      "observations": [
+        {"id":"postal-flyer","version":"rules-s7","status":"active","kind":"copy","sourceId":"chat-thread"},
+        {"id":"first-invoice","version":"rules-s7","status":"superseded","kind":"firsthand","originId":"ledger-V3"},
+        {"id":"buyers-email","version":"rules-s7","status":"active","kind":"copy","sourceId":"owner-copy"},
+        {"id":"vendors-site","version":"rules-s6","status":"active","kind":"firsthand","originId":"retail-card-D34"},
+        {"id":"door-flyer","version":"rules-s7","status":"active","kind":"copy","sourceId":"vendors-site"},
+        {"id":"notice-unconfirmed","version":"rules-s7","status":"unknown","kind":"unknown"},
+        {"id":"chat-thread","version":"rules-s7","status":"active","kind":"copy","sourceId":"vendor-doc"},
+        {"id":"manual-page","version":null,"status":"active","kind":"firsthand","originId":"receipt-B14"},
+        {"id":"owner-copy","version":"rules-s7","status":"active","kind":"copy","sourceId":"first-invoice"},
+        {"id":"board-summary","version":"rules-s7","status":"active","kind":"unknown"}
+      ]
+    }
+  ]
+}

@@ -2001,6 +2001,7 @@
       "tags": [
         "citations",
         "current-information",
+        "evidence-lineage",
         "research",
         "web"
       ],
@@ -2008,12 +2009,20 @@
         {
           "type": "research-question",
           "description": "A question that depends on current external APIs, releases, standards, or vulnerabilities."
+        },
+        {
+          "type": "source-dossier",
+          "description": "Optional approved, structured evidence observations for an exact claim and version."
         }
       ],
       "outputs": [
         {
           "type": "research-report",
           "description": "A source-backed answer separating verified facts from inference."
+        },
+        {
+          "type": "source-lineage-audit",
+          "description": "A local report distinguishing eligible evidence origins, copies, and unresolved observations without certifying claims."
         }
       ],
       "risk": {

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "orchard-opening-inventory",
+      "version": "spring-26",
+      "classification": "one-active-origin",
+      "counts": { "firsthand": 2, "copy": 1, "inactive": 0, "inapplicable": 0, "unresolved": 2, "independentOrigins": 1 },
+      "originIds": ["count-M6"],
+      "observations": [
+        { "id": "operator-ledger", "classification": "firsthand", "originId": "count-M6" },
+        { "id": "market-listing", "classification": "copy", "sourceId": "operator-ledger", "originId": "count-M6" },
+        { "id": "volunteer-ledger", "classification": "firsthand", "originId": "count-M6" },
+        { "id": "portal", "classification": "unresolved", "sourceId": "meeting-notes", "reason": "unknown-lineage" },
+        { "id": "meeting-notes", "classification": "unresolved", "reason": "unknown-lineage" }
+      ]
+    }
+  ]
+}

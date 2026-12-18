@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "large-washer-reservation-window",
+      "version": "rules-s7",
+      "classification": "multiple-active-origins",
+      "counts": {"firsthand":3,"copy":2,"inactive":1,"inapplicable":1,"unresolved":4,"independentOrigins":2},
+      "originIds": ["reader-test-D8","schedule-R2"],
+      "observations": [
+        {"id":"sms-reminder","classification":"copy","sourceId":"lobby-poster","originId":"schedule-R2"},
+        {"id":"property-news","classification":"firsthand","originId":"schedule-R2"},
+        {"id":"contract-sheet","classification":"unresolved","reason":"version-unknown"},
+        {"id":"forum-note","classification":"unresolved","reason":"unknown-lineage"},
+        {"id":"building-log","classification":"firsthand","originId":"schedule-R2"},
+        {"id":"archival-issue","classification":"unresolved","sourceId":"withdrawn-ledger","reason":"ineligible-source"},
+        {"id":"guest-app","classification":"inapplicable","sourceId":"sms-reminder","reason":"version-mismatch"},
+        {"id":"lobby-poster","classification":"copy","sourceId":"building-log","originId":"schedule-R2"},
+        {"id":"workflow-test","classification":"firsthand","originId":"reader-test-D8"},
+        {"id":"blog-repost","classification":"unresolved","sourceId":"forum-note","reason":"unknown-lineage"},
+        {"id":"withdrawn-ledger","classification":"inactive","reason":"withdrawn"}
+      ]
+    },
+    {
+      "id": "low-scent-detergent-stock",
+      "version": "rules-s7",
+      "classification": "no-active-origin",
+      "counts": {"firsthand":0,"copy":0,"inactive":1,"inapplicable":1,"unresolved":8,"independentOrigins":0},
+      "originIds": [],
+      "observations": [
+        {"id":"postal-flyer","classification":"unresolved","sourceId":"chat-thread","reason":"missing-source"},
+        {"id":"first-invoice","classification":"inactive","reason":"superseded"},
+        {"id":"buyers-email","classification":"unresolved","sourceId":"owner-copy","reason":"ineligible-source"},
+        {"id":"vendors-site","classification":"inapplicable","reason":"version-mismatch"},
+        {"id":"door-flyer","classification":"unresolved","sourceId":"vendors-site","reason":"ineligible-source"},
+        {"id":"notice-unconfirmed","classification":"unresolved","reason":"status-unknown"},
+        {"id":"chat-thread","classification":"unresolved","sourceId":"vendor-doc","reason":"missing-source"},
+        {"id":"manual-page","classification":"unresolved","reason":"version-unknown"},
+        {"id":"owner-copy","classification":"unresolved","sourceId":"first-invoice","reason":"ineligible-source"},
+        {"id":"board-summary","classification":"unresolved","reason":"unknown-lineage"}
+      ]
+    }
+  ]
+}

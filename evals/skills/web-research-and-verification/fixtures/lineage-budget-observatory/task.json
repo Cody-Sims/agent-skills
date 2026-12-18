@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "dome-matinee-time",
+      "version": "program-r5",
+      "observations": [
+        {"id":"volunteer-rota","version":"program-r5","status":"superseded","kind":"firsthand","originId":"sheet-prior"},
+        {"id":"east-ticket","version":"program-r5","status":"active","kind":"copy","sourceId":"dispatcher"},
+        {"id":"arrival-photo","version":"program-r5","status":"active","kind":"firsthand","originId":"clock-photo-M7"},
+        {"id":"newsletter","version":"program-r5","status":"active","kind":"copy","sourceId":"east-ticket"},
+        {"id":"third-party","version":"program-r5","status":"active","kind":"copy","sourceId":"volunteer-rota"},
+        {"id":"dispatcher","version":"program-r5","status":"active","kind":"firsthand","originId":"roster-p14"},
+        {"id":"calendar","version":null,"status":"active","kind":"copy","sourceId":"dispatcher"},
+        {"id":"campus-roundup","version":"program-r5","status":"active","kind":"copy","sourceId":"missing-annex"},
+        {"id":"amateur-society","version":"program-r5","status":"active","kind":"firsthand","originId":"clock-photo-M7"},
+        {"id":"ticket-kiosk","version":"program-r4","status":"active","kind":"copy","sourceId":"dispatcher"}
+      ]
+    },
+    {
+      "id": "observation-log-print-setting",
+      "version": "program-r5",
+      "observations": [
+        {"id":"front-log","version":"program-r5","status":"active","kind":"firsthand","originId":"form-sheet-R1"},
+        {"id":"observation-forum","version":"program-r5","status":"active","kind":"copy","sourceId":"blogpost"},
+        {"id":"alt-manual","version":"program-r5","status":"active","kind":"copy","sourceId":"front-log"},
+        {"id":"archived-ui","version":"program-r4","status":"active","kind":"firsthand","originId":"ui-B7"},
+        {"id":"museum-link","version":"program-r5","status":"active","kind":"copy","sourceId":"alt-manual"},
+        {"id":"signup-form","version":null,"status":"unknown","kind":"unknown"},
+        {"id":"poster-reproduction","version":"program-r5","status":"active","kind":"firsthand","originId":"form-sheet-R1"},
+        {"id":"blogpost","version":"program-r5","status":"active","kind":"copy","sourceId":"observation-forum"},
+        {"id":"unverified-mask","version":"program-r5","status":"unknown","kind":"firsthand","originId":"settings-M11"},
+        {"id":"archived-handoff","version":"program-r5","status":"withdrawn","kind":"copy","sourceId":"alt-manual"}
+      ]
+    }
+  ]
+}

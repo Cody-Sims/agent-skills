@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "deck-closure-window",
+      "version": "bulletin-7",
+      "classification": "no-active-origin",
+      "counts": { "firsthand": 0, "copy": 0, "inactive": 1, "inapplicable": 1, "unresolved": 5, "independentOrigins": 0 },
+      "originIds": [],
+      "observations": [
+        { "id": "weekly-a", "classification": "unresolved", "sourceId": "weekly-b", "reason": "cycle" },
+        { "id": "weekly-b", "classification": "unresolved", "sourceId": "weekly-a", "reason": "cycle" },
+        { "id": "regional-board", "classification": "unresolved", "sourceId": "weekly-a", "reason": "cycle" },
+        { "id": "old-sensor", "classification": "inactive", "reason": "superseded" },
+        { "id": "old-feed", "classification": "inapplicable", "sourceId": "old-sensor", "reason": "version-mismatch" },
+        { "id": "schedule-repost", "classification": "unresolved", "sourceId": "old-feed", "reason": "ineligible-source" },
+        { "id": "newspaper", "classification": "unresolved", "reason": "unknown-lineage" }
+      ]
+    },
+    {
+      "id": "alternate-route-signs",
+      "version": "bulletin-7",
+      "classification": "multiple-active-origins",
+      "counts": { "firsthand": 2, "copy": 1, "inactive": 0, "inapplicable": 1, "unresolved": 1, "independentOrigins": 2 },
+      "originIds": ["photo-L9", "walkthrough-P2"],
+      "observations": [
+        { "id": "route-card", "classification": "firsthand", "originId": "walkthrough-P2" },
+        { "id": "current-bulletin", "classification": "copy", "sourceId": "route-card", "originId": "walkthrough-P2" },
+        { "id": "junior-check", "classification": "unresolved", "reason": "status-unknown" },
+        { "id": "photolog", "classification": "firsthand", "originId": "photo-L9" },
+        { "id": "county-draft", "classification": "inapplicable", "reason": "version-mismatch" }
+      ]
+    }
+  ]
+}

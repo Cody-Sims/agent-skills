@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "claims": [
+    {
+      "id": "east-gallery-sign-date",
+      "version": "labels-r4",
+      "observations": [
+        { "id": "weekly", "version": "labels-r4", "status": "active", "kind": "copy", "sourceId": "plaque-text" },
+        { "id": "plaque-text", "version": "labels-r4", "status": "active", "kind": "copy", "sourceId": "catalog-card" },
+        { "id": "catalog-card", "version": "labels-r4", "status": "active", "kind": "firsthand", "originId": "catalog-H19" },
+        { "id": "curator-index", "version": "labels-r4", "status": "active", "kind": "firsthand", "originId": "catalog-H19" },
+        { "id": "photo-check", "version": "labels-r4", "status": "active", "kind": "firsthand", "originId": "camera-C4" },
+        { "id": "old-guide", "version": "labels-r3", "status": "active", "kind": "firsthand", "originId": "guide-D7" },
+        { "id": "withdrawn-card", "version": "labels-r4", "status": "withdrawn", "kind": "firsthand", "originId": "catalog-J20" },
+        { "id": "walking-tour", "version": "labels-r4", "status": "active", "kind": "copy", "sourceId": "withdrawn-card" },
+        { "id": "undated-scan", "version": null, "status": "active", "kind": "firsthand", "originId": "scan-B6" }
+      ]
+    },
+    {
+      "id": "west-gallery-sign-date",
+      "version": "labels-r4",
+      "observations": [
+        { "id": "monthly", "version": "labels-r4", "status": "active", "kind": "copy", "sourceId": "catalog-card" },
+        { "id": "minutes", "version": "labels-r4", "status": "active", "kind": "unknown" },
+        { "id": "photo-check", "version": "labels-r4", "status": "unknown", "kind": "firsthand", "originId": "camera-C4" },
+        { "id": "inspection-card", "version": "labels-r4", "status": "active", "kind": "firsthand", "originId": "route-P8" }
+      ]
+    }
+  ]
+}

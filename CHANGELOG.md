@@ -27,6 +27,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add an offline evidence-lineage audit to `web-research-and-verification`
+  (`1.2.1`), pinned by `research-to-backlog@1.0.1`. It distinguishes shared
+  origins from independent corroboration in reviewed, versioned dossiers.
+  [Paired live evaluations](docs/provenance/skill-proof-sources.md) preserved
+  exact reports and improved acceptance under the specified dispatch budget.
 - Add on-demand skill learning from recurring session signals. Stage repairs and
   new skills locally, compare them against the active skill or no skill, and
   record held-out and routing results without changing the active catalog.
