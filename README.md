@@ -52,10 +52,10 @@ file hash. Full-catalog commands remain the default. Packs use deterministic
 exact-version forms:
 
 ```bash
-npm run install:pack -- feature-delivery@1.7.1
+npm run install:pack -- feature-delivery@1.7.2
 npm run install:pack -- shadow-architecture-suite@1.1.1
 npm run install:pack -- issue-backlog-delivery@1.1.1
-npm run install:pack -- research-to-backlog@1.0.2
+npm run install:pack -- research-to-backlog@1.0.3
 npm run check:pack -- feature-delivery
 npm run uninstall:pack -- feature-delivery
 ```

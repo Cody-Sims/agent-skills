@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Review draft specifications by reading the text instead of attempting delivery
+  gates. Use the authorized session handoff facility without probing writes to
+  checkpoints whose permissions have not been established.
 - Keep recovery handoffs in authorized session artifacts or checkpoints.
   Handoff-only requests leave pending edits and unrun delivery gates pending.
 - Align the bundled browser UAT checklist with route-specific readiness gates:

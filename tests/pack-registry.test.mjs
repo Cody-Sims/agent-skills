@@ -307,10 +307,10 @@ test('committed manifest defines the complete valid pack catalog', () => {
     packs: [
       {
         name: 'feature-delivery',
-        version: '1.7.1',
+        version: '1.7.2',
         description: 'Carries an agreed feature from requirements through implementation review, documentation, and completion verification.',
         skills: [
-          { name: 'requirements-and-spec-writing', version: '1.1.2' },
+          { name: 'requirements-and-spec-writing', version: '1.1.3' },
           { name: 'planning-and-task-breakdown', version: '1.3.1' },
           { name: 'test-driven-development', version: '1.4.0' },
           { name: 'code-review', version: '1.5.0' },
@@ -425,11 +425,11 @@ test('committed manifest defines the complete valid pack catalog', () => {
       },
       {
         name: 'research-to-backlog',
-        version: '1.0.2',
+        version: '1.0.3',
         description: 'Turns cited external discovery into agreed specifications, scannable offline HTML briefings, and verified, deduplicated tracker issues.',
         skills: [
           { name: 'web-research-and-verification', version: '1.2.1' },
-          { name: 'requirements-and-spec-writing', version: '1.1.2' },
+          { name: 'requirements-and-spec-writing', version: '1.1.3' },
           { name: 'visual-html-briefing', version: '1.0.0' },
           { name: 'issue-backlog-authoring', version: '1.0.0' },
         ],

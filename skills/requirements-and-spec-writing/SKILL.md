@@ -3,7 +3,7 @@ name: requirements-and-spec-writing
 description: "Turns unclear requests into agreed, testable specifications before implementation. Use when a request is vague or large, scope/acceptance criteria are unclear, or a spec, requirements, or design is requested; not for decomposing an approved spec or a small well-defined edit."
 license: MIT
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -43,10 +43,12 @@ request. A skill boundary ends this phase, not the enclosing task.
    privacy, trust boundaries, invalid/empty inputs, limits, and failure behavior,
    or explicitly identify the missing decision. Never invent requester-owned
    policy, authorization, data-retention, or rollout choices.
-6. Check section completeness, requirement-to-criterion coverage, constraints,
-   explicit non-goals/assumptions/open questions, and required repository spec
-   gates. Validate against the gathered context; do not run unrelated builds or
-   tests just to produce a specification.
+6. Review the specification text for section completeness,
+   requirement-to-criterion coverage, constraints, non-goals, assumptions, and
+   open questions. Read back a saved draft rather than calling an execution
+   tool to check it. Draft-only and spec-only requests do not authorize builds,
+   tests, or delivery gates. Run only authorized, repository-required
+   specification checks; leave unapproved checks unrun.
 7. Present for agreement only where agreement is missing. Reuse actual approval
    of the unchanged specification; do not add a second approval gate or ask for
    a generic continue. Resolve consequential open questions or obtain explicit

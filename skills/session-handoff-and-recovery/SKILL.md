@@ -3,7 +3,7 @@ name: session-handoff-and-recovery
 description: "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow)."
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -46,10 +46,13 @@ durable handoffs on pause or split.
    verification commands and statuses (`passed`, `failed`, or `not-run`),
    active blockers, and the next safe command using the
    [handoff template](assets/handoff-template.md). Exclude secrets, credentials,
-   raw transcripts, and unverified claims. Use an authorized session artifact
-   or existing checkpoint. Do not invent a repository path or post externally
-   to save a handoff. If there is no authorized durable destination, return
-   the handoff inline and state that it was not saved.
+   raw transcripts, and unverified claims. Before any write, select a verified
+   destination: prefer the session's authorized handoff facility. Treat prior
+   checkpoints as read-only inputs unless write authorization covers that exact
+   path. Access to read a checkpoint or edit a different file does not grant
+   that permission. Never probe permissions by attempting a write, and do not
+   post externally to save a handoff. Without an authorized durable destination,
+   return the handoff inline and state that it was not saved.
 5. **Resume authorized ready work after reconciliation.** A resume request
    authorizes continuation of the existing task, not just a status report or
    replay of uncertain writes. Execute the next safe owned action without a
