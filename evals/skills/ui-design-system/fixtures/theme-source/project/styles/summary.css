@@ -1,0 +1,5 @@
+.summary {
+  background: var(--surface);
+  color: #132637;
+  margin-block: var(--space-section);
+}

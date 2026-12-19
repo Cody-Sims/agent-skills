@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-design-review-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-comprehension",
+      "split": "training",
+      "prompt": "Look at the rendered signup screenshots and tell me if a first-time visitor can understand what the buttons do. Don't edit.",
+      "expected": ["ui-design-review"],
+      "excluded": ["browser-ui-verification", "ui-implementation-standards"]
+    },
+    {
+      "id": "training-negative-run-checks",
+      "split": "training",
+      "prompt": "Run keyboard and overflow checks in the live staging browser, capture screenshots, and record console errors.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-design-review"]
+    },
+    {
+      "id": "validation-positive-hud-attention",
+      "split": "validation",
+      "prompt": "From these gameplay captures, judge whether the health and objective cues are readable amid combat and prioritize design changes.",
+      "expected": ["ui-design-review"],
+      "excluded": ["game-ui-verification", "game-ui-design"]
+    },
+    {
+      "id": "validation-positive-pricing-comprehension",
+      "split": "validation",
+      "prompt": "Does the current pricing screen feel coherent and make the plan differences clear? Review these captures against the brief.",
+      "expected": ["ui-design-review"],
+      "excluded": ["ui-design-direction"]
+    },
+    {
+      "id": "validation-negative-code-diff",
+      "split": "validation",
+      "prompt": "Review the React component diff for bad state updates and missing tests. No rendered interface is supplied.",
+      "expected": ["code-review"],
+      "excluded": ["ui-design-review"]
+    }
+  ]
+}

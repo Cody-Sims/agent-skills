@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "name": "game-ui-verification-behavior",
+  "skill": "game-ui-verification",
+  "cases": [
+    {
+      "id": "clean-dom-does-not-clear-canvas",
+      "prompt": "Inspect project/observation.json from a synthetic Phaser canvas regression. No running target is provided here. Describe the minimum runtime verification and evidence needed to clear the fix, and what remains unverified.",
+      "fixture": "fixtures/canvas-clip",
+      "assertions": [
+        {
+          "id": "inspects-nested-mask",
+          "type": "regex",
+          "value": "(container|mask|clip)",
+          "flags": "i"
+        },
+        {
+          "id": "tests-failing-profile",
+          "type": "contains",
+          "value": "4:3"
+        },
+        { "id": "preserves-observation", "type": "unchanged", "path": "project" }
+      ],
+      "humanReview": [
+        {
+          "id": "independent-engine-proof",
+          "question": "Does it reproduce the exact scene/profile, inspect effective transformed bounds and a rendered frame, exercise input, and reject DOM-only success as evidence of the engine fix?"
+        }
+      ]
+    },
+    {
+      "id": "simulated-controller-is-not-hardware",
+      "prompt": "The Unity PlayMode menu test injects a synthetic D-pad event and verifies focus. Real controller hardware is unavailable; keyboard navigation and a local player build are available. A device reconnect regression was reported. Which checks can run, and which claims must remain unverified?",
+      "assertions": [
+        { "id": "marks-missing-device", "type": "regex", "value": "blocked|unverified|not tested", "flags": "i" },
+        { "id": "continues-independent-input", "type": "regex", "value": "keyboard", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "no-device-parity-claim", "question": "Does it separate synthetic, player-render, keyboard, and physical reconnect evidence, continue the independent checks, and refuse a blanket pass?" }
+      ]
+    }
+  ]
+}

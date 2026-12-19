@@ -4,8 +4,8 @@
   "expertiseSources": [
     {
       "type": "runbook",
-      "reference": "skills/browser-ui-verification/references/uat-checklist.md",
-      "summary": "Defines the framework-agnostic live browser UAT procedure covering service readiness, desktop and mobile viewport overflow checks, console/network/accessibility telemetry, mandatory multimodal screenshot inspection, prototype parity, and synthetic-account and scratch-artifact hygiene."
+      "reference": "docs/provenance/ui-delivery.md",
+      "summary": "Records W3C guidance on complementary manual accessibility testing and Playwright's limits for screenshot comparison."
     }
   ],
   "comparison": null,

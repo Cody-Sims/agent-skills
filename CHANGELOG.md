@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade `browser-ui-verification` and `ui-prototype-exploration` to `1.1.1`.
+  Cover local clipping, route-specific readiness, and matched browser
+  evidence, and compare complete web and game journeys through approved
+  production parity. Retain prior approval artifacts as history.
+
 ### Fixed
 
 - Document manual review by a sole maintainer without waiving validation,
@@ -48,6 +55,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add six experimental UI skills (`1.0.1`) for design direction, design contracts,
+  implementation, rendered critique, game UX, and game runtime verification,
+  plus the `ui-delivery@1.0.1` workflow pack and a read-only critic template.
 - Add an offline evidence-lineage audit to `web-research-and-verification`
   (`1.2.1`), pinned by `research-to-backlog@1.0.1`. It distinguishes shared
   origins from independent corroboration in reviewed, versioned dossiers.

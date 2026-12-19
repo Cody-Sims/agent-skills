@@ -1,0 +1,9 @@
+{
+  "engine": "Phaser",
+  "scene": "Inventory",
+  "profile": "4:3",
+  "action": "Open the comparison popup for a long localized item name",
+  "observed": "The Equip label disappears behind a nested container mask",
+  "hostPage": { "axeViolations": 0, "rootHorizontalOverflow": false },
+  "engineCapture": null
+}

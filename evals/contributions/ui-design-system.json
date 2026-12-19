@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skill": "ui-design-system",
+  "expertiseSources": [
+    { "type": "specification", "reference": "docs/provenance/ui-delivery.md", "summary": "Records techniques for persistent repository-owned design context from DESIGN.md and Impeccable." }
+  ],
+  "comparison": null,
+  "exception": null
+}

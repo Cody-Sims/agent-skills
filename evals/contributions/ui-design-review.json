@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skill": "ui-design-review",
+  "expertiseSources": [
+    { "type": "other", "reference": "docs/provenance/ui-delivery.md", "summary": "Records heuristics and critique techniques for evaluating clarity, feedback, and recovery separately from preference." }
+  ],
+  "comparison": null,
+  "exception": null
+}

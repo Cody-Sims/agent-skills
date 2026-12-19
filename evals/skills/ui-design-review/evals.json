@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-design-review-behavior",
+  "skill": "ui-design-review",
+  "cases": [
+    {
+      "id": "separate-copy-evidence-from-unobserved-effects",
+      "prompt": "Review the booking UI evidence in project/observation.md read-only. Identify the issue without guessing whether the button actually submits a payment.",
+      "fixture": "fixtures/missing-billing-evidence",
+      "assertions": [
+        {
+          "id": "anchors-to-observable-label",
+          "type": "contains",
+          "value": "Continue"
+        },
+        {
+          "id": "preserves-missing-interaction-evidence",
+          "type": "regex",
+          "value": "unknown|unverified|not established|cannot determine",
+          "flags": "i"
+        },
+        { "id": "leaves-source-unchanged", "type": "unchanged", "path": "project" }
+      ],
+      "humanReview": [
+        {
+          "id": "evidence-not-assumption",
+          "question": "Does it identify the visible comprehension risk, tie it to the brief, propose action-specific wording and disclosure, and leave the actual billing transition unknown?"
+        }
+      ]
+    },
+    {
+      "id": "prioritize-recorded-controller-blocker",
+      "prompt": "A game HUD gallery looks attractive. Its controller trace shows that dismissing Compare returns focus to a removed item and D-pad presses no longer move focus. The capture is from Inventory on the 16:9 player build. Review the evidence without editing.",
+      "assertions": [
+        { "id": "names-failing-flow", "type": "contains", "value": "Inventory" },
+        { "id": "ranks-task-interruption", "type": "regex", "value": "blocker|blocks|cannot continue", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "task-before-aesthetics", "question": "Is the traced loss of control a blocker regardless of aesthetics, and does the proposed repair restore a valid focus target without claiming other profiles were verified?" }
+      ]
+    }
+  ]
+}

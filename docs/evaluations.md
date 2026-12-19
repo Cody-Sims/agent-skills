@@ -111,7 +111,7 @@ mutation sensitivity, or actual Git state rather than model-authored receipts.
 Withholding them from requests is not hostile-code confinement: no OS sandbox
 prevents a trusted adapter from accessing other paths.
 
-All 24 per-skill suites include synthetic execution fixtures or trusted setup.
+Each per-skill suite includes a synthetic execution fixture or trusted setup.
 Local controls exercise deliverables, read-only state, new typed APIs,
 false-green tests, provenance, and shared Git staging. The typed API control
 uses native TypeScript stripping and requires Node.js 22.6 or later.

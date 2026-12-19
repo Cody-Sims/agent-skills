@@ -58,6 +58,20 @@
       "prompt": "Update README.md, the UI component architecture guide, and CHANGELOG.md to match the new navigation props we merged yesterday.",
       "expected": ["documentation-maintenance"],
       "excluded": ["ui-prototype-exploration"]
+    },
+    {
+      "id": "validation-positive-game-variants",
+      "split": "validation",
+      "prompt": "Build three playable UI mockups to compare inventory, preview, confirm, and back paths before we select a handheld game layout.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-design-direction", "game-ui-verification"]
+    },
+    {
+      "id": "validation-negative-direction-only",
+      "split": "validation",
+      "prompt": "Suggest a visual identity and typographic direction for these pages, but don't produce mockups yet.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-prototype-exploration"]
     }
   ]
 }

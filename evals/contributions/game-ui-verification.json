@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skill": "game-ui-verification",
+  "expertiseSources": [
+    { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records Xbox and Game Accessibility Guidelines for checking settings access, logical focus, supported inputs, and accessibility options." }
+  ],
+  "comparison": null,
+  "exception": null
+}

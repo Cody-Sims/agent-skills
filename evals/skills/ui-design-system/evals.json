@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-design-system-behavior",
+  "skill": "ui-design-system",
+  "cases": [
+    {
+      "id": "map-existing-token-and-legacy-scope",
+      "prompt": "Document the dashboard's existing theme in project/DESIGN.md. Read project/styles/tokens.css and project/styles/summary.css. Do not edit CSS. The legacy summary color is tolerated for now, but adding the same raw color to a second consumer should fail a future lint ratchet. Do not claim that lint exists.",
+      "assertions": [
+        {
+          "id": "binds-canonical-source",
+          "type": "fileContains",
+          "path": "project/DESIGN.md",
+          "value": "styles/tokens.css"
+        },
+        {
+          "id": "preserves-implementation",
+          "type": "unchanged",
+          "path": "project/styles"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "ratchet-cannot-exchange-violations",
+          "question": "Does the contract describe the actual theme roles and scoped legacy violation, propose a report-first identity-based ratchet with a new-violation counterexample, and avoid presenting a proposed gate as implemented?"
+        }
+      ],
+      "fixture": "fixtures/theme-source"
+    },
+    {
+      "id": "engine-units-not-css-units",
+      "prompt": "The repository supports a browser account overlay and a Unity menu. The overlay's source is styles/theme.css; the menu's source is Runtime/UiTheme.cs with a deliberately fixed project scaler. Draft the design-system contract structure without replacing either source or claiming one CSS pixel equals one Unity layout unit.",
+      "assertions": [
+        { "id": "keeps-web-source", "type": "contains", "value": "styles/theme.css" },
+        { "id": "keeps-engine-source", "type": "contains", "value": "Runtime/UiTheme.cs" }
+      ],
+      "humanReview": [
+        { "id": "documents-overrides", "question": "Does it document shared roles and per-surface units and overrides without prescribing a scaler migration or pretending it inspected files not supplied?" }
+      ]
+    }
+  ]
+}

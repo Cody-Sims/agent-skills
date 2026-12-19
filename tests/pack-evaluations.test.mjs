@@ -675,6 +675,7 @@ test('committed suites cover every pack and deterministic CLI smoke writes valid
     'research-to-backlog',
     'safe-refactor',
     'shadow-architecture-suite',
+    'ui-delivery',
   ];
   const execution = spawnSync('npm', ['run', 'pack:validate'], { cwd: REPO_ROOT, encoding: 'utf8' });
   assert.equal(execution.status, 0, execution.stderr);

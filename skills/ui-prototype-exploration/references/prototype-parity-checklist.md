@@ -1,8 +1,7 @@
 # Prototype Differentiation and Parity Checklist
 
-Use this reference when authoring divergent HTML prototypes, structuring the
-review switcher, or verifying visual parity between an approved prototype and
-production code.
+Use this reference when comparing divergent interactive prototypes or handing
+off an approved target for production parity checks.
 
 ## Contents
 
@@ -23,6 +22,7 @@ surface styling.
 | Information hierarchy | Summary KPIs first vs. action queue first vs. timeline/feed primary | Same block order with different font family |
 | Interaction model | Inline editing vs. slide-over inspector drawer vs. step-by-step wizard | Same form with alternate button fill |
 | Density and scanning | High-density data table vs. scannable summary cards vs. progressive disclosure | Same card grid with tighter padding only |
+| Game UI journey | Pause-first inventory with comparison drawer vs. a quick-select overlay with a separate detail screen | Same menu and focus graph with different HUD art |
 
 Rejection rule: if hiding color and typography leaves two prototypes with the
 same wireframe and navigation flow, treat them as duplicates and replace one
@@ -38,11 +38,13 @@ Before creating prototypes:
 2. **Use realistic mocked data.** Include realistic names, multi-line titles,
    large numeric values, empty states, loading skeletons, and error banners.
    Avoid lorem ipsum and dead buttons.
-3. **Support desktop and mobile viewports.** Every prototype must include
+3. **Cover supported profiles.** Every HTML prototype must include
    `<meta name="viewport" content="width=device-width, initial-scale=1">` and
    usable responsive behavior at both desktop (`>= 1280px`) and mobile
-   (`~390px`) widths without horizontal overflow.
-4. **Build a self-contained switcher `index.html`.** Place it in the scratch
+   (`~390px`) widths when both are supported targets. For games, capture the
+   target aspect, safe area, text scale, and action/focus paths; declare what
+   a simulated control can and cannot demonstrate.
+4. **Build a review entry point.** Place a web switcher `index.html` in the scratch
    directory alongside the prototypes so reviewers can open it locally with zero
    build steps:
    - Direction selector bar linking or framing each prototype (`option-a.html`,
@@ -51,6 +53,8 @@ Before creating prototypes:
      side-by-side review.
    - Short tradeoff table summarizing what each direction optimizes and what it
      sacrifices.
+   For an engine prototype, give the isolated scene or checkpoint, selector,
+   input instructions, and the same scenario and tradeoff notes.
 
 ## Convergence, hybridization, and cleanup
 
@@ -62,10 +66,9 @@ When the reviewer picks a direction or asks to combine elements across options:
 2. **Produce one target artifact.** Save the converged target prototype cleanly
    (for example `chosen.html`) and confirm explicit approval before editing
    production source files.
-3. **Delete superseded scratch files before implementation.** Remove every
-   rejected direction (`option-*.html`) and stale helper before writing
-   production code. Verify with `git status` that scratch prototype files are
-   not staged alongside production changes.
+3. **Delete superseded scratch files before implementation.** Remove only
+   the known, owned rejected directions and stale helpers. Verify with
+   `git status` that scratch prototype files are not staged with production changes.
 
 ## Production parity rubric and handoff
 
@@ -79,19 +82,20 @@ to the approved prototype:
 | Visual density | Padding, row height, card rhythm, and whitespace density match without accidental bloat or crowding. |
 | Interactive flows | Tabs, filters, drawers, modals, empty/loading/error states, and focus transitions work as prototyped. |
 | Responsive behavior | Desktop (`>= 1280px`) and mobile (`~390px`) breakpoints collapse cleanly with zero clipping or overflow. |
+| Game UI behavior | HUD safe zones, focus and back paths, overlays and input modes work at target profiles; mocked inputs are not hardware evidence. |
 | Theme and tokens | Production implementation uses the app's canonical design tokens rather than hardcoded scratch values. |
 
-### Handoff to `browser-ui-verification`
+### Runtime parity handoff
 
 Do not claim production completion from code inspection or unit tests alone.
-Hand off to `browser-ui-verification` with:
+Hand off to `browser-ui-verification` or `game-ui-verification` with:
 
 1. The approved target prototype path (or reference screenshots) and the live
-   production route/URL.
-2. Both desktop and mobile viewport targets for side-by-side screenshot parity
+   target route/URL or running game scene and revision.
+2. Matching desktop/mobile or game display profiles for side-by-side visual
    checks.
-3. The list of interactive states (filters, drawers, modals, empty/error states)
-   that must be exercised during verification.
+3. The named journey, interactive states, and action traces to exercise,
+   including relevant cancel, recovery, or device-specific transitions.
 4. Any intentional deviations explicitly approved by the requester.
 
 Delete remaining temporary prototype scratch files after parity passes unless

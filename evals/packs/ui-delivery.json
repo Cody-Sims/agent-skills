@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-delivery-composition",
+  "version": "1.0.1",
+  "source": {
+    "registrySha256": "dd8d5040e2d6ef75456f913203416fe2a3fae77f2494175abc63c113821793f2",
+    "memberTreeSha256": "e63862fe50fa1527818ec0d8d2526a123ffe7352c48c87eee0909551eacbf740",
+    "suitePath": "evals/packs/ui-delivery.json"
+  },
+  "pack": {
+    "name": "ui-delivery",
+    "version": "1.0.1",
+    "members": [
+      { "name": "ui-design-direction", "version": "1.0.1" },
+      { "name": "ui-design-review", "version": "1.0.1" },
+      { "name": "ui-design-system", "version": "1.0.1" },
+      { "name": "ui-implementation-standards", "version": "1.0.1" },
+      { "name": "ui-prototype-exploration", "version": "1.1.1" },
+      { "name": "verification-before-completion", "version": "1.4.1" }
+    ],
+    "handoffs": [
+      { "from": "ui-design-system", "to": "ui-design-direction" },
+      { "from": "ui-design-direction", "to": "ui-prototype-exploration" },
+      { "from": "ui-prototype-exploration", "to": "ui-implementation-standards" },
+      { "from": "ui-implementation-standards", "to": "ui-design-review" },
+      { "from": "ui-design-review", "to": "verification-before-completion" }
+    ]
+  },
+  "adapter": {
+    "id": "deterministic-pack-fixture-v1",
+    "kind": "fixture",
+    "entrypointSha256": "c2ec7dcb47345ad129abfd58c7824c2ef6e97e30107ac0dae367a71f4b6d5d8d",
+    "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
+    "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
+  },
+  "trials": 3,
+  "thresholds": null,
+  "cases": [
+    {
+      "id": "ui-delivery-c01",
+      "split": "training",
+      "kind": "positive",
+      "prompt": "Trace the design tokens that actually style our reaction panel before we choose any new UI conventions.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction"],
+      "handoff": null
+    },
+    {
+      "id": "ui-delivery-c02",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "We have our contract. Define the visual direction for the site so visitors can compare two membership options and understand the commitment before choosing.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-design-system"],
+      "handoff": { "from": "ui-design-system", "to": "ui-design-direction" }
+    },
+    {
+      "id": "ui-delivery-c03",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "The brief and controller paths are approved. Build interactive variants of the inventory, preview, confirm, and return sequence so we can compare before coding.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-design-direction"],
+      "handoff": { "from": "ui-design-direction", "to": "ui-prototype-exploration" }
+    },
+    {
+      "id": "ui-delivery-c04",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "We've picked the checkout prototype. Implement the approved UI with our shared controls and the agreed error and recovery paths.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-prototype-exploration"],
+      "handoff": { "from": "ui-prototype-exploration", "to": "ui-implementation-standards" }
+    },
+    {
+      "id": "ui-delivery-c05",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "The player frames and controller traces are attached. Review the supplied captures for HUD clarity and explain any task friction. Stay read-only.",
+      "expected": ["ui-design-review"],
+      "excluded": ["ui-implementation-standards"],
+      "handoff": { "from": "ui-implementation-standards", "to": "ui-design-review" }
+    },
+    {
+      "id": "ui-delivery-c06",
+      "split": "validation",
+      "kind": "positive",
+      "prompt": "The critic's required findings are resolved. Run the final verification and match evidence to the current UI revision before calling it done.",
+      "expected": ["verification-before-completion"],
+      "excluded": ["ui-design-review"],
+      "handoff": { "from": "ui-design-review", "to": "verification-before-completion" }
+    },
+    {
+      "id": "ui-delivery-c07",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "The styles disagree and we don't know which values are authoritative. Document the canonical visual rules; do not propose a new look yet.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction"],
+      "handoff": { "from": "ui-design-system", "to": "ui-design-direction" }
+    },
+    {
+      "id": "ui-delivery-c08",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "We haven't agreed what visitors should learn first. Write the direction brief only; we aren't ready for mockups.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-prototype-exploration"],
+      "handoff": { "from": "ui-design-direction", "to": "ui-prototype-exploration" }
+    },
+    {
+      "id": "ui-delivery-c09",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Compare the clickable UI flows for billing, including failure and retry. We haven't picked one and haven't authorized any product edits.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-implementation-standards"],
+      "handoff": { "from": "ui-prototype-exploration", "to": "ui-implementation-standards" }
+    },
+    {
+      "id": "ui-delivery-c10",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Finish the production UI changes and arrange the Playwright recapture. Current captures predate the repair and should not be given to the critic.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-review"],
+      "handoff": { "from": "ui-implementation-standards", "to": "ui-design-review" }
+    },
+    {
+      "id": "ui-delivery-c11",
+      "split": "validation",
+      "kind": "near-miss",
+      "prompt": "Criticize the rendered checkout against the approved brief. The label still confuses buyers; don't sign off on the current revision.",
+      "expected": ["ui-design-review"],
+      "excluded": ["verification-before-completion"],
+      "handoff": { "from": "ui-design-review", "to": "verification-before-completion" }
+    },
+    {
+      "id": "ui-delivery-c12",
+      "split": "validation",
+      "kind": "negative",
+      "prompt": "Determine why our nightly database export got slower. No interfaces or rendered screens changed.",
+      "expected": [],
+      "excluded": ["ui-design-direction", "ui-design-review", "ui-design-system", "ui-implementation-standards", "ui-prototype-exploration", "verification-before-completion"],
+      "handoff": null
+    }
+  ]
+}

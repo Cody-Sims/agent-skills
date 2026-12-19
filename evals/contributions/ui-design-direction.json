@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skill": "ui-design-direction",
+  "expertiseSources": [
+    { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records subject-specific visual direction and existing product context techniques from frontend-design and Impeccable." }
+  ],
+  "comparison": null,
+  "exception": null
+}

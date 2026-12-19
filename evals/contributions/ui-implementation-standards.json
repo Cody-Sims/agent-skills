@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skill": "ui-implementation-standards",
+  "expertiseSources": [
+    { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records web and game guidance for observable interaction, layout, focus, and accessibility invariants." }
+  ],
+  "comparison": null,
+  "exception": null
+}

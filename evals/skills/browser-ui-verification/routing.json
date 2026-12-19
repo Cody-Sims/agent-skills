@@ -58,6 +58,20 @@
       "prompt": "Generate three distinct interactive UI layout prototypes to explore visual directions for a new analytics workspace before choosing a design.",
       "expected": ["ui-prototype-exploration"],
       "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "validation-positive-dom-with-game-host",
+      "split": "validation",
+      "prompt": "Run Playwright visual UAT on our browser game's HTML account overlay at small and wide sizes. The canvas game itself is out of scope.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["game-ui-verification", "ui-design-review"]
+    },
+    {
+      "id": "validation-negative-canvas-only",
+      "split": "validation",
+      "prompt": "The game runs in a browser but the test is for the in-canvas HUD and controller navigation. Play through the scene and verify the actual game UI.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["browser-ui-verification"]
     }
   ]
 }

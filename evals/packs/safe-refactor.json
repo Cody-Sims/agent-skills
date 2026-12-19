@@ -3,7 +3,7 @@
   "name": "safe-refactor-composition",
   "version": "1.8.1",
   "source": {
-    "registrySha256": "56a8607b78f9cb7e8a3951cdf87627cec9110f896de87a1e0d295fb824bffbb7",
+    "registrySha256": "dd8d5040e2d6ef75456f913203416fe2a3fae77f2494175abc63c113821793f2",
     "memberTreeSha256": "cd633d7c57a25b177bf92a1a06fd2e810082682d757b78f4f62b30390ee374b1",
     "suitePath": "evals/packs/safe-refactor.json"
   },
@@ -46,7 +46,7 @@
   "adapter": {
     "id": "deterministic-pack-fixture-v1",
     "kind": "fixture",
-    "entrypointSha256": "e51b87f2771558cf73f0fbea1c37435d921149ba782f3d940b9c11708edf66e1",
+    "entrypointSha256": "c2ec7dcb47345ad129abfd58c7824c2ef6e97e30107ac0dae367a71f4b6d5d8d",
     "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
     "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
   },

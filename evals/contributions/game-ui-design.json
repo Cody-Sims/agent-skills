@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skill": "game-ui-design",
+  "expertiseSources": [
+    { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records Xbox and Game Accessibility Guidelines for navigation, cue redundancy, readability, and control alternatives." }
+  ],
+  "comparison": null,
+  "exception": null
+}
