@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "game-ui-verification",
+  "skillSha256": "6133e1a726f852401d154a1a564f9faa89123d4207e581b491eb52edb75775ed",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill verifies rendered game UI in a running build or play session, keeping editor, emulator, simulated-input and physical-device evidence separate, rejecting stale or mismatched captures as closure, using isolated synthetic saves and accounts, and marking unavailable targets unverified while independent cells continue. This is an experimental entry under the maintainer's safety exception, not measured uplift: the preregistered final comparison tied on the gate model at 95.83% for both arms (docs/provenance/ui-delivery.md)."
+}

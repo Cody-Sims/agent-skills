@@ -3,7 +3,7 @@
   "name": "shadow-architecture-suite-composition",
   "version": "1.1.1",
   "source": {
-    "registrySha256": "48ad4a19365e1ad650f358e5af8021a6fef231b4e960e8e297a54416b9dab2da",
+    "registrySha256": "d2c76a41d934dfe34af9dd82ad0525b6dac5a9b15e8b7c6224b23b66be826d73",
     "memberTreeSha256": "9a332450ae4e5a2de7d82089d41a240189357d8fe59fbb8f25fa7080f56950b1",
     "suitePath": "evals/packs/shadow-architecture-suite.json"
   },

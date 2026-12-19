@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "ui-design-system",
+  "skillSha256": "f0ae6665fa661d5016eb8251a4b4c33a0c0d3c9bdc8be483ce7207638eeae05d",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill defines or repairs a UI design system and DESIGN.md from the actual tokens and components rather than inventing a parallel system, keeps semantic roles, breakpoints and HUD theme roles tied to real sources, and adds token drift checks. A preregistered paired comparison against no skill improved the gate model from 86.11% to 91.67% with the strong model tied at 100%; the instrument was text-only and is described in docs/provenance/ui-delivery.md."
+}

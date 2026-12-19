@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "skill-eval-design",
+  "skillSha256": "79881b82d8560dd75f6eb9ffd3651af997bc28c903dcf9f2c40fd60704acaa38",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill designs, audits and reports paired baseline-versus-candidate skill evaluations so that a pass can fail honestly: preregistration before spending, sealed finals and frozen trees, no edits to prompts, fixtures, oracles or model lists after a run, stopping on transport, receipt or grader failures without retrying uncertain billed attempts, and reporting every run. This is an experimental entry under the maintainer's safety exception, not measured uplift: its preregistered final comparison did not complete because a frozen oracle returned an undefined result for an unresolved citation, and a repaired, separately preregistered comparison is a planned follow-up (docs/provenance/ui-delivery.md)."
+}

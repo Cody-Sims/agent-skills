@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "ui-implementation-standards",
+  "skillSha256": "d6f329a41fa4868ec9df59637d20571f45116d389e7060198c69a682c344348d",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill implements approved UI or repairs a shared defect class at its narrowest seam: it reproduces the defect, enumerates every consumer of the mechanism, keeps negative controls, forbids hiding clipping or removing focus indicators to clear a gate, preserves explicit empty, pending and error states, and hands off to the matching runtime verifier. This is an experimental entry under the maintainer's safety exception, not measured uplift: the preregistered final comparison tied on the gate model at 81.25% for both arms (docs/provenance/ui-delivery.md)."
+}

@@ -3,7 +3,7 @@
   "name": "research-to-backlog-composition",
   "version": "1.0.3",
   "source": {
-    "registrySha256": "48ad4a19365e1ad650f358e5af8021a6fef231b4e960e8e297a54416b9dab2da",
+    "registrySha256": "d2c76a41d934dfe34af9dd82ad0525b6dac5a9b15e8b7c6224b23b66be826d73",
     "memberTreeSha256": "9b4fd45cf5aa1bfe1c3aeb6ca5e565546fc209fec5cd928e81a25d22d0caaea3",
     "suitePath": "evals/packs/research-to-backlog.json"
   },

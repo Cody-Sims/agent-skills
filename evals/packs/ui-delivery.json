@@ -3,7 +3,7 @@
   "name": "ui-delivery-composition",
   "version": "1.0.0",
   "source": {
-    "registrySha256": "48ad4a19365e1ad650f358e5af8021a6fef231b4e960e8e297a54416b9dab2da",
+    "registrySha256": "d2c76a41d934dfe34af9dd82ad0525b6dac5a9b15e8b7c6224b23b66be826d73",
     "memberTreeSha256": "64ed258d44d133b0645dce3951c9fa39e0e028da5473c79bf5ae106c6b359a7d",
     "suitePath": "evals/packs/ui-delivery.json"
   },

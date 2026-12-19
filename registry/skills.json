@@ -117,20 +117,20 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
         "evidence": [
           {
             "type": "structural-validation",
             "reference": "evidence/browser-ui-verification/validation.json",
-            "sha256": "ed75d6a50a1001637831633cdbea2b5bfb37edac4949638c2973250b95144472",
-            "recordedAt": "2026-12-02"
+            "sha256": "09a6e048acae6cba84f46a06dc0a5c6274a72811e9aa0a743bd077e992f3dd64",
+            "recordedAt": "2026-12-19"
           },
           {
             "type": "maintainer-approval",
             "reference": "evidence/browser-ui-verification/approval.json",
-            "sha256": "bf5fe66ca2a1c50681f3f012e392d9b4234648865cff4498c13cff00491b284b",
-            "recordedAt": "2026-12-02"
+            "sha256": "c055be7db8b137b1abc2aafea0f062018b12b7c7bf1e6faf534c75342b0b264d",
+            "recordedAt": "2026-12-19"
           }
         ]
       },
@@ -761,9 +761,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/game-ui-design/validation.json",
+            "sha256": "4f0c5e39ceb74c7e7388a40401cdf222abd1bdccb4f2326747cea21922d63c44",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/game-ui-design/approval.json",
+            "sha256": "8759ec99e92d7689b344359bbed8e178ce15480e5f5c555689182202d9544283",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "planning",
@@ -847,9 +860,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/game-ui-verification/validation.json",
+            "sha256": "cef6ae11c3da63b2c35ab67bd8dfdb45e6a9a7b1e4b8031cef7df4c43a5705a4",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/game-ui-verification/approval.json",
+            "sha256": "623270f749aca237f607bda3e849061024c515b7c1db86b7e249e76b5b17d281",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "quality",
@@ -2747,9 +2773,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/skill-eval-design/validation.json",
+            "sha256": "6d1a2176d08ab2aa44b77aabf2b9097af3ab96990f6e95d16ef3d8a55f8f5280",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/skill-eval-design/approval.json",
+            "sha256": "4f013adcff2c48c8fcc09c683437aa4f5437039bf7771e2df959f937f77d4aa2",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "quality",
@@ -3002,9 +3041,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-design-direction/validation.json",
+            "sha256": "d1cd8ef3fdf61ebc933c7cd98d38b68c1fe0a6cf88bf1d6bf69dfdce4684d15d",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-design-direction/approval.json",
+            "sha256": "b7a32550f22ea7c110ba6f18b3840af50d863fc80987a1054f70943c0f747dc0",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "planning",
@@ -3087,9 +3139,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-design-review/validation.json",
+            "sha256": "4eebfe4720ee672249e8f346f0be4d3634ca37a2a2c451cc3dfc6d46522f48d8",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-design-review/approval.json",
+            "sha256": "a68e5ea928228c563d797ad6621382bffb97529682cd4b4f885dbcfddaa40f6a",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "quality",
@@ -3173,9 +3238,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-design-system/validation.json",
+            "sha256": "8c92a851fbef3a8d348952e2a01836b9769262464ab0196179dabe53a10a6e82",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-design-system/approval.json",
+            "sha256": "cac95e65f2ba16be6242f19a148b9ad08a00d4a014393768f2bd7e3dcb810077",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "planning",
@@ -3258,9 +3336,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-implementation-standards/validation.json",
+            "sha256": "c1cd11c191c73d020ae53c288556d943554422ed837e540b82631a57eb67cc84",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-implementation-standards/approval.json",
+            "sha256": "16b5e36d629ae7bb93f42af4584b71830c585cf8320d3d626f7107773f1fbfb8",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "engineering",
@@ -3345,20 +3436,20 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
         "evidence": [
           {
             "type": "structural-validation",
             "reference": "evidence/ui-prototype-exploration/validation.json",
-            "sha256": "2b3fa8cbc3f147da9f60c8b16ec87038c48bc149a1dd2f732047ad2ddd3530cc",
-            "recordedAt": "2026-12-02"
+            "sha256": "0c94e9b45765c96af2ac0ff5a567316ee736169b3db9c161705aef99352857d2",
+            "recordedAt": "2026-12-19"
           },
           {
             "type": "maintainer-approval",
             "reference": "evidence/ui-prototype-exploration/approval.json",
-            "sha256": "addf0684c44cf098db00ae577035089b4a2f40a5f078a3a4de1d7a05f2c706d1",
-            "recordedAt": "2026-12-02"
+            "sha256": "2b1111f57b0798b0aa35bbcfa03c74387915f6b0becb7794ccdf4c453e591e65",
+            "recordedAt": "2026-12-19"
           }
         ]
       },
