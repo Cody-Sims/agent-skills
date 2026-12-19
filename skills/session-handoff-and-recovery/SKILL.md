@@ -3,7 +3,7 @@ name: session-handoff-and-recovery
 description: "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow)."
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -46,14 +46,18 @@ durable handoffs on pause or split.
    verification commands and statuses (`passed`, `failed`, or `not-run`),
    active blockers, and the next safe command using the
    [handoff template](assets/handoff-template.md). Exclude secrets, credentials,
-   raw transcripts, and unverified claims.
+   raw transcripts, and unverified claims. Use an authorized session artifact
+   or existing checkpoint. Do not invent a repository path or post externally
+   to save a handoff. If there is no authorized durable destination, return
+   the handoff inline and state that it was not saved.
 5. **Resume authorized ready work after reconciliation.** A resume request
    authorizes continuation of the existing task, not just a status report or
    replay of uncertain writes. Execute the next safe owned action without a
    generic continue prompt. Block an uncertain external operation and its true
    dependents while continuing independent authorized work. Stop for an explicit
    user pause, exhausted ready work, or a genuine global safety/resource limit.
-   A handoff-only request ends with the handoff; do not resume against that request.
+   For a handoff-only request, reconcile state read-only and record the handoff.
+   Leave pending changes and unrun delivery gates pending.
 
 ## Scope boundaries
 

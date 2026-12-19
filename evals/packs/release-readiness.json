@@ -3,7 +3,7 @@
   "name": "release-readiness-composition",
   "version": "1.7.1",
   "source": {
-    "registrySha256": "11b05c598bcc17da11bda3113ca24bfa5428ee8e950958b12510475dc7e8b97c",
+    "registrySha256": "8ab2f3cde4a69445e105521779d1784a044582a2f736170b5e93117800d9bf62",
     "memberTreeSha256": "8a719c458de147a56cc01aaf094faad1649938dd2ac7d710821af1cee579d0e2",
     "suitePath": "evals/packs/release-readiness.json"
   },

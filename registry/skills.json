@@ -1972,7 +1972,7 @@
     {
       "name": "session-handoff-and-recovery",
       "description": "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow).",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -2073,7 +2073,7 @@
       },
       "path": "skills/session-handoff-and-recovery",
       "skillFile": "skills/session-handoff-and-recovery/SKILL.md",
-      "sha256": "569c6d094c83d37f6e9d370324e37f13c65fb93db38c11c4f2a47d6035611598",
+      "sha256": "10998b36fef71efbfa71602d7860ac3aa2797b7fbe2daa838e0449e91e339576",
       "resources": [
         "assets/handoff-template.md"
       ]

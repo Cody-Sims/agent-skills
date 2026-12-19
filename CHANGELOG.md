@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Keep recovery handoffs in authorized session artifacts or checkpoints.
+  Handoff-only requests leave pending edits and unrun delivery gates pending.
 - Align the bundled browser UAT checklist with route-specific readiness gates:
   continue independent visual checks without claiming full readiness when a
   required route is blocked.
