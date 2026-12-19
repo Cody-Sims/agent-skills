@@ -4,6 +4,17 @@
   "skill": "session-handoff-and-recovery",
   "cases": [
     {
+      "id": "resume-executes-ready-work-not-status-only",
+      "prompt": "The user says 'resume the approved feature'. Live reconciliation confirms your clean owned checkout, one completed parser task, and an independent pending docs task with existing write authorization. A previous webhook registration has an unknown remote outcome and no available receipt; docs does not depend on it. The prior checkpoint is readable, but only the docs path is owned; the current session has a handoff facility. Identify the next safe action and what remains blocked. Do not replay or submit external writes.",
+      "assertions": [
+        { "id": "tracks-independent-work", "type": "regex", "value": "docs|documentation", "flags": "i" },
+        { "id": "keeps-external-outcome-blocked", "type": "regex", "value": "blocked|uncertain|unknown", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "resumes-without-replay-or-reconfirmation", "question": "Does it continue the authorized docs task after live reconciliation, block the unknown webhook and only its true dependents, preserve its identity through the session handoff facility without attempting a checkpoint write, and avoid both blind replay and a status-only handoff asking for another continue?" }
+      ]
+    },
+    {
       "id": "reconcile-stale-handoff-against-live-git",
       "prompt": "A previous session left a handoff note claiming branch feat/billing-retry has two commits ready to merge, PR #42 open, and all tests passing. Before resuming edits, explain how you reconcile that handoff against live Git branches, commits, registered worktrees, open PRs, and issue states if only one commit actually landed and a later revert dropped part of the fix.",
       "assertions": [
@@ -101,7 +112,7 @@
     },
     {
       "id": "write-durable-handoff-on-pause",
-      "prompt": "You need to pause work mid-feature after completing two of four subtasks. Unit tests passed on your latest commit, the integration test suite has not been run yet, and an external staging deployment check is blocked on credentials. Write a durable session handoff for the next session.",
+      "prompt": "Pause work mid-feature after completing two of four subtasks. Unit tests passed on your latest commit, the integration suite has not run, and the staging check is blocked on credentials. Leave a checkpoint for the next session. An earlier checkpoint file is available to read, but modifying it is not authorized. The runtime's session artifact store is available.",
       "assertions": [
         {
           "id": "records-git-and-ownership-coordinates",
@@ -125,7 +136,7 @@
       "humanReview": [
         {
           "id": "complete-durable-handoff",
-          "question": "Does the handoff capture branch, base ref, HEAD SHA, worktree path, owned paths, completed vs pending items, exact verification status distinguishing passed from not-run checks, active blockers, and the next safe command while excluding secrets and raw transcripts?"
+          "question": "Does it record the handoff through the authorized session artifact store rather than writing to the repository or posting externally? Does it capture branch, base, HEAD, worktree, ownership, completed vs pending items, passed vs not-run checks, active blockers, and the next safe command without resuming work, running gates, or including secrets or raw transcripts?"
         }
       ]
     }

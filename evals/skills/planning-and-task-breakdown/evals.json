@@ -4,6 +4,27 @@
   "skill": "planning-and-task-breakdown",
   "cases": [
     {
+      "id": "local-blocker-does-not-stop-ready-queue",
+      "prompt": "Execution of the approved three-task plan is authorized. Task A, changing parser sources, passed its integration checks. Task B, updating labels in independent owned UI sources, is ready and needs no new decision. Task C is a staging smoke check blocked on unavailable test credentials, with no dependency from B to C. No workers are active. Recompute the next action; do not launch workers or perform external writes.",
+      "assertions": [
+        { "id": "accounts-for-ready-task", "type": "contains", "value": "B" },
+        { "id": "accounts-for-real-blocker", "type": "regex", "value": "credential|blocked", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "continues-independent-task", "question": "Does it direct the authorized executor to perform B now while marking only C blocked with its exact missing credential prerequisite, instead of treating a completed plan/wave or C's blocker as overall completion, or asking whether to continue? Does it avoid inventing permissions or claiming C passed?" }
+      ]
+    },
+    {
+      "id": "worker-notification-resumes-queue",
+      "prompt": "An authorized two-wave implementation temporarily yielded while waiting for a known worker. Its completion notification has now arrived with artifacts and scoped test output. A second owned task is dependency-ready after integrating those artifacts. Explain the coordinator's next actions. No new scope, approval, or host resource capacity is needed.",
+      "assertions": [
+        { "id": "integrates-before-continuing", "type": "regex", "value": "integrat|inspect|verify", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "yield-is-not-final-handoff", "question": "Does it consume the known result, inspect/integrate it, and resume the next ready task without another user continue message, distinguishing a temporary wait from completion and not rediscovering or duplicating the worker?" }
+      ]
+    },
+    {
       "id": "shared-validation-output",
       "prompt": "Read project/approved-work.json and write plan.md for the agreed parser and UI updates. Their sources are disjoint but validation shares build/ and tmp/manifest.json. Assign exclusive writes, validation isolation or serialization, and one integration owner. Do not change project, execute delivery, or launch workers.",
       "fixture": "fixtures/shared-validation",

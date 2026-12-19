@@ -52,6 +52,11 @@ runtime is untested, a human review is pending, or any required result has
 regressed. An explicit unsupported-runtime skip is evidence about
 compatibility, not a passing smoke test for an applicable runtime.
 
+For a manual change, the
+[sole maintainer can record approval](../CONTRIBUTING.md#manual-review-with-one-maintainer)
+after reviewing the exact candidate and its evidence. This does not change the
+evidence required for a tier decision.
+
 ## Maturity evidence
 
 `registry/maturity.json` is the source manifest. `registry/skills.json` is

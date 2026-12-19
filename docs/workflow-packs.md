@@ -16,9 +16,9 @@ requests, and combined context accounting.
 Use a pack name or exact `name@version`:
 
 ```bash
-npm run install:pack -- feature-delivery@1.7.0
-npm run install:pack -- issue-backlog-delivery@1.1.0
-npm run install:pack -- research-to-backlog@1.0.1
+npm run install:pack -- feature-delivery@1.7.2
+npm run install:pack -- issue-backlog-delivery@1.1.1
+npm run install:pack -- research-to-backlog@1.0.3
 npm run check:pack -- feature-delivery
 npm run uninstall:pack -- feature-delivery
 ```
@@ -30,19 +30,19 @@ member-version-mismatched packs fail before mutation. `list` reports available
 packs and the target receipt's catalog and pack selections; `list --pack NAME`
 reports that pack's exact members.
 
-`safe-refactor@1.8.0` follows exploration, refactoring, review, and completion
+`safe-refactor@1.8.1` follows exploration, refactoring, review, and completion
 verification. Refactoring starts from a passing baseline and any needed
 characterization, not an artificial failing new-behavior test. Actual defects
 or behavior changes leave this pure-refactor chain for an appropriate tested
 workflow. TDD remains part of `feature-delivery`.
 
-`issue-backlog-delivery@1.1.0` chains `issue-backlog-authoring`,
+`issue-backlog-delivery@1.1.1` chains `issue-backlog-authoring`,
 `planning-and-task-breakdown`, `parallel-worktree-delivery`,
 `verification-before-completion`, and `git-and-pr-workflow` for end-to-end
 tracker backlog execution; see [`docs/custom-agent-patterns.md`](custom-agent-patterns.md)
 for an optional `issue-fleet-coordinator` custom-agent template.
 
-`research-to-backlog@1.0.1` chains `web-research-and-verification`,
+`research-to-backlog@1.0.3` chains `web-research-and-verification`,
 `requirements-and-spec-writing`, `visual-html-briefing`, and
 `issue-backlog-authoring` to turn cited discovery into scannable review
 briefings and deduplicated backlog issues.

@@ -8,6 +8,27 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Document manual review by a sole maintainer without waiving validation,
+  promotion evidence, or automated workflow protections.
+- Use the session handoff recorder for a checkpoint-and-pause request instead
+  of treating the old checkpoint file as a write destination.
+- Review draft specifications by reading the text instead of attempting delivery
+  gates. Use the authorized session handoff facility without probing writes to
+  checkpoints whose permissions have not been established.
+- Keep recovery handoffs in authorized session artifacts or checkpoints.
+  Handoff-only requests leave pending edits and unrun delivery gates pending.
+- Align the bundled browser UAT checklist with route-specific readiness gates:
+  continue independent visual checks without claiming full readiness when a
+  required route is blocked.
+- Clarify continuation across six skill phase boundaries: approved specifications
+  and completed plans no longer stand in for authorized implementation; audit
+  and browser workers retain read-only roles while coordinators carry repairs
+  through verification. Require evidence-backed, dependency-local blockers and
+  resume ready work after worker notifications or session reconciliation without
+  generic continue prompts. Add synthetic regression scenarios and update exact
+  workflow-pack pins without claiming model uplift. Retain
+  historical browser/recovery approval artifacts without applying their verified
+  maturity to changed skill trees pending fresh independent review.
 - Reject declared Shadow derived output with an empty source list as stale
   provenance; optional collection omission and matching sources remain valid.
 - Correct interacting-input reduction and untestable bisect midpoints; account

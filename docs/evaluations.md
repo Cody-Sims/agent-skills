@@ -125,11 +125,11 @@ For contribution evidence, place a reviewed and sanitized result under a root
 `evals/results/` path and reference its committed suite. The contribution
 validator recomputes metrics and verifies the artifact's suite hash, candidate
 complete skill-tree hash, declared rates, skill identity, and completed human
-review.
-These checks establish integrity, not run authenticity. Required CI, CODEOWNERS,
-and branch protection must ensure the evidence was produced and reviewed through
-the approved process; a contributor can otherwise hand-author internally
-consistent JSON.
+review. These checks establish integrity, not run authenticity. A human must
+review how the evidence was produced, not just its JSON. For manual contributions,
+follow the [maintainer review procedure](../CONTRIBUTING.md#manual-review-with-one-maintainer).
+Hosted improvement automation must still meet its
+[required protections](continuous-improvement-runbook.md#repository-prerequisites).
 
 Declare `previous-release` only for a paired artifact with a distinct baseline
 skill tree hash. The reviewer must confirm that hash against the selected

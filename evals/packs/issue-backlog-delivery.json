@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "issue-backlog-delivery-composition",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "source": {
-    "registrySha256": "e34ee469f83d22aee5e9f8a29a17c357fd5e5ece317a615a617bcba8f34cdf14",
-    "memberTreeSha256": "b01a981e8e61b364517506b59e41b615eb8512ef7ff7519b2a4776e4e98aa4cb",
+    "registrySha256": "56a8607b78f9cb7e8a3951cdf87627cec9110f896de87a1e0d295fb824bffbb7",
+    "memberTreeSha256": "6f5862d75b4dd30c1719ad949110b90b88464ade2b859c157b5997cbca32f167",
     "suitePath": "evals/packs/issue-backlog-delivery.json"
   },
   "pack": {
     "name": "issue-backlog-delivery",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "members": [
       {
         "name": "git-and-pr-workflow",
@@ -25,11 +25,11 @@
       },
       {
         "name": "planning-and-task-breakdown",
-        "version": "1.3.0"
+        "version": "1.3.1"
       },
       {
         "name": "verification-before-completion",
-        "version": "1.4.0"
+        "version": "1.4.1"
       }
     ],
     "handoffs": [

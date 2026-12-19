@@ -3,7 +3,7 @@ name: verification-before-completion
 description: "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before claiming edits, fixes, builds, tests, or subagent deliverables are done, fixed, passing, working, or ready; evidence must match the current state and claimed scope. Not for read-only lookups or exploratory answers."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -12,6 +12,8 @@ metadata:
 
 Do not claim success from expectation, stale evidence, or a worker's summary.
 Verify the final relevant state without rerunning unchanged checks ceremonially.
+Verification governs completion claims; it does not turn a repairable failed
+check into a reason to abandon an authorized implementation.
 
 ## Procedure
 
@@ -55,6 +57,15 @@ Verify the final relevant state without rerunning unchanged checks ceremonially.
    lower-priority or structural findings discovered during execution. When UI,
    push, issue closure, or deployment is in scope, verify the actual rendered,
    pushed, or deployed state and confirm no regressions to existing behavior.
+   Classify remaining items as actionable, waiting on a known active operation,
+   genuinely blocked, or outside the agreed scope. A blocker needs an observed
+   missing prerequisite, permission, decision, ownership conflict, or hard limit
+   plus its affected items and next safe action; "not attempted", lower priority,
+   a failed first attempt, or a completed skill phase is not a blocker.
+   Repair in-scope failures and rerun affected checks when authorized; continue
+   independent safe work while a local blocker persists. Preserve real user
+   pauses, approval gates, read-only roles, and host limits. Add newly found work
+   only when required by the request or tightly coupled to the change.
 9. Widen or repeat checks for failures, integration risk, changed tested state,
    or required gates, not merely a new handoff. Preserve every required case and
    assertion; disclose pre-existing or unavailable checks rather than hiding them.

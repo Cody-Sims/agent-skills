@@ -3,7 +3,7 @@ name: planning-and-task-breakdown
 description: "Plans approved multi-step work as verifiable outcomes with dependencies, file ownership, and safe parallel boundaries. Use when breaking down an agreed spec, sequencing delivery, or coordinating parallel tasks; not for unresolved requirements or a small direct edit."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -12,6 +12,9 @@ metadata:
 
 Turn agreed requirements into the smallest useful execution plan. A clear edit
 answerable in two to five direct calls does not need a task tree or workers.
+Planning-only requests end with a plan. When execution is already authorized,
+planning is an intermediate phase; proceed to the first ready task without
+asking for approval already supplied.
 
 ## Workflow
 
@@ -54,10 +57,20 @@ answerable in two to five direct calls does not need a task tree or workers.
 10. Consolidate results, inspect the combined change, and run shared gates once
     after integration unless repository rules require intermediate gates. Do not
     treat successful worker checks as proof of integrated correctness.
+11. Recompute the ready queue after each result or blocker. A blocked task blocks
+    its true dependents, not independent owned work. Record the failed
+    prerequisite and next safe action; exhaust authorized ready work before a
+    partial handoff. Waiting for known active workers is a temporary yield, not
+    completion: on their notification, consume results and resume the queue.
+    Never invent a worker, retry cap, or permission to bypass host resource limits.
 
 ## Output
 
 Return the ordered task list, safe parallel sets with exclusive ownership, and
-remaining dependency or coverage risks. Use a compact table when sufficient.
+remaining dependency or coverage risks for planning-only work. For authorized
+execution, return actual completed versus blocked outcomes after the ready queue
+is exhausted, not a plan or an offer to run the next wave. User pauses, missing
+consequential approval, and hard safety/resource limits still take precedence.
+Use a compact table when sufficient.
 Use [the plan template](assets/plan-template.md) for a requested durable plan;
 do not create an unrequested planning file.

@@ -11,6 +11,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The specification workflow prevents an unapproved draft or unavailable requester from becoming authorization for implementation. Optional agreement evidence must identify the actual approved specification version and review; earlier agreement cannot authorize a revised retention policy. Consequential policy, security, and rollout choices remain requester-owned and observable. This requests a safety exception, not invented agreement, completed review, or measured quality uplift."
+    "rationale": "The specification workflow prevents an unapproved draft or unavailable requester from becoming authorization for implementation. Optional agreement evidence must identify the actual approved specification version and review; earlier agreement cannot authorize a revised retention policy. Consequential policy, security, and rollout choices remain requester-owned and observable. An unchanged approved specification hands control back to an already authorized executor without redundant consent or falsely calling the spec delivery; read-only workers never gain write permissions. This requests a safety exception, not invented agreement, completed review, or measured quality uplift."
   }
 }

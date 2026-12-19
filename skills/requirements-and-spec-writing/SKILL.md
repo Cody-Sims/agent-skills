@@ -3,7 +3,7 @@ name: requirements-and-spec-writing
 description: "Turns unclear requests into agreed, testable specifications before implementation. Use when a request is vague or large, scope/acceptance criteria are unclear, or a spec, requirements, or design is requested; not for decomposing an approved spec or a small well-defined edit."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.3"
   author: "Cody-Sims"
   tier: "core"
 ---
@@ -15,6 +15,8 @@ metadata:
 Inputs: the original request/context and any existing-system constraints.
 Output: a requester-agreed specification, or an explicitly unapproved draft with
 open decisions. This skill does not authorize implementation or task execution.
+Distinguish a specification-only request from an already authorized delivery
+request. A skill boundary ends this phase, not the enclosing task.
 
 ## Workflow
 
@@ -41,18 +43,27 @@ open decisions. This skill does not authorize implementation or task execution.
    privacy, trust boundaries, invalid/empty inputs, limits, and failure behavior,
    or explicitly identify the missing decision. Never invent requester-owned
    policy, authorization, data-retention, or rollout choices.
-6. Check section completeness, requirement-to-criterion coverage, constraints,
-   explicit non-goals/assumptions/open questions, and required repository spec
-   gates. Validate against the gathered context; do not run unrelated builds or
-   tests just to produce a specification.
-7. Present for agreement. Resolve consequential open questions or obtain explicit
+6. Review the specification text for section completeness,
+   requirement-to-criterion coverage, constraints, non-goals, assumptions, and
+   open questions. Read back a saved draft rather than calling an execution
+   tool to check it. Draft-only and spec-only requests do not authorize builds,
+   tests, or delivery gates. Run only authorized, repository-required
+   specification checks; leave unapproved checks unrun.
+7. Present for agreement only where agreement is missing. Reuse actual approval
+   of the unchanged specification; do not add a second approval gate or ask for
+   a generic continue. Resolve consequential open questions or obtain explicit
    agreement to carry them forward before implementation. Keep an unapproved
    draft separate from an agreed specification; lack of a reply is not approval.
 
 ## Stop and output
 
-Stop at the specification handoff, not coding or delivery planning. If context,
-interaction, or approval is missing, return a draft and name the blocker.
+For a specification-only request, stop at the specification handoff. For an
+implementation request with agreed requirements and existing execution
+authorization, hand control back to the execution coordinator to proceed with
+planning and implementation in the same task. Do not report the approved spec
+as delivery. An audit-only worker must not acquire write permissions by handoff.
+If context, interaction, or required approval is missing, return a draft and
+name the exact unresolved decision rather than treating all later work as blocked.
 Report the specification, agreement status, brief assumptions with sources where
 available, and open decisions/owners needed before implementation. Claim ready
 only when required checks and requester agreement are evidenced.

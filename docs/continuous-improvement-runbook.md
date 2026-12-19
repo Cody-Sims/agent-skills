@@ -38,6 +38,10 @@ change and does not itself authorize a hosted workflow.
 
 ## Repository Prerequisites
 
+These prerequisites apply to the hosted improvement loop. The
+[manual sole-maintainer review path](../CONTRIBUTING.md#manual-review-with-one-maintainer)
+does not satisfy them or enable that loop.
+
 Before the first pilot, create a GitHub environment named `copilot`. Store any
 future cloud-run secrets only in that environment; the current setup workflow
 requires none. Do not add repository-wide secrets for the agents. If the

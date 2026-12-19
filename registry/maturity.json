@@ -50,8 +50,8 @@
       ]
     },
     "browser-ui-verification": {
-      "status": "verified",
-      "lastEvaluatedAt": "2026-12-02",
+      "status": "unverified",
+      "lastEvaluatedAt": null,
       "evidence": [
         {
           "type": "structural-validation",
@@ -140,8 +140,8 @@
       ]
     },
     "session-handoff-and-recovery": {
-      "status": "verified",
-      "lastEvaluatedAt": "2026-12-02",
+      "status": "unverified",
+      "lastEvaluatedAt": null,
       "evidence": [
         {
           "type": "structural-validation",

@@ -2,9 +2,9 @@
 name: browser-ui-verification
 description: "Verifies rendered web interfaces in a live browser across desktop and mobile viewports, capturing runtime telemetry and inspecting screenshots for layout and visual defects. Use when running visual UAT, checking responsive overflow, console or network errors, accessibility, or prototype parity; not for backend-only unit tests, frontend feature implementation, or general CLI completion checks."
 license: MIT
-compatibility: "Requires a live target URL and headless browser automation (for example, Playwright or an equivalent browser inspection tool); fails closed when browser tooling or target services are unavailable."
+compatibility: "Requires headless browser automation (for example, Playwright or an equivalent browser inspection tool) and live services for each check; unavailable prerequisites block the checks that depend on them."
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -14,14 +14,17 @@ metadata:
 Verify rendered web UI behavior in a live browser before claiming visual or
 interactive readiness. Scope is browser-evidence gathering only, not feature
 implementation, unit testing, or general CLI completion checks.
+For an enclosing implement-and-verify request, this is a verification phase,
+not permission to stop before implementation or after discovering a defect.
 
 ## Procedure
 
 1. **Verify target and service readiness.** Confirm the target URL, active
-   branch or revision, and browser engine/version. Check that both the frontend
-   and dependent backend endpoints respond before capturing evidence. Fail
-   closed when browser tooling, target services, or required fixtures are
-   unavailable; never report a visual pass without live capture.
+   branch or revision, and browser engine/version. Check the frontend and the
+   backend endpoints each route or state depends on before verifying it.
+   Continue ready checks when a route-specific prerequisite is unavailable.
+   Stop if shared browser tooling or another missing prerequisite prevents all
+   checks. Never report a visual pass without live capture.
 2. **Enforce account and session hygiene.** Use synthetic or test accounts in
    isolated disposable browser contexts only. Never use real user credentials,
    production accounts, or logged-in personal browser profiles. Default to
@@ -43,9 +46,18 @@ implementation, unit testing, or general CLI completion checks.
    Compare before/after states or prototype-parity views when applicable, and
    record concrete defects (clipping, overlap, broken layout, contrast, missing
    assets) with route, viewport, and reproduction steps.
-6. **Clean up scratch artifacts.** Delete temporary screenshots, traces, and
+6. **Route failures without a false pass.** For authorized implement-and-verify
+   work, return reproducible defects to the execution coordinator for repair,
+   then recapture and inspect affected routes, states, and viewports after the
+   final change. A verification-only worker reports findings without editing.
+   For missing tooling or services, try documented authorized setup or startup;
+   if still unavailable, block the affected check and dependent readiness claim,
+   not independent checks. Never bypass credentials, isolation, or access limits.
+7. **Clean up scratch artifacts.** Delete temporary screenshots, traces, and
    downloaded files before finishing unless explicitly requested as review or
-   pull-request artifacts.
+   pull-request artifacts. Retain evidence needed for an active repair/recheck
+   until that cycle ends; stop owned temporary services and browser contexts,
+   not pre-existing services.
 
 ## Evidence boundaries
 
