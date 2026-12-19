@@ -3,7 +3,7 @@ name: ui-implementation-standards
 description: "Builds or repairs UI components against a design contract and fixes shared layout or component regressions across affected states. Use when implementing approved website, app, or game UI or fixing a repeated interface defect; not for planning game controls, running verification alone, or design critique."
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.0"
   author: "Cody-Sims"
   tier: experimental
 ---
@@ -29,7 +29,11 @@ or reproduction, and the actual token and component sources first.
    Distinguish same-cause instances from unrelated visual similarities. Trace
    the visible symptom through the owning constraint and its overrides, not
    just a shared class name. Keep a negative control that should retain its
-   existing behavior, such as an intentionally scrollable data grid.
+   existing behavior, such as an intentionally scrollable data grid. For every
+   in-scope instance, record what mounts it, which source and overrides
+   actually take effect, and what the user can perceive in each affected mode.
+   Include conditionally mounted instances even if another instance looks
+   identical.
 3. **Fix at the narrowest shared seam.** Use existing primitives and semantic
    tokens. Add a scoped branch only when an instance has genuinely different
    behavior. For web controls, prefer native semantics, meaningful names,
@@ -45,7 +49,15 @@ or reproduction, and the actual token and component sources first.
    mechanism and configuration; state the basis and name coverage gaps.
    Report expected versus observed outcome per consumer and condition, not
    just that the shared change landed. Check exceptions and an unaffected
-   path when a shared primitive changes.
+   path when a shared primitive changes. Verify source binding and the rendered
+   or perceivable cue separately; a correct token, configuration value, or
+   metadata label is not evidence that the required cue is available. When
+   changing shared behavior, test inherited defaults independently of
+   overrides, then exercise each effective override. Fix the common default
+   when the requirement is common; retain a local override only for a
+   documented exception. If the default cannot be exercised with the supplied
+   evidence, report that gap rather than equating a passing override with a
+   repaired shared rule.
    Do not hide clipping with overflow rules, remove focus indicators, or
    reset a visual baseline just to clear a failing gate.
 5. **Hand off to the correct runtime verifier.** Use `browser-ui-verification`
@@ -59,4 +71,7 @@ or reproduction, and the actual token and component sources first.
 
 Report the shared change, consumers and states covered, regression and
 runtime evidence, and any remaining issues with their scope. No build-only
-or screenshot-only readiness claim.
+or screenshot-only readiness claim. When the requester specifies an output
+artifact, edit set, or file format, deliver exactly that and confirm it is
+present and readable before claiming completion; a prose description is not
+delivery.

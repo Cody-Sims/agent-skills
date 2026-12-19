@@ -3,7 +3,7 @@ name: ui-design-direction
 description: "Develops a visual direction and experience brief for a website, app, or game interface. Use when choosing a look and feel, setting visual hierarchy or art direction, or redesigning a surface; not for comparing interactive prototypes, specifying game input flows, or reviewing rendered work."
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.0"
   author: "Cody-Sims"
   tier: experimental
 ---
@@ -40,6 +40,11 @@ committing to a layout or writing production code.
    product before adding a new visual convention.
 4. **Commit to a direction.** Specify the dominant visual idea, reading order,
    type roles, color and imagery roles, density, and what motion communicates.
+   Treat feasibility as a gate before ranking directions: for each required use
+   state, check together that the layout physically fits, every time-critical
+   cue is available at the same moment, and the next action is possible through
+   an allowed input. Reject a direction that fails any gate even if it fits
+   visually, and recheck all gates when constraints change.
    Show why the first impression fits the subject and priority task. Check the
    lowest-density and crowded cases with real or representative content.
    Repeated cards, decoration, and animation must earn their place; none is
@@ -58,4 +63,7 @@ committing to a layout or writing production code.
 Return a direction brief with the journey, visual and copy choices, references
 and rationale, assumptions, and design acceptance criteria. Stop at the brief
 unless prototyping or implementation is separately in scope. Do not treat
-proposed wording or layout as user-validated.
+proposed wording or layout as user-validated. When the requester specifies an
+output file, format, schema, or destination, deliver exactly that, confirm it
+is present and parses as required before claiming completion, and do not
+substitute prose.

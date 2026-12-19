@@ -3,7 +3,7 @@ name: ui-design-review
 description: "Critiques rendered websites, apps, and game interfaces for clarity, hierarchy, craft, and task usability. Use when judging whether a screen makes sense, feels coherent, or meets its design goals; not for running UAT, reviewing code diffs, or editing the UI."
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.0"
   author: "Cody-Sims"
   tier: experimental
 ---
@@ -33,6 +33,13 @@ fixes or claim to have exercised interactions not covered by the evidence.
    observed user behavior. Name what a person can see, what a trace actually
    shows they can do, and what cannot be inferred. A visible control does not
    establish focus, hit-testing, a completed transaction, or correct feedback.
+   First decide whether the requested surface and state are actually
+   represented in the evidence. If that view is absent, mark it unobserved. If
+   a matching view is present but a required decision cue, prerequisite, or
+   affordance is missing where it must be visible, report a visible brief gap
+   and propose the smallest in-context repair. Do not use a later state or
+   another audience's view to satisfy that requirement. Keep downstream task
+   completion unverified until there is direct evidence.
 3. **Score evidence, not polish alone.** Apply the
    [critique rubric](references/critique-rubric.md) per flow. Score observable
    coherence, distinctiveness, craft, and comprehension; mark interaction or
@@ -53,3 +60,7 @@ Return severity-ranked findings with scope, evidence, user impact, and
 recommended change. Include contract deviations, verified positives, and
 unknowns. Direct requests for fresh browser or game evidence to the matching
 runtime verifier. A design review does not certify accessibility or merge readiness.
+When the requester specifies a structured artifact, use the requested delivery
+mechanism and exact destination before adding optional commentary. Verify that
+every required artifact was delivered and parses as requested; if it is absent,
+report that limitation rather than treating a prose version as delivery.

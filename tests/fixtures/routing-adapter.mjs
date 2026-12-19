@@ -106,6 +106,12 @@ if (/specify D-pad focus neighbors/i.test(request.prompt)) {
 if (/playtest the running Phaser game/i.test(request.prompt)) {
   selectedSkills = ['game-ui-verification'];
 }
+if (/paired comparison of our revised skill.*sealed final cases/i.test(request.prompt)) {
+  selectedSkills = ['skill-eval-design'];
+}
+if (/paired skill evaluation tied.*promote the skill/i.test(request.prompt)) {
+  selectedSkills = ['skill-eval-design'];
+}
 if (/backend unit tests and linter in the terminal.*no browser UI/i.test(request.prompt)) {
   selectedSkills = ['verification-before-completion'];
 }

@@ -3,7 +3,7 @@ name: game-ui-design
 description: "Designs HUDs, menus, inventories, onboarding, and settings for games. Use when defining player flows, controller navigation, input prompts, safe areas, or game accessibility options in Unity, Phaser, or another engine; not for visual direction alone, engine setup, or running playtests."
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.0"
   author: "Cody-Sims"
   tier: experimental
 ---
@@ -28,6 +28,9 @@ current prefab hierarchy or input bindings.
    bright, and dark scenes. Give critical cues a redundant label, shape,
    sound, or other appropriate channel rather than relying on color alone.
    Use style to support attention, not fight gameplay, and honor motion settings.
+   Keep visual placement, focus order, and announcement order separate. Preserve
+   any explicit local order across reflow or mirroring; use urgency to decide
+   only the relationships the brief leaves open.
 3. **Map the state and input graph.** For each interactive surface specify
    initial focus, directional neighbors, disabled or disappearing items,
    confirm, cancel/back, focus restoration, and input ownership through
@@ -59,4 +62,8 @@ current prefab hierarchy or input bindings.
 Return a player UI contract with display profiles, HUD priority, state and
 input graph, accessibility decisions, and acceptance examples. Flag unsupported
 platforms and unsettled choices. Do not alter gameplay rules, engine packages,
-or assets unless separately requested.
+or assets unless separately requested. When the requester specifies an output
+file, format, schema, or destination, deliver exactly that: preserve its root
+fields, nesting, and value types, confirm it is present and parses as required
+before claiming completion, and do not substitute prose. The worksheet is not
+a replacement output schema.

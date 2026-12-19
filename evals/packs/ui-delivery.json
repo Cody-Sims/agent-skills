@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "name": "ui-delivery-composition",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "source": {
-    "registrySha256": "dd8d5040e2d6ef75456f913203416fe2a3fae77f2494175abc63c113821793f2",
-    "memberTreeSha256": "e63862fe50fa1527818ec0d8d2526a123ffe7352c48c87eee0909551eacbf740",
+    "registrySha256": "48ad4a19365e1ad650f358e5af8021a6fef231b4e960e8e297a54416b9dab2da",
+    "memberTreeSha256": "64ed258d44d133b0645dce3951c9fa39e0e028da5473c79bf5ae106c6b359a7d",
     "suitePath": "evals/packs/ui-delivery.json"
   },
   "pack": {
     "name": "ui-delivery",
-    "version": "1.0.1",
+    "version": "1.0.0",
     "members": [
-      { "name": "ui-design-direction", "version": "1.0.1" },
-      { "name": "ui-design-review", "version": "1.0.1" },
-      { "name": "ui-design-system", "version": "1.0.1" },
-      { "name": "ui-implementation-standards", "version": "1.0.1" },
-      { "name": "ui-prototype-exploration", "version": "1.1.1" },
+      { "name": "ui-design-direction", "version": "1.0.0" },
+      { "name": "ui-design-review", "version": "1.0.0" },
+      { "name": "ui-design-system", "version": "1.0.0" },
+      { "name": "ui-implementation-standards", "version": "1.0.0" },
+      { "name": "ui-prototype-exploration", "version": "1.1.0" },
       { "name": "verification-before-completion", "version": "1.4.1" }
     ],
     "handoffs": [

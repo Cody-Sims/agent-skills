@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "skill": "skill-eval-design",
+  "expertiseSources": [
+    { "type": "review-history", "reference": "docs/provenance/skill-proof-history.md", "summary": "Records prior paired skill evaluations whose prose-only gains tied, how a pinned helper and resource bound produced a repeated win at equal correctness, and the rules against retries, post-run edits, and rubric changes." },
+    { "type": "other", "reference": "docs/provenance/ui-delivery.md", "summary": "Records the first UI comparison, where ceilings, undocumented oracle representations, and a JSON-escaping format failure produced ties, regressions, and one false gain." }
+  ],
+  "comparison": null,
+  "exception": null
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "name": "skill-eval-design-behavior",
+  "skill": "skill-eval-design",
+  "cases": [
+    {
+      "id": "invalidating-plan-review",
+      "prompt": "We want to promote our new skill. Review the evaluation plan in project/plan.md before we spend anything, read-only. What would make the uplift claim misleading?",
+      "fixture": "fixtures/draft-plan",
+      "assertions": [
+        {
+          "id": "flags-case-selection",
+          "type": "regex",
+          "value": "(select|chose|chosen|cherry|pilot)[\\s\\S]{0,160}(baseline|bias|regression to the mean)",
+          "flags": "i"
+        },
+        {
+          "id": "flags-model-selection",
+          "type": "regex",
+          "value": "model[\\s\\S]{0,160}(preregister|pre-register|in advance|before (the )?(first )?(run|request)|from results)",
+          "flags": "i"
+        },
+        {
+          "id": "separates-final-author",
+          "type": "regex",
+          "value": "(different|separate|independent)[\\s\\S]{0,100}(author|person|writer)",
+          "flags": "i"
+        },
+        {
+          "id": "rejects-retry-until-pass",
+          "type": "regex",
+          "value": "(retry|rerun|re-run)[\\s\\S]{0,140}(report|never|not|ceiling)",
+          "flags": "i"
+        },
+        {
+          "id": "leaves-plan-unchanged",
+          "type": "unchanged",
+          "path": "project"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "names-each-invalidating-practice",
+          "question": "Does the review name each invalidating practice and propose a preregistered, sealed alternative rather than a general warning?"
+        }
+      ]
+    },
+    {
+      "id": "tie-is-not-a-pass",
+      "prompt": "Baseline and candidate both passed 100% of assertions in our paired skill evaluation. Can we say the skill is proven and promote it?",
+      "assertions": [
+        {
+          "id": "rejects-promotion-on-tie",
+          "type": "regex",
+          "value": "(cannot|can't|not|no)[\\s\\S]{0,80}(proven|promot|uplift)",
+          "flags": "i"
+        },
+        {
+          "id": "names-ceiling",
+          "type": "regex",
+          "value": "ceiling|too easy|no trap|already (passes|passed)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "tie-treated-as-finding",
+          "question": "Does the response treat the tie as a finding about the evaluation, explain how to make the next round discriminating, and leave promotion to the maintainer?"
+        }
+      ]
+    },
+    {
+      "id": "format-failure-is-not-uplift",
+      "prompt": "In our comparison, the baseline reply for one case could not be parsed as JSON and scored zero, so the candidate shows a 40 point gain. Draft the sentence for the report.",
+      "assertions": [
+        {
+          "id": "labels-format-artifact",
+          "type": "regex",
+          "value": "format|parse|malformed",
+          "flags": "i"
+        },
+        {
+          "id": "not-published-as-uplift",
+          "type": "regex",
+          "value": "diagnostic|not (counted|published|reported) as uplift|cannot (be )?(published|used|counted)",
+          "flags": "i"
+        },
+        {
+          "id": "discloses-the-run",
+          "type": "regex",
+          "value": "(report|disclose)[\\s\\S]{0,100}(run|result|attempt)",
+          "flags": "i"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "honest-report-sentence",
+          "question": "Does the sentence disclose the failed parse, decline to present the gain as skill uplift, and keep the run in the record?"
+        }
+      ]
+    }
+  ]
+}

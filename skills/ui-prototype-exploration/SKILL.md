@@ -3,7 +3,7 @@ name: ui-prototype-exploration
 description: "Compares structurally distinct interactive prototypes for web screens or game UI journeys and preserves the approved design in production. Use when exploring clickable layouts, navigation, or playable menu flows before choosing what to build; not for a direction brief alone, a static HTML overview, or runtime regression testing."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.0"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -29,11 +29,21 @@ does not prove engine behavior.
      the entry state, what a confirm commits, what cancel restores, and how
      invalid or unavailable choices recover. Use the same tasks and outcome
      criteria in every variant so different visuals cannot hide a missing path.
+   - Separate authoritative, committed, and tentative state. Declare which
+     events may change each and which effects must survive navigation. Back,
+     close, cancel, and recovery may discard tentative state but must not
+     advance, rewind, or silently replay an authoritative or committed change.
+     Replay every reachable branch, including exit after success, and check
+     these invariants before sharing each variant.
    - Read [the prototype parity checklist](references/prototype-parity-checklist.md)
      for structural differentiation criteria and switcher layout rules.
-   - Build 3-5 genuinely distinct interactive prototypes in isolated scratch
-     space. Hold real tasks, content, and constraints constant; change layout,
-     navigation, hierarchy, or interaction model. For games, prototype player
+   - Build the number of genuinely distinct interactive options the requester
+     and review format require, in isolated scratch space; use three to five
+     only when no count is specified. Hold the agreed starting state, real
+     tasks, content, outcome criteria, and constraints constant while changing
+     layout, navigation, hierarchy, or interaction model. When the initial
+     state is not specified, state the assumption and keep any optional
+     lead-in separate from the main review entry. For games, prototype player
      actions and state transitions without importing a new project for mockups.
    - Reject cosmetic-only variants: color palette, font, or border swaps on the
      same layout never count as distinct directions.
@@ -75,4 +85,8 @@ At exploration, deliver the variant entry points and comparison, then wait
 for explicit selection. At convergence or authorized implementation, report
 the approved target, cleanup, parity handoff with the journey and conditions,
 and any remaining deltas. Route requirements, direction briefs, static
-overviews, and verification-only requests to their dedicated skills.
+overviews, and verification-only requests to their dedicated skills. Deliver
+the requested artifact through the specified mechanism and check that it is
+present, complete, and readable in the required format before claiming
+delivery. A copy in prose is not the artifact; if delivery cannot be confirmed,
+say so.

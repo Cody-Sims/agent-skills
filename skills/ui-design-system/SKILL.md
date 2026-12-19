@@ -3,7 +3,7 @@ name: ui-design-system
 description: "Defines or repairs a UI design system and DESIGN.md from actual tokens and components. Use when standardizing color, typography, spacing, breakpoints, or HUD theme roles across screens, or adding token drift checks; not for styling one screen or choosing a new brand."
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.0"
   author: "Cody-Sims"
   tier: experimental
 ---
@@ -56,5 +56,10 @@ adaptations rather than a second list of values to maintain.
 ## Stop and output
 
 Return the contract, implementation-source map, intentional platform
-differences, and any verified drift gate or proposed rollout. Stop before brand
-changes, unrelated migrations, or policy enforcement that were not requested.
+differences, and any verified drift gate or proposed rollout. When a caller
+supplies a deliverable schema, follow its keys and value types before using this
+template: return a requested single identifier as a scalar, not a wrapper or
+expanded record. Before handoff, check that the serialized artifact preserves
+both the technical decision and the caller's required representation. Stop
+before brand changes, unrelated migrations, or policy enforcement that were not
+requested.

@@ -55,7 +55,7 @@ the full catalog or another selected pack requires it.
 
 ### Website and game UI
 
-`ui-delivery@1.0.1` is for design-forward work. The exact member sequence is
+`ui-delivery@1.0.0` is for design-forward work. The exact member sequence is
 `ui-design-system` -> `ui-design-direction` -> `ui-prototype-exploration` ->
 `ui-implementation-standards` -> `ui-design-review` ->
 `verification-before-completion`. Reuse an existing design contract if

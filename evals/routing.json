@@ -436,6 +436,27 @@
       "prompt": "Dispatch a fresh parallel Git worktree fleet for these five approved disjoint streams in the current session and merge them one by one with per-merge checks.",
       "expected": ["parallel-worktree-delivery"],
       "excluded": ["session-handoff-and-recovery"]
+    },
+    {
+      "id": "plan-sealed-skill-comparison",
+      "split": "training",
+      "prompt": "Plan a paired comparison of our revised skill against its previous release on two models, with sealed final cases, oracle controls, and a preregistered decision rule.",
+      "expected": ["skill-eval-design"],
+      "excluded": ["skill-creator", "verification-before-completion"]
+    },
+    {
+      "id": "interpret-tied-skill-evaluation",
+      "split": "validation",
+      "prompt": "Our paired skill evaluation tied at 100% on both arms and one reply was unparseable. Explain what that means and whether we can promote the skill.",
+      "expected": ["skill-eval-design"],
+      "excluded": ["verification-before-completion"]
+    },
+    {
+      "id": "scaffold-skill-not-eval-design",
+      "split": "validation",
+      "prompt": "Scaffold a new portable Agent Skill for database migration reviews with valid frontmatter, progressive disclosure, and activation prompts.",
+      "expected": ["skill-creator"],
+      "excluded": ["skill-eval-design"]
     }
   ]
 }

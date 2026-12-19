@@ -88,3 +88,7 @@ Report URL and revision, per-cell conditions and results, console/network and
 accessibility telemetry, inspected comparisons or their absence, reproducible
 findings, coverage gaps, and artifact cleanup. Bind any retained evidence to
 the current revision and tested state; later relevant edits invalidate it.
+When the caller requires a structured artifact, deliver it through the
+requested mechanism at the requested destination, and confirm it is present and
+readable in the required format before claiming completion. A prose copy does
+not substitute for the artifact; if delivery cannot be confirmed, say so.

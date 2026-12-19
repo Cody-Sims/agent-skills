@@ -75,6 +75,13 @@ Attach listeners before navigating so startup failures are not missed:
 - **DOM and accessibility basics:** Check keyboard tab order, visible focus
   indicators, form labels, image `alt` text, heading hierarchy, ARIA dialog
   semantics, and readable text/control contrast.
+- **Contrast measurement:** When contrast depends on transparency, resolve the
+  colors actually painted in the tested state: composite each background layer
+  in paint order, then composite the foreground over the effective backdrop.
+  Keep full precision until the ratio is calculated; do not round before
+  comparing it with the threshold. Cross-check borderline values with a trusted
+  calculator. If the effective colors are unavailable, record the measurement
+  as unverified.
 - **Accessibility tooling:** Run the configured automated checks on
   representative states, then test focus entry, trapping where required,
   dismissal, restoration, and keyboard activation manually or via real

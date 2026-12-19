@@ -37,6 +37,12 @@ Record `revision | engine/build | scene + checkpoint | render profile |
 input + action sequence | effective settings | expected vs observed |
 measurements/logs | capture + comparison | status`.
 
+For every requested comparison, including controls, state the expected
+threshold, the measured observation, and the resulting supported, contradicted,
+or unverified decision. A correct measurement is not a verdict. Do not combine
+disconnected visible intervals, and do not infer a separate unobserved
+mechanism from a visually identical result.
+
 Fix random seed, locale, render setup, and camera for screenshot comparisons;
 keep timing and content deterministic without disabling the behavior being
 verified. Use separate ordered action traces for focus, device changes, and

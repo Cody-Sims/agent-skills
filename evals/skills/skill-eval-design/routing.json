@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "skill-eval-design-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-final-cases",
+      "split": "training",
+      "prompt": "Design held-out cases and oracles to compare this skill against its previous release on two models, and tell me how to keep the final cases sealed.",
+      "expected": ["skill-eval-design"],
+      "excluded": ["skill-creator"]
+    },
+    {
+      "id": "training-negative-scaffold",
+      "split": "training",
+      "prompt": "Create a new portable Agent Skill scaffold with frontmatter, routing fixtures, and behavior evaluations.",
+      "expected": ["skill-creator"],
+      "excluded": ["skill-eval-design"]
+    },
+    {
+      "id": "validation-positive-tie-and-parse-failure",
+      "split": "validation",
+      "prompt": "Our paired skill evaluation tied at 100% on both arms and one run had an unparseable reply. Explain what that means and how to make the next round discriminating.",
+      "expected": ["skill-eval-design"],
+      "excluded": ["verification-discipline"]
+    },
+    {
+      "id": "validation-negative-scaffold",
+      "split": "validation",
+      "prompt": "Create a new Agent Skill scaffold with portable frontmatter, routing fixtures, and behavior evaluations.",
+      "expected": ["skill-creator"],
+      "excluded": ["skill-eval-design"]
+    },
+    {
+      "id": "validation-negative-vacuous-tests",
+      "split": "validation",
+      "prompt": "Audit our flaky unit tests for assertions that pass vacuously and add mutation checks to prove they can fail.",
+      "expected": ["verification-discipline"],
+      "excluded": ["skill-eval-design"]
+    }
+  ]
+}

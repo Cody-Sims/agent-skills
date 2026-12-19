@@ -339,14 +339,14 @@
     },
     {
       "name": "ui-delivery",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "description": "Carries design-forward website and game UI from a canonical design contract through prototypes, implementation, rendered critique, and evidence-based completion.",
       "skills": [
-        { "name": "ui-design-system", "version": "1.0.1" },
-        { "name": "ui-design-direction", "version": "1.0.1" },
-        { "name": "ui-prototype-exploration", "version": "1.1.1" },
-        { "name": "ui-implementation-standards", "version": "1.0.1" },
-        { "name": "ui-design-review", "version": "1.0.1" },
+        { "name": "ui-design-system", "version": "1.0.0" },
+        { "name": "ui-design-direction", "version": "1.0.0" },
+        { "name": "ui-prototype-exploration", "version": "1.1.0" },
+        { "name": "ui-implementation-standards", "version": "1.0.0" },
+        { "name": "ui-design-review", "version": "1.0.0" },
         { "name": "verification-before-completion", "version": "1.4.1" }
       ],
       "handoffs": [

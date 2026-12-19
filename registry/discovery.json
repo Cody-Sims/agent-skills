@@ -1625,6 +1625,61 @@
         "Look for repeated requests in recent sessions that should become reusable workflows."
       ]
     },
+    "skill-eval-design": {
+      "category": "quality",
+      "tags": [
+        "baseline-comparison",
+        "evaluation",
+        "holdout",
+        "oracle",
+        "skill-evidence"
+      ],
+      "inputs": [
+        {
+          "type": "skill-evaluation-artifacts",
+          "description": "A candidate skill tree, its baseline, suites or run records, and the target repository's evidence rules."
+        }
+      ],
+      "outputs": [
+        {
+          "type": "evaluation-plan-or-report",
+          "description": "A preregistered plan, ranked suite review, or evidence report with limits; promotion stays with the maintainer."
+        }
+      ],
+      "risk": {
+        "level": "low",
+        "factors": [
+          "read-only"
+        ]
+      },
+      "runtimeCompatibility": [
+        {
+          "runtime": "claude-code",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "github-copilot",
+          "status": "compatible",
+          "notes": null
+        },
+        {
+          "runtime": "openai-codex",
+          "status": "compatible",
+          "notes": null
+        }
+      ],
+      "relatedSkills": [
+        "skill-creator",
+        "verification-before-completion",
+        "verification-discipline"
+      ],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Plan a paired comparison of this skill against its previous release with sealed final cases.",
+        "Our evaluation tied at 100% on both arms. What does that mean and how do we make the next round discriminating?"
+      ]
+    },
     "systematic-debugging": {
       "category": "maintenance",
       "tags": [

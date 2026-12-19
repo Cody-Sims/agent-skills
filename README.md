@@ -129,6 +129,7 @@ command surface.
 | `shadow-drift` | Checks a `.shadow` graph read-only for integrity, stale decisions, unresolved relations, missing evidence, stale derived output, and implementation drift. |
 | `shadow-observe` | Runs bounded, read-only repository analysis to produce evidence-linked candidate architecture observations without creating decisions or proposing future state. |
 | `skill-creator` | Creates, audits, and improves Agent Skills, and identifies reusable workflows from repeated requests with proposal-only lineage and scope counts. |
+| `skill-eval-design` | Designs, audits, and reports paired skill evaluations with preregistration, sealed final cases, oracle controls, and honest handling of ties, regressions, and invalid runs. |
 | `systematic-debugging` | Reproduces failures, captures exact error output, isolates the root cause, and fixes the cause rather than the symptom. |
 | `test-driven-development` | Drives implementation with the red-green-refactor cycle: a failing behavior test first, minimum code to pass, then refactor while green. |
 | `ui-design-direction` | Defines visual direction, hierarchy, and comprehension goals for an in-scope website, app, or game UI journey. |

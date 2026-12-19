@@ -211,7 +211,7 @@
       },
       "path": "skills/browser-ui-verification",
       "skillFile": "skills/browser-ui-verification/SKILL.md",
-      "sha256": "fdb1152647eb2b5d6a510f436b662b517030d59c238a3c5d57e935346721ab92",
+      "sha256": "d4220a6882f4e829e3f96fba390e383092b34d8ffd6c858effbd24d5f17e6349",
       "resources": [
         "references/uat-checklist.md"
       ]
@@ -757,7 +757,7 @@
     {
       "name": "game-ui-design",
       "description": "Designs HUDs, menus, inventories, onboarding, and settings for games. Use when defining player flows, controller navigation, input prompts, safe areas, or game accessibility options in Unity, Phaser, or another engine; not for visual direction alone, engine setup, or running playtests.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -835,7 +835,7 @@
       },
       "path": "skills/game-ui-design",
       "skillFile": "skills/game-ui-design/SKILL.md",
-      "sha256": "db73e9078a9fd50e564d6109d8433fa5897853dfe6444506a02683d703125dd0",
+      "sha256": "b0df71afc1d544a43a6ab2bc57ba6a452a331c6007d47e3437315f6ca764ae8d",
       "resources": [
         "assets/game-ui-flow.md"
       ]
@@ -843,7 +843,7 @@
     {
       "name": "game-ui-verification",
       "description": "Verifies rendered game UI in a running build or play session across scenes, displays, and supported inputs. Use when playtesting HUD clipping, controller focus, menu transitions, safe areas, or accessibility options in Unity, Phaser, or another game; not for DOM-only checks or gameplay balance.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -928,7 +928,7 @@
       },
       "path": "skills/game-ui-verification",
       "skillFile": "skills/game-ui-verification/SKILL.md",
-      "sha256": "6efcae7961013601019ab6065a2eb3b1dcd9940b2473a0af0f4cfb4ab4ed9aec",
+      "sha256": "30d55fa9ba6b9a3ba0c0efe21330f27ce62663545633b1b0d0f218d2e799001f",
       "resources": [
         "references/runtime-matrix.md"
       ]
@@ -2741,6 +2741,92 @@
       ]
     },
     {
+      "name": "skill-eval-design",
+      "description": "Designs, audits, and reports paired baseline-versus-candidate evaluations of agent skills so a pass can fail honestly. Use when planning skill evals, holdouts, oracles, graders, or model comparisons, interpreting ties, regressions, or invalid runs, or judging whether evidence supports promoting a skill; not for writing skill content, auditing ordinary application tests, or running unrelated benchmarks.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "unverified",
+        "lastEvaluatedAt": null,
+        "evidence": []
+      },
+      "discovery": {
+        "category": "quality",
+        "tags": [
+          "baseline-comparison",
+          "evaluation",
+          "holdout",
+          "oracle",
+          "skill-evidence"
+        ],
+        "inputs": [
+          {
+            "type": "skill-evaluation-artifacts",
+            "description": "A candidate skill tree, its baseline, suites or run records, and the target repository's evidence rules."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "evaluation-plan-or-report",
+            "description": "A preregistered plan, ranked suite review, or evidence report with limits; promotion stays with the maintainer."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "read-only"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "skill-creator",
+          "verification-before-completion",
+          "verification-discipline"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Plan a paired comparison of this skill against its previous release with sealed final cases.",
+          "Our evaluation tied at 100% on both arms. What does that mean and how do we make the next round discriminating?"
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/skill-eval-design",
+      "skillFile": "skills/skill-eval-design/SKILL.md",
+      "sha256": "3b14683a211fe37f929095b9fccf78fce815046133be284632980d09c0342599",
+      "resources": [
+        "assets/preregistration.md",
+        "references/failure-patterns.md",
+        "references/reporting.md"
+      ]
+    },
+    {
       "name": "systematic-debugging",
       "description": "Diagnoses failures, bugs, and regressions by reproducing exact errors, testing one hypothesis at a time, and isolating the root cause before fixing. Use when diagnosing an unconfirmed bug, regression, failing test or build, crash, exception, wrong output, or intermittent failure; not for implementing agreed behavior or a confirmed reproducible fix test-first, reviewing a patch, or auditing already-green tests.",
       "version": "1.6.0",
@@ -2912,7 +2998,7 @@
     {
       "name": "ui-design-direction",
       "description": "Develops a visual direction and experience brief for a website, app, or game interface. Use when choosing a look and feel, setting visual hierarchy or art direction, or redesigning a surface; not for comparing interactive prototypes, specifying game input flows, or reviewing rendered work.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -2989,7 +3075,7 @@
       },
       "path": "skills/ui-design-direction",
       "skillFile": "skills/ui-design-direction/SKILL.md",
-      "sha256": "1a8c4cbcd029c900cb75c6626ccb52d69d084e181c34f9ecd8916d19fbcb0de9",
+      "sha256": "37ef7e21913bccf71060d88b76bbe6b7e6351fa837cbe3d6583a44b30d52a62a",
       "resources": [
         "assets/direction-brief.md"
       ]
@@ -2997,7 +3083,7 @@
     {
       "name": "ui-design-review",
       "description": "Critiques rendered websites, apps, and game interfaces for clarity, hierarchy, craft, and task usability. Use when judging whether a screen makes sense, feels coherent, or meets its design goals; not for running UAT, reviewing code diffs, or editing the UI.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -3075,7 +3161,7 @@
       },
       "path": "skills/ui-design-review",
       "skillFile": "skills/ui-design-review/SKILL.md",
-      "sha256": "4116de7933f2f4f00e20f2f2fbeb75d7f81c6daedf546df3adff2984af813856",
+      "sha256": "11d24ea79185f00f01a22ef703c14519eaa9d0396d07b00ebf9ea56eddf4731c",
       "resources": [
         "references/critique-rubric.md"
       ]
@@ -3083,7 +3169,7 @@
     {
       "name": "ui-design-system",
       "description": "Defines or repairs a UI design system and DESIGN.md from actual tokens and components. Use when standardizing color, typography, spacing, breakpoints, or HUD theme roles across screens, or adding token drift checks; not for styling one screen or choosing a new brand.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -3160,7 +3246,7 @@
       },
       "path": "skills/ui-design-system",
       "skillFile": "skills/ui-design-system/SKILL.md",
-      "sha256": "2b6c14acfe98585c7d6599930446f98324a411fd2fdcec47e173c7a9f1aa605d",
+      "sha256": "ceda205a36712998232faef4f5f404d3bb88589ef21a5d940b88de86f3b54dd9",
       "resources": [
         "assets/DESIGN.md"
       ]
@@ -3168,7 +3254,7 @@
     {
       "name": "ui-implementation-standards",
       "description": "Builds or repairs UI components against a design contract and fixes shared layout or component regressions across affected states. Use when implementing approved website, app, or game UI or fixing a repeated interface defect; not for planning game controls, running verification alone, or design critique.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -3247,7 +3333,7 @@
       },
       "path": "skills/ui-implementation-standards",
       "skillFile": "skills/ui-implementation-standards/SKILL.md",
-      "sha256": "d6ec45ca5e8c13a1945841f9c50da9419c3e4090a79a232ea49fa6080544d987",
+      "sha256": "d4cb7cdda5967c3abc855ab039eca83d9d482b36e0ec608c12b9a57f342c33ed",
       "resources": [
         "references/state-and-regression.md"
       ]
@@ -3255,7 +3341,7 @@
     {
       "name": "ui-prototype-exploration",
       "description": "Compares structurally distinct interactive prototypes for web screens or game UI journeys and preserves the approved design in production. Use when exploring clickable layouts, navigation, or playable menu flows before choosing what to build; not for a direction brief alone, a static HTML overview, or runtime regression testing.",
-      "version": "1.1.1",
+      "version": "1.1.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -3359,7 +3445,7 @@
       },
       "path": "skills/ui-prototype-exploration",
       "skillFile": "skills/ui-prototype-exploration/SKILL.md",
-      "sha256": "45a8caa1e6e8491bd09f432f62145126ce1561a7ef67fd4e8906fa2532e72ef0",
+      "sha256": "d3c4103b7517d0182e7793f21144b945cad3263e6eb50aca78a0df0b4e1ba4b8",
       "resources": [
         "references/prototype-parity-checklist.md"
       ]
@@ -4212,28 +4298,28 @@
     },
     {
       "name": "ui-delivery",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "description": "Carries design-forward website and game UI from a canonical design contract through prototypes, implementation, rendered critique, and evidence-based completion.",
       "skills": [
         {
           "name": "ui-design-direction",
-          "version": "1.0.1"
+          "version": "1.0.0"
         },
         {
           "name": "ui-design-review",
-          "version": "1.0.1"
+          "version": "1.0.0"
         },
         {
           "name": "ui-design-system",
-          "version": "1.0.1"
+          "version": "1.0.0"
         },
         {
           "name": "ui-implementation-standards",
-          "version": "1.0.1"
+          "version": "1.0.0"
         },
         {
           "name": "ui-prototype-exploration",
-          "version": "1.1.1"
+          "version": "1.1.0"
         },
         {
           "name": "verification-before-completion",
