@@ -8,6 +8,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Document how to design discriminating paired skill comparisons in `AGENTS.md`,
+  `CONTRIBUTING.md`, and `docs/evaluations.md`: preregistration, sealed final
+  cases, explicit prompt contracts, oracle controls, a reply format that cannot
+  fail for unrelated reasons, and reporting every run. A tie, regression, or
+  invalid run is a finding, not a reason to change the test.
 - Upgrade `browser-ui-verification` and `ui-prototype-exploration` to `1.1.1`.
   Cover local clipping, route-specific readiness, and matched browser
   evidence, and compare complete web and game journeys through approved

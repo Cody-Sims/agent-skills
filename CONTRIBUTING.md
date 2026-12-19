@@ -92,6 +92,8 @@ sources and either an independently reviewed comparison artifact with positive
 uplift or a requested safety/compliance exception. Comparison artifacts must be
 contained local files, match the skill and declared rates, pass the result
 schema, and contain no pending human review. A manifest cannot grant approval.
+Design comparisons as described in
+[Designing Discriminating Comparisons](docs/evaluations.md#designing-discriminating-comparisons).
 Pull-request CI detects changed paths under `skills/` and rejects missing,
 malformed, or non-uplifting comparison evidence unless a valid exception applies.
 
