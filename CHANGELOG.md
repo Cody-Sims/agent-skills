@@ -10,6 +10,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Document manual review by a sole maintainer without waiving validation,
   promotion evidence, or automated workflow protections.
+- Use the session handoff recorder for a checkpoint-and-pause request instead
+  of treating the old checkpoint file as a write destination.
 - Review draft specifications by reading the text instead of attempting delivery
   gates. Use the authorized session handoff facility without probing writes to
   checkpoints whose permissions have not been established.

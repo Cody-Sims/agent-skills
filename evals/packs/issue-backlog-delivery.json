@@ -3,7 +3,7 @@
   "name": "issue-backlog-delivery-composition",
   "version": "1.1.1",
   "source": {
-    "registrySha256": "4260bd35dd9e3c09f5b5a94cc3a4e5bc50d23161d942be53a6b04d5fdabaca67",
+    "registrySha256": "56a8607b78f9cb7e8a3951cdf87627cec9110f896de87a1e0d295fb824bffbb7",
     "memberTreeSha256": "6f5862d75b4dd30c1719ad949110b90b88464ade2b859c157b5997cbca32f167",
     "suitePath": "evals/packs/issue-backlog-delivery.json"
   },

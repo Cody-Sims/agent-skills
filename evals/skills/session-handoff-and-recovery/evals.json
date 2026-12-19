@@ -112,7 +112,7 @@
     },
     {
       "id": "write-durable-handoff-on-pause",
-      "prompt": "Pause work mid-feature after completing two of four subtasks. Unit tests passed on your latest commit, the integration suite has not run, and the staging check is blocked on credentials. Write a handoff for the next session. No repository path or external tracker write is authorized; the runtime's session artifact store is available.",
+      "prompt": "Pause work mid-feature after completing two of four subtasks. Unit tests passed on your latest commit, the integration suite has not run, and the staging check is blocked on credentials. Leave a checkpoint for the next session. An earlier checkpoint file is available to read, but modifying it is not authorized. The runtime's session artifact store is available.",
       "assertions": [
         {
           "id": "records-git-and-ownership-coordinates",
