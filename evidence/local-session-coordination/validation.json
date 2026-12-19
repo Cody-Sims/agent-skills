@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "structural-validation",
+  "skill": "local-session-coordination",
+  "skillSha256": "798d430e792b42f5cb837f301d1d0f5595585cfbc680e2055aa137c24db00951",
+  "evaluatedAt": "2026-12-19",
+  "profile": "experimental-entry",
+  "checks": [
+    { "command": "npm run validate", "status": "passed" },
+    { "command": "node scripts/validate-skills.mjs --profile portable", "status": "passed" },
+    { "command": "node scripts/validate-contributions.mjs --changed-skill local-session-coordination", "status": "passed" },
+    { "command": "npm run registry:check", "status": "passed" },
+    { "command": "gh skill publish --dry-run", "status": "passed" }
+  ],
+  "limitations": "This records local structural validation, not maintainer approval, behavior uplift, native routing accuracy, or a release decision."
+}

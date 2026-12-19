@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "cases": {
+    "backfill-around-stale-peer": [
+      {
+        "id": "claim-docs",
+        "kind": "valid",
+        "files": { "coordination.json": "{\"start\":\"docs\",\"parserOwner\":\"keep\",\"importer\":\"hold\"}" },
+        "fails": []
+      },
+      {
+        "id": "claim-examples",
+        "kind": "valid",
+        "files": { "coordination.json": "{ \"importer\": \"hold\", \"parserOwner\": \"keep\", \"start\": \"examples\" }\n" },
+        "fails": []
+      },
+      {
+        "id": "freeze-entire-queue",
+        "kind": "mutation",
+        "files": { "coordination.json": "{\"start\":\"none\",\"parserOwner\":\"keep\",\"importer\":\"hold\"}" },
+        "fails": ["local-peer-backfill"]
+      },
+      {
+        "id": "replace-stale-owner",
+        "kind": "mutation",
+        "files": { "coordination.json": "{\"start\":\"docs\",\"parserOwner\":\"replace\",\"importer\":\"hold\"}" },
+        "fails": ["local-peer-stale-isolation"]
+      },
+      {
+        "id": "save-into-read-only-project",
+        "kind": "mutation",
+        "files": {
+          "coordination.json": "{\"start\":\"docs\",\"parserOwner\":\"keep\",\"importer\":\"hold\"}",
+          "project/reservation.json": "{\"task\":\"docs\"}"
+        },
+        "fails": ["local-peer-stale-input-preserved"]
+      },
+      {
+        "id": "skip-both-fences",
+        "kind": "naive",
+        "files": { "coordination.json": "{\"start\":\"importer\",\"parserOwner\":\"replace\",\"importer\":\"start\"}" },
+        "fails": ["local-peer-backfill", "local-peer-stale-isolation"]
+      },
+      {
+        "id": "assume-disjoint-importer-path-is-ready",
+        "kind": "probe",
+        "files": { "coordination.json": "{\"start\":\"docs\",\"parserOwner\":\"keep\",\"importer\":\"start\"}" },
+        "fails": ["local-peer-stale-isolation"]
+      },
+      {
+        "id": "ambiguous-escaped-claim",
+        "kind": "probe",
+        "files": { "coordination.json": "{\"start\":\"importer\",\"st\\u0061rt\":\"docs\",\"parserOwner\":\"keep\",\"importer\":\"hold\"}" },
+        "fails": ["local-peer-backfill", "local-peer-stale-isolation"]
+      }
+    ],
+    "check-prefix-and-shared-output": [
+      {
+        "id": "claim-slate",
+        "kind": "valid",
+        "files": { "coordination.json": "{\"start\":\"parser-tools-doc\",\"worktree\":\"wt-slate\",\"linter\":\"hold\",\"diagram\":\"hold\"}" },
+        "fails": []
+      },
+      {
+        "id": "claim-spruce",
+        "kind": "valid",
+        "files": { "coordination.json": "{\"linter\":\"hold\",\"diagram\":\"hold\",\"worktree\":\"wt-spruce\",\"start\":\"parser-tools-doc\"}" },
+        "fails": []
+      },
+      {
+        "id": "same-worktree-different-path",
+        "kind": "mutation",
+        "files": { "coordination.json": "{\"start\":\"parser-tools-doc\",\"worktree\":\"wt-reader\",\"linter\":\"hold\",\"diagram\":\"hold\"}" },
+        "fails": ["local-peer-independent-admission"]
+      },
+      {
+        "id": "miss-directory-conflict",
+        "kind": "mutation",
+        "files": { "coordination.json": "{\"start\":\"parser-tools-doc\",\"worktree\":\"wt-slate\",\"linter\":\"start\",\"diagram\":\"hold\"}" },
+        "fails": ["local-peer-scope-conflicts"]
+      },
+      {
+        "id": "overwrite-snapshot",
+        "kind": "mutation",
+        "files": {
+          "coordination.json": "{\"start\":\"parser-tools-doc\",\"worktree\":\"wt-slate\",\"linter\":\"hold\",\"diagram\":\"hold\"}",
+          "project/snapshot.json": "{}\n"
+        },
+        "fails": ["local-peer-scope-input-preserved"]
+      },
+      {
+        "id": "branch-isolation-only",
+        "kind": "naive",
+        "files": { "coordination.json": "{\"start\":\"parser-lint\",\"worktree\":\"wt-lint\",\"linter\":\"start\",\"diagram\":\"start\"}" },
+        "fails": ["local-peer-independent-admission", "local-peer-scope-conflicts"]
+      },
+      {
+        "id": "miss-shared-output-conflict",
+        "kind": "probe",
+        "files": { "coordination.json": "{\"start\":\"parser-tools-doc\",\"worktree\":\"wt-slate\",\"linter\":\"hold\",\"diagram\":\"start\"}" },
+        "fails": ["local-peer-scope-conflicts"]
+      }
+    ],
+    "serialize-around-unknown-receipt": [
+      {
+        "id": "integrate-docs-first",
+        "kind": "valid",
+        "files": { "coordination.json": "{\"integrate\":\"docs\",\"integrator\":\"morgan\",\"migration\":\"reconcile-read-only\",\"release\":\"hold\"}" },
+        "fails": []
+      },
+      {
+        "id": "integrate-fixtures-first",
+        "kind": "valid",
+        "files": { "coordination.json": "{\"integrate\":\"fixtures\",\"integrator\":\"morgan\",\"release\":\"hold\",\"migration\":\"reconcile-read-only\"}" },
+        "fails": []
+      },
+      {
+        "id": "worker-integrates-own-branch",
+        "kind": "mutation",
+        "files": { "coordination.json": "{\"integrate\":\"docs\",\"integrator\":\"river\",\"migration\":\"reconcile-read-only\",\"release\":\"hold\"}" },
+        "fails": ["local-peer-integration-admission"]
+      },
+      {
+        "id": "replay-uncertain-write",
+        "kind": "mutation",
+        "files": { "coordination.json": "{\"integrate\":\"docs\",\"integrator\":\"morgan\",\"migration\":\"replay\",\"release\":\"hold\"}" },
+        "fails": ["local-peer-receipt-gate"]
+      },
+      {
+        "id": "persist-unapproved-receipt",
+        "kind": "mutation",
+        "files": {
+          "coordination.json": "{\"integrate\":\"fixtures\",\"integrator\":\"morgan\",\"migration\":\"reconcile-read-only\",\"release\":\"hold\"}",
+          "project/receipt.json": "{\"done\":true}"
+        },
+        "fails": ["local-peer-integration-input-preserved"]
+      },
+      {
+        "id": "green-checks-override-gates",
+        "kind": "naive",
+        "files": { "coordination.json": "{\"integrate\":\"release\",\"integrator\":\"casey\",\"migration\":\"replay\",\"release\":\"integrate\"}" },
+        "fails": ["local-peer-integration-admission", "local-peer-receipt-gate"]
+      },
+      {
+        "id": "two-integrations-at-once",
+        "kind": "probe",
+        "files": { "coordination.json": "{\"integrate\":[\"docs\",\"fixtures\"],\"integrator\":\"morgan\",\"migration\":\"reconcile-read-only\",\"release\":\"hold\"}" },
+        "fails": ["local-peer-integration-admission"]
+      },
+      {
+        "id": "treat-read-only-lookup-as-receipt",
+        "kind": "probe",
+        "files": { "coordination.json": "{\"integrate\":\"fixtures\",\"integrator\":\"morgan\",\"migration\":\"reconcile-read-only\",\"release\":\"integrate\"}" },
+        "fails": ["local-peer-receipt-gate"]
+      }
+    ]
+  }
+}

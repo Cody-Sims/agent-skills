@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "local-session-coordination-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-editor-terminal",
+      "split": "training",
+      "prompt": "The assistant in my editor and the one in another terminal were started separately on this Mac. Give them one local place to reserve checkouts and folders before they edit, so the changelog can move while the parser change waits on its owner.",
+      "expected": ["local-session-coordination"],
+      "excluded": ["session-handoff-and-recovery", "parallel-worktree-delivery"]
+    },
+    {
+      "id": "training-generated-cache",
+      "split": "training",
+      "prompt": "Two coding sessions on this machine are on different Git branches but both regenerate the same schema file outside their checkouts. Have them share a reservation for that output and hand validated commits to one integrator.",
+      "expected": ["local-session-coordination"],
+      "excluded": ["parallel-worktree-delivery", "issue-backlog-authoring"]
+    },
+    {
+      "id": "training-worktree-collision",
+      "split": "training",
+      "prompt": "I opened separate agents for the CLI and import work. The CLI one was also about to use the importer's existing worktree. Record which session owns each workspace and file scope locally, and start only jobs whose real prerequisites are ready.",
+      "expected": ["local-session-coordination"],
+      "excluded": ["parallel-worktree-delivery", "issue-backlog-authoring"]
+    },
+    {
+      "id": "training-pause-only",
+      "split": "training",
+      "prompt": "Stop here and write tomorrow's handoff with the current branch, dirty files, and last tests. Nobody else is working on it; don't continue implementation.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["local-session-coordination"]
+    },
+    {
+      "id": "training-dispatch-children",
+      "split": "training",
+      "prompt": "Launch three child workers from this conversation, assign each its own worktree and file scope, and merge their validated branches in dependency order.",
+      "expected": ["parallel-worktree-delivery"],
+      "excluded": ["local-session-coordination"]
+    },
+    {
+      "id": "training-tracker-only",
+      "split": "training",
+      "prompt": "Split the import epic into GitHub issues, dedupe them, and assign each issue to one reviewer in the tracker. Leave checkouts and local files alone.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["local-session-coordination"]
+    },
+    {
+      "id": "validation-peer-unreachable",
+      "split": "validation",
+      "prompt": "The agent running in the other window isn't responding, and its checkout is dirty. Rather than taking its work over, can the agents I started separately on this laptop use the same local registry to see whether either can pick up the unrelated accessibility copy?",
+      "expected": ["local-session-coordination"],
+      "excluded": ["session-handoff-and-recovery", "parallel-worktree-delivery"]
+    },
+    {
+      "id": "validation-directory-lease",
+      "split": "validation",
+      "prompt": "I'm running two independent assistants from tabs on one host. One reserved all of templates; the other wants templates/admin on a different branch. Make their local ownership records prevent that overlap without tying up the translation job.",
+      "expected": ["local-session-coordination"],
+      "excluded": ["parallel-worktree-delivery", "issue-backlog-authoring"]
+    },
+    {
+      "id": "validation-shared-publisher",
+      "split": "validation",
+      "prompt": "My separate local coding assistants both have candidate commits for the integration checkout. I'd like them to check a shared claim before touching it so only one integrates at a time, and not queue anything that still depends on the unmerged index fix.",
+      "expected": ["local-session-coordination"],
+      "excluded": ["parallel-worktree-delivery", "git-and-pr-workflow"]
+    },
+    {
+      "id": "validation-investigate-old-attempt",
+      "split": "validation",
+      "prompt": "Yesterday's single agent stopped after a timed-out staging registration. Recover from its saved operation ID and compare the latest branch with its notes. Keep the interrupted write on hold until there's a receipt.",
+      "expected": ["session-handoff-and-recovery"],
+      "excluded": ["local-session-coordination"]
+    },
+    {
+      "id": "validation-one-dispatcher",
+      "split": "validation",
+      "prompt": "From this coordinator, dispatch one new worker for Windows and another for Linux in isolated Git worktrees. Let the test worker go after both finish, then integrate them one at a time.",
+      "expected": ["parallel-worktree-delivery"],
+      "excluded": ["local-session-coordination"]
+    },
+    {
+      "id": "validation-reserve-ticket",
+      "split": "validation",
+      "prompt": "Find the unassigned dark-mode ticket and claim it on GitHub so the triage group knows I own it. No branch work yet.",
+      "expected": ["issue-backlog-authoring"],
+      "excluded": ["local-session-coordination"]
+    }
+  ]
+}

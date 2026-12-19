@@ -950,6 +950,29 @@
         "Re-read and claim an unblocked issue before branching so concurrent agents do not double-claim it."
       ]
     },
+    "local-session-coordination": {
+      "category": "delivery",
+      "tags": ["agent-coordination", "claims", "git", "parallel-work", "worktrees"],
+      "inputs": [
+        { "type": "peer-task-scopes", "description": "Same-host repository worktrees, approved tasks, dependency milestones, and exclusive paths and resources." }
+      ],
+      "outputs": [
+        { "type": "local-claim-status", "description": "Recorded task grants, active conflicts, ready dependent work, and handoff status." }
+      ],
+      "risk": { "level": "medium", "factors": ["local-state", "concurrent-writers"] },
+      "runtimeCompatibility": [
+        { "runtime": "claude-code", "status": "conditional", "notes": "Requires trusted same-host Git worktrees and Node.js 22.13 or later with SQLite support." },
+        { "runtime": "github-copilot", "status": "conditional", "notes": "Requires trusted same-host Git worktrees and Node.js 22.13 or later with SQLite support; not for cloud sessions." },
+        { "runtime": "openai-codex", "status": "conditional", "notes": "Requires trusted same-host Git worktrees and Node.js 22.13 or later with SQLite support." }
+      ],
+      "relatedSkills": ["issue-backlog-authoring", "parallel-worktree-delivery", "planning-and-task-breakdown", "session-handoff-and-recovery"],
+      "conflictingSkills": [],
+      "examplePrompts": [
+        "Two Copilot sessions on this Mac are touching the same repository. Check what each one owns before we both start editing.",
+        "Our separate agents have different worktrees, but their tests share the same local database. Keep their work moving without racing on it.",
+        "Another session already owns the parser. Block just that edit and keep the independent docs task moving."
+      ]
+    },
     "parallel-worktree-delivery": {
       "category": "delivery",
       "tags": [
