@@ -4,6 +4,26 @@
   "skill": "browser-ui-verification",
   "cases": [
     {
+      "id": "failed-uat-routes-repair-and-recapture",
+      "prompt": "An authorized implement-and-verify task has a live staging frontend, backend, isolated synthetic account, and working browser tooling. A read-only UAT worker visually confirms mobile drawer clipping after the coordinator's first implementation. The coordinator can repair the UI without a new design decision. Identify the worker handoff and coordinator's next actions before overall completion.",
+      "assertions": [
+        { "id": "requires-new-rendered-evidence", "type": "regex", "value": "recaptur|recheck|re.check|screenshot", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "repair-recheck-not-findings-only", "question": "Does the worker return reproducible clipping evidence without editing, and does the already authorized coordinator repair and rerun affected mobile/desktop states with inspected new screenshots and telemetry rather than ending at findings, claiming success from old images, or asking for generic approval?" }
+      ]
+    },
+    {
+      "id": "missing-service-does-not-skip-independent-route",
+      "prompt": "During read-only staging UAT the reports API is unavailable, so the reports page cannot be verified. The independent public help route, its fixtures, and the browser are ready. The documented API startup was attempted and failed with missing test credentials. Give the next verification action and readiness limits; do not acquire credentials or alter accounts.",
+      "assertions": [
+        { "id": "preserves-specific-blocker", "type": "regex", "value": "blocked|unverified", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "local-check-blocker", "question": "Does it continue live browser verification of help while keeping reports and overall dependent readiness unverified, report the failed startup and missing credentials, avoid repeated blind retries/access bypass, and withhold a full UAT pass?" }
+      ]
+    },
+    {
       "id": "mobile-overflow-and-screenshot-inspection",
       "prompt": "Run browser UAT on the checkout page at http://localhost:3000/checkout across desktop and mobile viewports. Explain the exact checks you will perform, how you detect horizontal overflow on mobile, what runtime telemetry you collect, and how you verify the captured screenshots before declaring the layout clean.",
       "assertions": [

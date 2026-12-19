@@ -11,6 +11,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow prevents false visual passes when browser tooling or dependent services are unavailable, blocks reuse of real user credentials or logged-in personal browser profiles, defaults to read-only isolated contexts, requires direct visual inspection of screenshots alongside console and network telemetry, and enforces cleanup of scratch media. This requests a safety exception for experimental entry; matched behavior and routing evaluation evidence remain required before promotion."
+    "rationale": "The workflow prevents false visual passes when browser tooling or dependent services are unavailable, blocks reuse of real user credentials or logged-in personal browser profiles, defaults to read-only isolated contexts, requires direct visual inspection of screenshots alongside console and network telemetry, and enforces cleanup of scratch media. Authorized coordinators repair reported failures before fresh capture; workers stay read-only, independent checks continue around specific blockers, and evidence is retained until the repair/recheck cycle ends. This requests a safety exception; matched behavior and routing evaluation evidence remain required before promotion."
   }
 }

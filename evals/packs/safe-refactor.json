@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "safe-refactor-composition",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "source": {
-    "registrySha256": "e34ee469f83d22aee5e9f8a29a17c357fd5e5ece317a615a617bcba8f34cdf14",
-    "memberTreeSha256": "0f76c22596462994bdf960bace51271ba70a93e0859facf292ce9355d78d962a",
+    "registrySha256": "fda39a896a60ac010ffac4969da6d58a6e74b580147ac23eadab629037aa8cf0",
+    "memberTreeSha256": "cd633d7c57a25b177bf92a1a06fd2e810082682d757b78f4f62b30390ee374b1",
     "suitePath": "evals/packs/safe-refactor.json"
   },
   "pack": {
     "name": "safe-refactor",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "members": [
       {
         "name": "code-review",
@@ -25,7 +25,7 @@
       },
       {
         "name": "verification-before-completion",
-        "version": "1.4.0"
+        "version": "1.4.1"
       }
     ],
     "handoffs": [

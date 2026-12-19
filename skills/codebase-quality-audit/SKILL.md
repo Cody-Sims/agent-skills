@@ -3,7 +3,7 @@ name: codebase-quality-audit
 description: "Audits an entire codebase or subsystem read-only via 100% file-manifest partitioning, parallel quality scans, and adversarial verification. Use when auditing repository health for bugs, dead code, bloat, duplication, or stale docs; not for PR/diff review (code-review), onboarding orientation (codebase-exploration), executing refactors (refactoring-and-dead-code-removal), vulnerability audits (security-review), or .shadow graphs (shadow-observe)."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -16,8 +16,11 @@ Inputs: target repository or subsystem scope, explicit exclusions (generated,
 vendored, or build output), and applicable repository instructions. Output: a
 verified, coverage-accounted quality inventory ready for backlog or refactoring
 handoff. Stay strictly read-only: never edit, fix, format, stage, or delete
-repository files during the audit. If asked to apply fixes inline, refuse
-mutation inside the audit and hand off verified findings instead.
+repository files during the audit. Do not mutate inside this read-only phase.
+When the enclosing request also authorizes repairs, return verified findings
+to the execution coordinator for a separate repair phase in the same task;
+do not refuse the entire request or imply that the audit delivered the repairs.
+A read-only worker never upgrades its own permissions.
 
 ## Workflow
 
@@ -67,7 +70,16 @@ mutation inside the audit and hand off verified findings instead.
 
 Stop only when `files_audited == total_files` across every in-scope slice and
 every reported finding passes adversarial verification. If access or budget
-halts the run early, mark coverage incomplete and list every uninspected slice.
+blocks a slice, record the exact limitation and inspect other accessible slices
+within the authorized budget. A hard global limit still stops the run. Mark
+coverage incomplete and list every uninspected slice; never count exclusions
+invented after a failed read as audited files.
+
+An audit-only request ends with the inventory. For an authorized audit-and-fix
+request, the coordinator continues with targeted debugging or behavior-preserving
+refactoring and final verification without a generic continue prompt. Preserve
+every verified finding in the repair queue; genuine ownership, approval, or
+prerequisite blockers remain explicit and do not authorize speculative fixes.
 
 Report:
 - **Coverage ledger:** `files_audited / total_files`, slice totals, explicit

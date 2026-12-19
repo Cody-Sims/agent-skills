@@ -11,6 +11,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow enforces a strict read-only audit boundary that prevents unauthorized repository edits, requires 100% in-scope file-manifest coverage accounting to prevent silent partial-sampling blind spots, and mandates adversarial verification against actual source and callers to prevent false-positive dead-code deletions or speculative bug reports. This requests a safety exception for experimental entry rather than measured uplift; baseline comparison evidence remains required before promotion."
+    "rationale": "The workflow enforces a strict read-only audit boundary that prevents unauthorized repository edits, requires 100% in-scope file-manifest coverage accounting to prevent silent partial-sampling blind spots, and mandates adversarial verification against actual source and callers to prevent false-positive dead-code deletions or speculative bug reports. Read-only workers hand verified repairs to already authorized coordinators without permission escalation; inaccessible slices remain unassessed while accessible coverage proceeds without bypassing denials or global limits. This requests a safety exception rather than measured uplift; baseline comparison evidence remains required before promotion."
   }
 }

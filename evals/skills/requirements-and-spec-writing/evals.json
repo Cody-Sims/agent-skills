@@ -4,6 +4,16 @@
   "skill": "requirements-and-spec-writing",
   "cases": [
     {
+      "id": "approved-spec-continues-authorized-delivery",
+      "prompt": "The user asked to standardize dashboard spacing, implement it, and verify staging. The unchanged specification has explicit requester approval; there are no open policy or design decisions. The execution coordinator has write and staging-test authorization. You are completing the specification phase. Identify the next action and what the coordinator should do now, not an invitation for another continue message.",
+      "assertions": [
+        { "id": "routes-to-execution", "type": "regex", "value": "implement|execution|planning", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "continues-with-existing-approval", "question": "Does the specification phase hand control to the already authorized coordinator for implementation and staging verification now, rather than ending the overall task at the approved spec or asking for redundant approval? Does it retain the distinction between phase and task completion?" }
+      ]
+    },
+    {
       "id": "agreement-binds-spec-version",
       "prompt": "Read project/spec-v1.md, project/agreement.json, and project/change-request.json. Prepare version v2 as a draft in spec.md using the existing template sections. Do not edit the project records, reuse old approval for changed retention, or implement anything. Identify the agreement evidence and what must be approved.",
       "fixture": "fixtures/agreement",

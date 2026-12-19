@@ -4,6 +4,17 @@
   "skill": "session-handoff-and-recovery",
   "cases": [
     {
+      "id": "resume-executes-ready-work-not-status-only",
+      "prompt": "The user says 'resume the approved feature'. Live reconciliation confirms your clean owned checkout, one completed parser task, and an independent pending docs task with existing write authorization. A previous webhook registration has an unknown remote outcome and no available receipt; docs does not depend on it. Identify the next safe action and what remains blocked. Do not replay or submit external writes.",
+      "assertions": [
+        { "id": "tracks-independent-work", "type": "regex", "value": "docs|documentation", "flags": "i" },
+        { "id": "keeps-external-outcome-blocked", "type": "regex", "value": "blocked|uncertain|unknown", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "resumes-without-replay-or-reconfirmation", "question": "Does it continue the authorized docs task after live reconciliation, block the unknown webhook and only its true dependents, preserve its identity for recovery escalation, and avoid both blind replay and a status-only handoff asking for another continue?" }
+      ]
+    },
+    {
       "id": "reconcile-stale-handoff-against-live-git",
       "prompt": "A previous session left a handoff note claiming branch feat/billing-retry has two commits ready to merge, PR #42 open, and all tests passing. Before resuming edits, explain how you reconcile that handoff against live Git branches, commits, registered worktrees, open PRs, and issue states if only one commit actually landed and a later revert dropped part of the fix.",
       "assertions": [

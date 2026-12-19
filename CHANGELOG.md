@@ -8,6 +8,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Clarify continuation across six skill phase boundaries: approved specifications
+  and completed plans no longer stand in for authorized implementation; audit
+  and browser workers retain read-only roles while coordinators carry repairs
+  through verification. Require evidence-backed, dependency-local blockers and
+  resume ready work after worker notifications or session reconciliation without
+  generic continue prompts. Add synthetic regression scenarios and update exact
+  workflow-pack pins; model adherence and uplift remain unmeasured. Retain
+  historical browser/recovery approval artifacts without applying their verified
+  maturity to changed skill trees pending fresh independent review.
 - Reject declared Shadow derived output with an empty source list as stale
   provenance; optional collection omission and matching sources remain valid.
 - Correct interacting-input reduction and untestable bisect midpoints; account

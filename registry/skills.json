@@ -113,12 +113,12 @@
     {
       "name": "browser-ui-verification",
       "description": "Verifies rendered web interfaces in a live browser across desktop and mobile viewports, capturing runtime telemetry and inspecting screenshots for layout and visual defects. Use when running visual UAT, checking responsive overflow, console or network errors, accessibility, or prototype parity; not for backend-only unit tests, frontend feature implementation, or general CLI completion checks.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "verified",
-        "lastEvaluatedAt": "2026-12-02",
+        "status": "unverified",
+        "lastEvaluatedAt": null,
         "evidence": [
           {
             "type": "structural-validation",
@@ -208,7 +208,7 @@
       },
       "path": "skills/browser-ui-verification",
       "skillFile": "skills/browser-ui-verification/SKILL.md",
-      "sha256": "2cfc591d4323a29c3b005a1e5dc0a9479ef81c4688d02b9815b03ecf79920023",
+      "sha256": "59d354467947bea8f547a248ebc5d1290c25690076ff7362a84570bbd01ac5d8",
       "resources": [
         "references/uat-checklist.md"
       ]
@@ -383,7 +383,7 @@
     {
       "name": "codebase-quality-audit",
       "description": "Audits an entire codebase or subsystem read-only via 100% file-manifest partitioning, parallel quality scans, and adversarial verification. Use when auditing repository health for bugs, dead code, bloat, duplication, or stale docs; not for PR/diff review (code-review), onboarding orientation (codebase-exploration), executing refactors (refactoring-and-dead-code-removal), vulnerability audits (security-review), or .shadow graphs (shadow-observe).",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -476,7 +476,7 @@
       },
       "path": "skills/codebase-quality-audit",
       "skillFile": "skills/codebase-quality-audit/SKILL.md",
-      "sha256": "44bb060812be7515c032474c0a914f2f8b9659e930f04bdb914e2dd145002063",
+      "sha256": "72fa6218a88655c17c0b55b5a5cc75b35aa23b00c7426a03ca54b9bfd3930d4d",
       "resources": [
         "references/audit-rubric.md"
       ]
@@ -1042,7 +1042,7 @@
     {
       "name": "planning-and-task-breakdown",
       "description": "Plans approved multi-step work as verifiable outcomes with dependencies, file ownership, and safe parallel boundaries. Use when breaking down an agreed spec, sequencing delivery, or coordinating parallel tasks; not for unresolved requirements or a small direct edit.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1117,7 +1117,7 @@
       },
       "path": "skills/planning-and-task-breakdown",
       "skillFile": "skills/planning-and-task-breakdown/SKILL.md",
-      "sha256": "a926403109a42f83ae9fe38553483a08f4171f5119a3f049a9a024bed1755db4",
+      "sha256": "5aaee54ff5b143ba95760c205db5f317d79f017d6254af18dd72dcc9c4a662bf",
       "resources": [
         "assets/plan-template.md",
         "references/operational-ledger.md"
@@ -1804,7 +1804,7 @@
     {
       "name": "requirements-and-spec-writing",
       "description": "Turns unclear requests into agreed, testable specifications before implementation. Use when a request is vague or large, scope/acceptance criteria are unclear, or a spec, requirements, or design is requested; not for decomposing an approved spec or a small well-defined edit.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -1879,7 +1879,7 @@
       },
       "path": "skills/requirements-and-spec-writing",
       "skillFile": "skills/requirements-and-spec-writing/SKILL.md",
-      "sha256": "236e0a9d6df2f1d7104e5d9cd078785117a38e146a755b3825652eb77309e1f1",
+      "sha256": "a56681cd5e8d0cf9bcf52000923f58cdf517d6d9b67a58f42e31ffcfd36e3965",
       "resources": [
         "assets/spec-template.md"
       ]
@@ -1972,12 +1972,12 @@
     {
       "name": "session-handoff-and-recovery",
       "description": "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "verified",
-        "lastEvaluatedAt": "2026-12-02",
+        "status": "unverified",
+        "lastEvaluatedAt": null,
         "evidence": [
           {
             "type": "structural-validation",
@@ -2073,7 +2073,7 @@
       },
       "path": "skills/session-handoff-and-recovery",
       "skillFile": "skills/session-handoff-and-recovery/SKILL.md",
-      "sha256": "de798645ad248336708481d9144625b110fa6cb453b9e1177fc21820632ef466",
+      "sha256": "569c6d094c83d37f6e9d370324e37f13c65fb93db38c11c4f2a47d6035611598",
       "resources": [
         "assets/handoff-template.md"
       ]
@@ -2837,7 +2837,7 @@
     {
       "name": "verification-before-completion",
       "description": "Verifies completion claims against inspected artifacts and relevant post-change command results. Use before claiming edits, fixes, builds, tests, or subagent deliverables are done, fixed, passing, working, or ready; evidence must match the current state and claimed scope. Not for read-only lookups or exploratory answers.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "license": "MIT",
       "tier": "core",
       "maturity": {
@@ -2913,7 +2913,7 @@
       },
       "path": "skills/verification-before-completion",
       "skillFile": "skills/verification-before-completion/SKILL.md",
-      "sha256": "e94fbaf766422d4162e1e0bb67fe84e6f37d8a539a0a3eae1b6365a79ea9b8d9",
+      "sha256": "09aabeb3dd4d471b614ffbf99c5f8e351a56aaa379023dde6ac4fb6326edf501",
       "resources": []
     },
     {
@@ -3346,7 +3346,7 @@
   "packs": [
     {
       "name": "feature-delivery",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "description": "Carries an agreed feature from requirements through implementation review, documentation, and completion verification.",
       "skills": [
         {
@@ -3359,11 +3359,11 @@
         },
         {
           "name": "planning-and-task-breakdown",
-          "version": "1.3.0"
+          "version": "1.3.1"
         },
         {
           "name": "requirements-and-spec-writing",
-          "version": "1.1.1"
+          "version": "1.1.2"
         },
         {
           "name": "test-driven-development",
@@ -3371,7 +3371,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.4.0"
+          "version": "1.4.1"
         }
       ],
       "handoffs": [
@@ -3414,7 +3414,7 @@
     },
     {
       "name": "issue-backlog-delivery",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Delivers a verified tracker issue backlog from deduplicated decomposition and claim hygiene through wave planning, parallel worktree execution, final verification, and Git PR closure.",
       "skills": [
         {
@@ -3431,11 +3431,11 @@
         },
         {
           "name": "planning-and-task-breakdown",
-          "version": "1.3.0"
+          "version": "1.3.1"
         },
         {
           "name": "verification-before-completion",
-          "version": "1.4.0"
+          "version": "1.4.1"
         }
       ],
       "handoffs": [
@@ -3473,7 +3473,7 @@
     },
     {
       "name": "release-readiness",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "description": "Coordinates correctness, security, documentation, and final evidence checks before release-related Git work.",
       "skills": [
         {
@@ -3494,7 +3494,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.4.0"
+          "version": "1.4.1"
         }
       ],
       "handoffs": [
@@ -3532,7 +3532,7 @@
     },
     {
       "name": "research-to-backlog",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Turns cited external discovery into agreed specifications, scannable offline HTML briefings, and verified, deduplicated tracker issues.",
       "skills": [
         {
@@ -3541,7 +3541,7 @@
         },
         {
           "name": "requirements-and-spec-writing",
-          "version": "1.1.1"
+          "version": "1.1.2"
         },
         {
           "name": "visual-html-briefing",
@@ -3582,7 +3582,7 @@
     },
     {
       "name": "safe-refactor",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "description": "Guides a behavior-preserving refactor from codebase mapping and tests through review and completion verification.",
       "skills": [
         {
@@ -3599,7 +3599,7 @@
         },
         {
           "name": "verification-before-completion",
-          "version": "1.4.0"
+          "version": "1.4.1"
         }
       ],
       "handoffs": [

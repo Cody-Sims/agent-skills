@@ -3,7 +3,7 @@ name: session-handoff-and-recovery
 description: "Reconciles live Git, worktree, PR, and issue state before resuming paused work, coordinates around concurrent sibling sessions, fails closed on uncertain external writes, and records durable handoffs. Use when resuming interrupted sessions, recovering from crashes or stale summaries, or handing off work across sessions; not for formal Wayfinder fog-of-war decision maps (wayfinder-planning), single-session parent-to-subagent worktree fleets (parallel-worktree-delivery), or routine Git commits (git-and-pr-workflow)."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -30,7 +30,9 @@ durable handoffs on pause or split.
    worktree or double-claim its issues. Claim strictly disjoint paths and
    issues, or base dependent work cleanly on an agreed integration ref once its
    prerequisite lands; report blocked when ownership is ambiguous or a sibling
-   handle is unreachable.
+   handle is unreachable for overlapping work. An unreachable handle alone
+   does not block verified disjoint work; never infer that a sibling abandoned
+   its changes.
 3. **Fail closed on uncertain external outcomes.** Distinguish safe read-only
    retries from non-idempotent side-effect replays. When an interrupted remote
    write, migration, deployment, or external run has an unknown outcome, never
@@ -45,6 +47,13 @@ durable handoffs on pause or split.
    active blockers, and the next safe command using the
    [handoff template](assets/handoff-template.md). Exclude secrets, credentials,
    raw transcripts, and unverified claims.
+5. **Resume authorized ready work after reconciliation.** A resume request
+   authorizes continuation of the existing task, not just a status report or
+   replay of uncertain writes. Execute the next safe owned action without a
+   generic continue prompt. Block an uncertain external operation and its true
+   dependents while continuing independent authorized work. Stop for an explicit
+   user pause, exhausted ready work, or a genuine global safety/resource limit.
+   A handoff-only request ends with the handoff; do not resume against that request.
 
 ## Scope boundaries
 

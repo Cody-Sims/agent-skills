@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "research-to-backlog-composition",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "source": {
-    "registrySha256": "e34ee469f83d22aee5e9f8a29a17c357fd5e5ece317a615a617bcba8f34cdf14",
-    "memberTreeSha256": "ebc417ad43530eebadf5ac15c28f048761f3c8de1a0b1e50b2106ea21f0ceb41",
+    "registrySha256": "fda39a896a60ac010ffac4969da6d58a6e74b580147ac23eadab629037aa8cf0",
+    "memberTreeSha256": "70114c1cf2f1a9578eb2037fd8d3eaed94868631e6e3462abc48008ddd068840",
     "suitePath": "evals/packs/research-to-backlog.json"
   },
   "pack": {
     "name": "research-to-backlog",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "members": [
       {
         "name": "issue-backlog-authoring",
@@ -17,7 +17,7 @@
       },
       {
         "name": "requirements-and-spec-writing",
-        "version": "1.1.1"
+        "version": "1.1.2"
       },
       {
         "name": "visual-html-briefing",

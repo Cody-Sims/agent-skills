@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "name": "feature-delivery-composition",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "source": {
-    "registrySha256": "e34ee469f83d22aee5e9f8a29a17c357fd5e5ece317a615a617bcba8f34cdf14",
-    "memberTreeSha256": "490821285205e4ef57e3bbbdb609beda59b186f5c21016a210dcdcec741dff4b",
+    "registrySha256": "fda39a896a60ac010ffac4969da6d58a6e74b580147ac23eadab629037aa8cf0",
+    "memberTreeSha256": "6ed04f4a1db87cd9f6ad22dc7d8cc17f5b06a19f3d4508ed803d6ed8aa60ebc3",
     "suitePath": "evals/packs/feature-delivery.json"
   },
   "pack": {
     "name": "feature-delivery",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "members": [
       {
         "name": "code-review",
@@ -21,11 +21,11 @@
       },
       {
         "name": "planning-and-task-breakdown",
-        "version": "1.3.0"
+        "version": "1.3.1"
       },
       {
         "name": "requirements-and-spec-writing",
-        "version": "1.1.1"
+        "version": "1.1.2"
       },
       {
         "name": "test-driven-development",
@@ -33,7 +33,7 @@
       },
       {
         "name": "verification-before-completion",
-        "version": "1.4.0"
+        "version": "1.4.1"
       }
     ],
     "handoffs": [

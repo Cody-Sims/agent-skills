@@ -16,6 +16,6 @@
   "comparison": null,
   "exception": {
     "type": "safety",
-    "rationale": "The workflow and template preserve exclusive writes, assigned integration gates, and isolated or serialized validation resources. Schema-aware run/stream identities support idempotent ledger resume: existing progress and dependencies are reconciled, not overwritten, and partial SQL failures do not imply rollback. Worker checks remain distinct from integrated correctness. These controls request a safety exception without benchmark gains or completed human approval."
+    "rationale": "The workflow and template preserve exclusive writes, assigned integration gates, and isolated or serialized validation resources. Schema-aware run/stream identities support idempotent ledger resume: existing progress and dependencies are reconciled, not overwritten, and partial SQL failures do not imply rollback. Worker checks remain distinct from integrated correctness. Execution requires existing authorization; local blockers affect only true dependents, worker notifications resume the ready queue, and user pauses, approval gates, and hard limits remain binding. These controls request a safety exception without benchmark gains or completed human approval."
   }
 }

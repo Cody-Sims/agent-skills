@@ -4,7 +4,7 @@ description: "Verifies rendered web interfaces in a live browser across desktop 
 license: MIT
 compatibility: "Requires a live target URL and headless browser automation (for example, Playwright or an equivalent browser inspection tool); fails closed when browser tooling or target services are unavailable."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Cody-Sims"
   tier: "experimental"
 ---
@@ -14,6 +14,8 @@ metadata:
 Verify rendered web UI behavior in a live browser before claiming visual or
 interactive readiness. Scope is browser-evidence gathering only, not feature
 implementation, unit testing, or general CLI completion checks.
+For an enclosing implement-and-verify request, this is a verification phase,
+not permission to stop before implementation or after discovering a defect.
 
 ## Procedure
 
@@ -43,9 +45,18 @@ implementation, unit testing, or general CLI completion checks.
    Compare before/after states or prototype-parity views when applicable, and
    record concrete defects (clipping, overlap, broken layout, contrast, missing
    assets) with route, viewport, and reproduction steps.
-6. **Clean up scratch artifacts.** Delete temporary screenshots, traces, and
+6. **Route failures without a false pass.** For authorized implement-and-verify
+   work, return reproducible defects to the execution coordinator for repair,
+   then recapture and inspect affected routes, states, and viewports after the
+   final change. A verification-only worker reports findings without editing.
+   For missing tooling or services, try documented authorized setup or startup;
+   if still unavailable, block the affected check and dependent readiness claim,
+   not independent checks. Never bypass credentials, isolation, or access limits.
+7. **Clean up scratch artifacts.** Delete temporary screenshots, traces, and
    downloaded files before finishing unless explicitly requested as review or
-   pull-request artifacts.
+   pull-request artifacts. Retain evidence needed for an active repair/recheck
+   until that cycle ends; stop owned temporary services and browser contexts,
+   not pre-existing services.
 
 ## Evidence boundaries
 
