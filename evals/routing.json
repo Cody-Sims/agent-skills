@@ -340,6 +340,48 @@
       "excluded": ["verification-before-completion", "ui-prototype-exploration"]
     },
     {
+      "id": "ui-direction-before-layout",
+      "split": "training",
+      "prompt": "Choose a visual direction for a community class booking flow with our current identity. Decide what visitors should notice before showing mockups.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-design-system", "ui-prototype-exploration"]
+    },
+    {
+      "id": "ui-contract-from-sources",
+      "split": "validation",
+      "prompt": "Write DESIGN.md from our actual typography and color tokens and note which values can vary by surface. Do not redesign any screens.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction", "ui-implementation-standards"]
+    },
+    {
+      "id": "ui-shared-defect-repair",
+      "split": "validation",
+      "prompt": "Repair an action row that clips on several routes with long Spanish labels. Fix the shared layout and recheck all affected instances.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-review", "ui-design-system"]
+    },
+    {
+      "id": "ui-critique-existing-evidence",
+      "split": "validation",
+      "prompt": "Critique the supplied captures and explain why the checkout choice might confuse a new buyer. Do not run tools against staging or modify the UI.",
+      "expected": ["ui-design-review"],
+      "excluded": ["ui-implementation-standards", "browser-ui-verification"]
+    },
+    {
+      "id": "game-controller-flow-contract",
+      "split": "training",
+      "prompt": "Specify D-pad focus neighbors and the best back behavior in a handheld inventory menu. Keep the existing art direction.",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-design-direction", "game-ui-verification"]
+    },
+    {
+      "id": "game-canvas-player-evidence",
+      "split": "validation",
+      "prompt": "Playtest the running Phaser game at 4:3 and check whether the inventory's final row is clipped inside the canvas.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design", "ui-design-review", "browser-ui-verification"]
+    },
+    {
       "id": "cli-only-completion-verification",
       "split": "validation",
       "prompt": "Run the backend unit tests and linter in the terminal to verify the API refactor before claiming it passes; there is no browser UI.",
@@ -394,6 +436,27 @@
       "prompt": "Dispatch a fresh parallel Git worktree fleet for these five approved disjoint streams in the current session and merge them one by one with per-merge checks.",
       "expected": ["parallel-worktree-delivery"],
       "excluded": ["session-handoff-and-recovery"]
+    },
+    {
+      "id": "plan-sealed-skill-comparison",
+      "split": "training",
+      "prompt": "Plan a paired comparison of our revised skill against its previous release on two models, with sealed final cases, oracle controls, and a preregistered decision rule.",
+      "expected": ["skill-eval-design"],
+      "excluded": ["skill-creator", "verification-before-completion"]
+    },
+    {
+      "id": "interpret-tied-skill-evaluation",
+      "split": "validation",
+      "prompt": "Our paired skill evaluation tied at 100% on both arms and one reply was unparseable. Explain what that means and whether we can promote the skill.",
+      "expected": ["skill-eval-design"],
+      "excluded": ["verification-before-completion"]
+    },
+    {
+      "id": "scaffold-skill-not-eval-design",
+      "split": "validation",
+      "prompt": "Scaffold a new portable Agent Skill for database migration reviews with valid frontmatter, progressive disclosure, and activation prompts.",
+      "expected": ["skill-creator"],
+      "excluded": ["skill-eval-design"]
     }
   ]
 }

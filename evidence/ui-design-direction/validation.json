@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "structural-validation",
+  "skill": "ui-design-direction",
+  "skillSha256": "9cce763270226bb865c0f7aa37bf2f3e08ec5cd212cf90674a58c0422229b315",
+  "evaluatedAt": "2026-12-19",
+  "profile": "experimental-entry",
+  "checks": [
+    {
+      "command": "node scripts/validate-skills.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-skills.mjs --profile portable",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-evaluations.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/validate-contributions.mjs --changed-skill ui-design-direction",
+      "status": "passed"
+    }
+  ]
+}

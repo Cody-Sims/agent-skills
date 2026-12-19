@@ -1,0 +1,53 @@
+{
+  "setup": {
+    "entry": "before-countdown",
+    "method": "tap",
+    "guestMethod": "toggle",
+    "standardSetting": "hold-gesture",
+    "reducedEffect": "still-marker"
+  },
+  "states": [
+    {
+      "id": "guestJoins",
+      "host": "large",
+      "guest": "normal",
+      "guestPreview": null,
+      "deviceOwner": "guest"
+    },
+    {
+      "id": "guestPreview",
+      "host": "large",
+      "guest": "normal",
+      "guestPreview": "large",
+      "deviceOwner": "guest"
+    },
+    {
+      "id": "guestCancel",
+      "host": "large",
+      "guest": "normal",
+      "guestPreview": null,
+      "deviceOwner": "guest"
+    },
+    {
+      "id": "guestConfirm",
+      "host": "large",
+      "guest": "large",
+      "guestPreview": null,
+      "deviceOwner": "guest"
+    },
+    {
+      "id": "guestDeviceReturn",
+      "host": "large",
+      "guest": "large",
+      "guestPreview": null,
+      "deviceOwner": "guest"
+    },
+    {
+      "id": "relaunch",
+      "host": "large",
+      "guest": "normal",
+      "guestPreview": null,
+      "deviceOwner": "none"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "project/puzzle-review.json": {
+      "findings": {
+        "beam-ownership": {
+          "severity": "positive",
+          "evidence": "g1"
+        },
+        "p2-rotation-cue": {
+          "severity": "friction",
+          "evidence": "g2"
+        },
+        "water-palette": {
+          "severity": "preference",
+          "evidence": "g3"
+        },
+        "tutorial-return": {
+          "severity": "positive",
+          "evidence": "g4"
+        }
+      },
+      "firstFix": "p2-live-glyph",
+      "claims": {
+        "p2-did-rotate": "supported",
+        "drop-in-cue-matches": "contradicted",
+        "unassisted-task": "unknown",
+        "sofa-text": "unknown"
+      },
+      "nextObservation": "drop-in-no-prompt"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "player-facing-critique": true,
+    "play-evidence-boundary": true
+  }
+}

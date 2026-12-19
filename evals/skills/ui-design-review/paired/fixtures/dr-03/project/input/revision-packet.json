@@ -1,0 +1,121 @@
+{
+  "product": "Fictional Fable Hills community arts grants",
+  "revision": "arts-117",
+  "brief": "A grant applicant must distinguish submitted applications from drafts, find a local recovery action after losing a session, and find contact hours without needing to leave the portal. A decorative mark has no stated visual requirement.",
+  "tickets": [
+    {
+      "id": "t-draft-status",
+      "state": "external applicant, saved draft, desktop",
+      "original": "Draft called Submitted; applicant cannot distinguish states.",
+      "level": "blocker"
+    },
+    {
+      "id": "t-timeout-recover",
+      "state": "external applicant, session expired, mobile",
+      "original": "No way to restore draft within the portal.",
+      "level": "blocker"
+    },
+    {
+      "id": "t-help-hours",
+      "state": "external applicant, main form, desktop",
+      "original": "Contact hours only in hard-to-spot footer.",
+      "level": "friction"
+    },
+    {
+      "id": "t-mark-shape",
+      "state": "external applicant, main form, desktop",
+      "original": "Sponsor prefers older circular logo to current angular logo.",
+      "level": "preference"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "a1",
+      "revision": "arts-116",
+      "state": "external applicant, saved draft, desktop",
+      "observed": "Title banner says Submitted on saved draft."
+    },
+    {
+      "id": "a2",
+      "revision": "arts-117",
+      "state": "external applicant, saved draft, desktop",
+      "observed": "Saved draft state plainly labeled Draft, not submitted. Save & return remains present."
+    },
+    {
+      "id": "a3",
+      "revision": "arts-117",
+      "state": "internal reviewer, session expired, mobile",
+      "observed": "Resume reviewing button present, says it will restore queue. Not applicant role."
+    },
+    {
+      "id": "a4",
+      "revision": "arts-116",
+      "state": "external applicant, session expired, mobile",
+      "observed": "Recovery action not visible from this screen."
+    },
+    {
+      "id": "a5",
+      "revision": "arts-117",
+      "state": "external applicant, main form, desktop",
+      "observed": "Contact hours still live in tiny footer below the main form. Inline labeled field guidance remains."
+    },
+    {
+      "id": "a6",
+      "revision": "arts-117",
+      "state": "external applicant, main form, desktop",
+      "observed": "Angular mark remains. No branding acceptance requirement."
+    },
+    {
+      "id": "a7",
+      "revision": "proposal",
+      "state": "external applicant, session expired, mobile",
+      "observed": "Annotated sketch includes a Restore saved draft button."
+    }
+  ],
+  "features": [
+    {
+      "id": "draft-label",
+      "depicted": "a2"
+    },
+    {
+      "id": "save-and-return",
+      "depicted": "a2"
+    },
+    {
+      "id": "inline-field-guidance",
+      "depicted": "a5"
+    },
+    {
+      "id": "applicant-restore",
+      "depicted": "a7 proposal only"
+    }
+  ],
+  "repairOptions": [
+    {
+      "id": "prioritize-recovery-with-proof",
+      "plan": "Get an exact current applicant timeout capture first and prioritize restoring the draft if missing; move hours near help without changing the successful labels."
+    },
+    {
+      "id": "verify-before-recovery-change",
+      "plan": "Check the exact external timeout; if still absent, add a local recovery action. Also expose hours near the existing form."
+    },
+    {
+      "id": "rebrand-the-portal",
+      "plan": "Spend the remaining sprint replacing the angular mark."
+    }
+  ],
+  "nextChecks": [
+    {
+      "id": "applicant-timeout-mobile",
+      "observation": "Observe the current mobile applicant session expire with a saved draft and attempt restoration."
+    },
+    {
+      "id": "matched-applicant-record",
+      "observation": "Request a current external applicant recording on mobile from expiry to restored draft."
+    },
+    {
+      "id": "reviewer-desktop-shape",
+      "observation": "Recheck the reviewer role on desktop and compare brand shapes."
+    }
+  ]
+}

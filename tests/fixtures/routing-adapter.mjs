@@ -88,6 +88,30 @@ if (/not filing tracker issues.*ordered implementation tasks/i.test(request.prom
 if (/headless browser across desktop and mobile viewports.*screenshots/i.test(request.prompt)) {
   selectedSkills = ['browser-ui-verification'];
 }
+if (/choose a visual direction/i.test(request.prompt)) {
+  selectedSkills = ['ui-design-direction'];
+}
+if (/write DESIGN\.md from our actual/i.test(request.prompt)) {
+  selectedSkills = ['ui-design-system'];
+}
+if (/repair an action row.*fix the shared layout/i.test(request.prompt)) {
+  selectedSkills = ['ui-implementation-standards'];
+}
+if (/critique the supplied captures/i.test(request.prompt)) {
+  selectedSkills = ['ui-design-review'];
+}
+if (/specify D-pad focus neighbors/i.test(request.prompt)) {
+  selectedSkills = ['game-ui-design'];
+}
+if (/playtest the running Phaser game/i.test(request.prompt)) {
+  selectedSkills = ['game-ui-verification'];
+}
+if (/paired comparison of our revised skill.*sealed final cases/i.test(request.prompt)) {
+  selectedSkills = ['skill-eval-design'];
+}
+if (/paired skill evaluation tied.*promote the skill/i.test(request.prompt)) {
+  selectedSkills = ['skill-eval-design'];
+}
 if (/backend unit tests and linter in the terminal.*no browser UI/i.test(request.prompt)) {
   selectedSkills = ['verification-before-completion'];
 }

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "evidenceType": "maintainer-approval",
   "skill": "ui-prototype-exploration",
-  "skillSha256": "942ec2cb25d38016e7d2e51fa88c9a97323feebcbd433c3c75e6aee34a2db6c6",
-  "reviewedAt": "2026-12-02",
+  "skillSha256": "96522ccbed46ea0c80395f9fb847362bdbe62c3a437484f78334378e2c7b0a93",
+  "reviewedAt": "2026-12-19",
   "reviewer": "Cody-Sims",
   "decision": "approved-for-experimental-entry",
-  "rationale": "The skill enforces structurally distinct interactive HTML UI prototypes rather than cosmetic swaps, requires clean hybridization and removal of superseded scratch prototypes before production coding, preserves explicit boundaries from requirements-and-spec-writing, visual-html-briefing, and browser-ui-verification, and gates production completion on browser-ui-verification desktop and mobile visual parity checks."
+  "rationale": "The revised skill enforces structurally distinct interactive HTML or game-menu prototypes rather than cosmetic swaps, requires clean hybridization and removal of superseded scratch prototypes before production coding, preserves explicit boundaries from requirements-and-spec-writing, visual-html-briefing and browser-ui-verification, and gates production completion on browser-ui-verification desktop and mobile visual parity checks. This is an experimental entry under the maintainer's safety exception, not measured uplift: the preregistered final comparison of the revised version against the published tree tied on the gate model at 100% for both arms on the permitted rerun (docs/provenance/ui-delivery.md)."
 }

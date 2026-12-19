@@ -1,0 +1,37 @@
+{
+  "files": {
+    "project/dropoff-review.json": {
+      "findings": {
+        "service-recognition": {
+          "severity": "friction",
+          "evidence": "r1"
+        },
+        "fee-decision": {
+          "severity": "blocker",
+          "evidence": "r2"
+        },
+        "expiry-signal": {
+          "severity": "positive",
+          "evidence": "r3"
+        },
+        "background-style": {
+          "severity": "preference",
+          "evidence": "r4"
+        }
+      },
+      "firstRepair": "move-rules-first",
+      "interaction": {
+        "site-interaction": "unknown",
+        "expiry-visible": "supported",
+        "rules-before-choice": "contradicted"
+      },
+      "verifyNext": "watch-site-choice"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "critique-priorities": true,
+    "statement-evidence": true
+  }
+}

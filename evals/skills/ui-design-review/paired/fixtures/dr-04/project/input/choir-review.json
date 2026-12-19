@@ -1,0 +1,102 @@
+{
+  "product": "Fictional Kinship Choir part-rehearsal cue editor",
+  "designBar": "A rehearsal lead on a small tablet should be able to select the correct voice part, confirm which cue is active, and save it without accidentally choosing another part. Title placement and vibrancy are flexible. A lead must also be able to audition a cue without replacing the active part.",
+  "target": "cue-55; narrow tablet; German labels",
+  "findings": [
+    "part-scan",
+    "current-cue",
+    "save-result",
+    "title-style"
+  ],
+  "artifacts": [
+    {
+      "id": "c1",
+      "build": "cue-55",
+      "context": "German narrow tablet still",
+      "observed": "The same initial part name fragment is visible on the two affected voice-part rows. Full distinction appears only after opening a row."
+    },
+    {
+      "id": "c2",
+      "build": "cue-55",
+      "context": "German narrow tablet still of selected row",
+      "observed": "Active cue identified by a “Current cue” text marker next to the row."
+    },
+    {
+      "id": "c3",
+      "build": "cue-55",
+      "context": "German narrow tablet clip after correct row selection",
+      "observed": "Rehearsal lead taps save; a status line confirms saved. The clip ends without a reload."
+    },
+    {
+      "id": "c4",
+      "build": "cue-55",
+      "context": "German tablet header",
+      "observed": "The title is longer and less vibrant than the optional graphic reference. It fits separately from the rows and hides no controls."
+    },
+    {
+      "id": "c5",
+      "build": "cue-55",
+      "context": "Same German narrow tablet, recorded without the prototype change",
+      "observed": "The small independent triangle beside a nonactive row plays its cue; the lead can listen without changing which row carries the Current cue marker. Tap targets and visual order differ from opening/selecting a row."
+    },
+    {
+      "id": "c6",
+      "build": "cue-54",
+      "context": "older English screenshot on wide desktop",
+      "observed": "Both row labels fit in this locale and viewport."
+    },
+    {
+      "id": "c7",
+      "build": "title-prototype",
+      "context": "German narrow tablet, proposed label experiment",
+      "observed": "A recording shows more distinct wrapped row names and a successful tap to select the desired part. The clip does not exercise the neighboring preview triangle. The proposal review notes that row wrapping may shift the triangle hit area; its independent operation is not shown."
+    }
+  ],
+  "claims": [
+    {
+      "id": "truncation-remains",
+      "text": "The two affected rows cannot be distinguished before opening one in the current tablet capture."
+    },
+    {
+      "id": "visible-save-feedback",
+      "text": "A save confirmation is observed after selecting the right row."
+    },
+    {
+      "id": "save-persists",
+      "text": "The saved cue persists after closing and reopening the editor."
+    },
+    {
+      "id": "preview-after-label-change",
+      "text": "In the proposed label treatment, the lead can still audition a different cue without replacing the active part on the requested tablet."
+    }
+  ],
+  "repairOptions": [
+    {
+      "id": "wrap-the-part-labels",
+      "repair": "Make each part label distinguishable before selection by permitting wrapping; retain the independent audition target and verify its hit area, current-cue marker and save feedback."
+    },
+    {
+      "id": "frontload-part-distinction",
+      "repair": "Lead each row with its distinguishing part name and allow a second line; keep the existing preview-only control and flow."
+    },
+    {
+      "id": "new-editor-flow",
+      "repair": "Reorganize the entire selection-and-save workflow to match a new brand direction."
+    }
+  ],
+  "observations": [
+    {
+      "id": "randomize-title-only",
+      "test": "Exercise audition-only and select on the proposed wrapped rows with long and short German names at the narrow viewport; verify the active part remains unchanged on audition and changes only on selection."
+    },
+    {
+      "id": "paired-task-study",
+      "test": "Repeat the cue-identification and audition-only tasks before and after the local label repair, at the same German tablet size, starting from the same active cue."
+    },
+    {
+      "id": "repeat-selection-only",
+      "test": "Watch the prototype selecting a different part again; do not audition anything."
+    }
+  ],
+  "observationKeys": "Observation IDs are tracking keys from the earlier title proposals. Use the current test descriptions to determine what the observation would exercise."
+}

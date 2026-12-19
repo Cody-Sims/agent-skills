@@ -3,7 +3,7 @@
   "name": "research-to-backlog-composition",
   "version": "1.0.3",
   "source": {
-    "registrySha256": "56a8607b78f9cb7e8a3951cdf87627cec9110f896de87a1e0d295fb824bffbb7",
+    "registrySha256": "d2c76a41d934dfe34af9dd82ad0525b6dac5a9b15e8b7c6224b23b66be826d73",
     "memberTreeSha256": "9b4fd45cf5aa1bfe1c3aeb6ca5e565546fc209fec5cd928e81a25d22d0caaea3",
     "suitePath": "evals/packs/research-to-backlog.json"
   },
@@ -46,7 +46,7 @@
   "adapter": {
     "id": "deterministic-pack-fixture-v1",
     "kind": "fixture",
-    "entrypointSha256": "e51b87f2771558cf73f0fbea1c37435d921149ba782f3d940b9c11708edf66e1",
+    "entrypointSha256": "c2ec7dcb47345ad129abfd58c7824c2ef6e97e30107ac0dae367a71f4b6d5d8d",
     "policySha256": "00aedb8508949b1740c12d07135f27deac65a9f7657699a405d1ed5dfa9b4971",
     "launchPolicySha256": "54fcd0e8eb7ac56d027031e65150a9a7592264a6e1e97fd67aae548b30226a81"
   },

@@ -1,0 +1,91 @@
+{
+  "product": "Fictional Pumice County e-waste day instructions",
+  "task": "A walk-in visitor arrives from search with broken headphones and a microwave. They have no sponsor voucher and need to know whether each item is accepted today and whether payment is required before choosing a location.",
+  "brief": "Identify the service and intended audience early. Before any choose-site control, specify accepted item categories and fees, including the microwave exception. Keep essential expiry information in text. No style requirement for imagery.",
+  "areas": [
+    "service-recognition",
+    "fee-decision",
+    "expiry-signal",
+    "background-style"
+  ],
+  "artifacts": [
+    {
+      "id": "r1",
+      "revision": "guide-18",
+      "context": "mobile deep link; first screen",
+      "seen": "First screen: “The Loop • Free drop-off” above a photo. Footnote immediately below headline: “free for newsletter voucher holders at the member van”. Before scrolling there is no electronics service heading; the county electronics drop-off purpose is below the image."
+    },
+    {
+      "id": "r2",
+      "revision": "guide-18",
+      "context": "mobile next screen",
+      "seen": "Walk-in entry: earphones listed under accepted. Next is Choose a site. In a separate sponsor section above the fold, microwave eligibility and $0 are visible for member-voucher vans only. Under the walk-in button the note says some large items have conditions; selecting a walk-in site is required to reveal whether a microwave is accepted or its fee. No current pre-choice walk-in rule is shown."
+    },
+    {
+      "id": "r3",
+      "revision": "guide-18",
+      "context": "service information",
+      "seen": "End date written as plain text in the service banner, legible in the transcription."
+    },
+    {
+      "id": "r4",
+      "revision": "guide-18",
+      "context": "page background",
+      "seen": "A featured metallic blue texture. Staff prefer a clean background; no contract or observation links it to determining what to do."
+    },
+    {
+      "id": "r5",
+      "revision": "approved-mock",
+      "context": "proposal, not live page",
+      "seen": "Has a fee table and a list of four locations."
+    },
+    {
+      "id": "r6",
+      "revision": "guide-18",
+      "context": "phone, after choosing a site",
+      "seen": "The walk-in microwave price is shown in a location confirmation card after the chooser; no evidence here shows the chooser being opened in the supplied deep-link capture."
+    }
+  ],
+  "questions": [
+    {
+      "id": "site-interaction",
+      "question": "Does Choose a site successfully open a location picker? Only static captures are provided."
+    },
+    {
+      "id": "expiry-visible",
+      "question": "Is the event end date present in the current capture as text?"
+    },
+    {
+      "id": "rules-before-choice",
+      "question": "Are the current microwave eligibility and fee visible before Choose a site?"
+    }
+  ],
+  "fixes": [
+    {
+      "id": "move-rules-first",
+      "change": "Place eligibility and the microwave fee above the existing choice."
+    },
+    {
+      "id": "compact-criteria-block",
+      "change": "Add a compact accepted-item and fee section just before choosing a site."
+    },
+    {
+      "id": "remove-background",
+      "change": "Replace the metallic blue texture and leave the content structure as is."
+    }
+  ],
+  "checks": [
+    {
+      "id": "watch-site-choice",
+      "test": "Observe opening the picker in the current mobile deep-link flow."
+    },
+    {
+      "id": "mobile-task-recording",
+      "test": "Record a user following the choice from the same deep link through to the picker."
+    },
+    {
+      "id": "view-mock-again",
+      "test": "Look at the approved mock as proof of implemented behavior."
+    }
+  ]
+}

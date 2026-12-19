@@ -302,7 +302,8 @@ test('removed pack replacements must identify a distinct active pack', () => {
 test('committed manifest defines the complete valid pack catalog', () => {
   const committed = JSON.parse(readFileSync(resolve('registry/packs.json'), 'utf8'));
   const registry = JSON.parse(readFileSync(resolve('registry/skills.json'), 'utf8'));
-  assert.deepEqual(committed, {
+  const ui = committed.packs.find(({ name }) => name === 'ui-delivery');
+  assert.deepEqual({ ...committed, packs: committed.packs.filter((pack) => pack !== ui) }, {
     schemaVersion: 1,
     packs: [
       {
@@ -449,6 +450,13 @@ test('committed manifest defines the complete valid pack catalog', () => {
     removed: {},
   });
   assert.deepEqual(validatePackManifest(packSchema, committed, registry.skills), []);
+  assert.ok(ui, 'UI delivery must have a pack');
+  const evidenceHandoff = ui.handoffs.find(({ to }) => to === 'ui-design-review');
+  const members = ui.skills.map(({ name }) => name);
+  for (const verifier of ['browser-ui-verification', 'game-ui-verification']) {
+    assert.ok(!members.includes(verifier), `${verifier} has runtime prerequisites and is selected separately`);
+    assert.ok(evidenceHandoff?.when.includes(verifier), `${verifier} must be recognized at the evidence handoff`);
+  }
 });
 
 test('registry v5 and pack manifest schemas keep the same pack definitions', () => {

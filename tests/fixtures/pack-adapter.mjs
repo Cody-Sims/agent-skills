@@ -22,6 +22,11 @@ const routes = [
   ['worktree fleet|parallel worktree|disjoint branches|rolling slot backfill|serialized integration', 'parallel-worktree-delivery'],
   ['authoritative external sources|corroborate|cited discovery|release notes or advisories|research external', 'web-research-and-verification'],
   ['single-file html briefing|overview\\.html|scannable offline html|visual briefing', 'visual-html-briefing'],
+  ['canonical visual rules|trace the design tokens', 'ui-design-system'],
+  ['direction brief|define the visual direction', 'ui-design-direction'],
+  ['interactive variants|clickable ui flows', 'ui-prototype-exploration'],
+  ['implement the approved ui|production ui changes', 'ui-implementation-standards'],
+  ['criticize the rendered|review the supplied captures', 'ui-design-review'],
 ];
 
 let selectedSkills = [];

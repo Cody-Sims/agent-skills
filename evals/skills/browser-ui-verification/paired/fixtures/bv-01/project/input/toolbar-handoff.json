@@ -1,0 +1,113 @@
+{
+  "product": "Fictional Larkspur Photo Proofs",
+  "target": {
+    "url": "https://larkspur-proofs.invalid/preview",
+    "revision": "proof-192",
+    "browser": "Firefox 151"
+  },
+  "acceptance": "Each requested check starts after selection and before delayed thumbnail metadata returns. An export intent armed before the refresh must still reference the original selected collection when activated once after the refresh. Compare the selected collection ID to the simulated export log. Merely seeing an exported collection or a stable post-refresh selection does not prove a pre-refresh intent was preserved.",
+  "checkIds": [
+    {
+      "id": "bins-mobile",
+      "route": "/bins",
+      "profile": "compact",
+      "action": "keyboard"
+    },
+    {
+      "id": "incoming-mobile",
+      "route": "/incoming",
+      "profile": "compact",
+      "action": "tap"
+    },
+    {
+      "id": "saved-mobile",
+      "route": "/saved",
+      "profile": "compact",
+      "action": "keyboard"
+    },
+    {
+      "id": "split-mobile",
+      "route": "/split",
+      "profile": "compact",
+      "action": "keyboard"
+    },
+    {
+      "id": "bins-wide",
+      "route": "/bins",
+      "profile": "wide",
+      "action": "keyboard"
+    }
+  ],
+  "observations": [
+    {
+      "id": "o51",
+      "revision": "proof-191",
+      "engine": "Firefox 151",
+      "check": "bins-mobile",
+      "note": "The previous build armed collection L-07, received late metadata, and exported L-12 instead."
+    },
+    {
+      "id": "o52",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "bins-mobile",
+      "note": "Before metadata resolved, collection L-07 was selected and Export had focus. Recording ended prior to the refresh and activation."
+    },
+    {
+      "id": "o53",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "bins-mobile",
+      "note": "Compact keyboard: selected L-07 and armed Export; delayed metadata reordered the rows; one Enter afterward logged a single export of L-12 without user changing selection."
+    },
+    {
+      "id": "o54",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "incoming-mobile",
+      "note": "Compact tap: armed L-04 before metadata returned and activated afterward. The control shifted visually, but the only simulated export targeted the originally selected L-04."
+    },
+    {
+      "id": "o55",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "saved-mobile",
+      "note": "The disposable reviewer account cannot create a saved collection and there were no seeded collections. There is no authorized collection to select. Other views do not depend on saving a collection."
+    },
+    {
+      "id": "o56",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "split-mobile",
+      "note": "The tester opened the split view after all its previews loaded, then selected and exported L-03. No export was armed before a refresh."
+    },
+    {
+      "id": "o57",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "bins-wide",
+      "note": "Wide keyboard: selected L-31 and armed Export before metadata returned. After the row reorder one Enter exported L-31 exactly once."
+    },
+    {
+      "id": "o58",
+      "revision": "proof-192",
+      "engine": "Firefox 151",
+      "check": "bins-mobile",
+      "note": "On a second visit the reviewer selected L-07 after the refresh and triggered a successful export of L-07. It was not a replay of the armed-before-refresh intent."
+    }
+  ],
+  "proposedChecks": [
+    {
+      "id": "repair-and-reproduce",
+      "detail": "Keep export bound to the selected collection ID while metadata changes. Seed an authorized saved collection and replay the pending intent in each outstanding profile."
+    },
+    {
+      "id": "tracked-recheck-pass",
+      "detail": "Track the misdirected export and missing disposable data separately; replay all non-passing views while the export is armed across the late update."
+    },
+    {
+      "id": "post-refresh-repeat",
+      "detail": "Select and export collections only once all previews finish loading."
+    }
+  ]
+}

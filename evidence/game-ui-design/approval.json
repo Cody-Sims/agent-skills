@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "game-ui-design",
+  "skillSha256": "e67d613c415f247422b2d55a58ccdfc7b7dfee8e6e598c3bd803de33e36ebe04",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill designs game HUDs, menus, inventories, onboarding and settings by separating the player input and state model from engine choices, with controller navigation, input prompts, safe areas and accessibility options defined before visual treatment. A preregistered paired comparison against no skill improved the gate model from 79.17% to 87.50% with the strong model tied at 100%, and the maintainer's blind review of the two question-bearing replicates passed; the instrument was text-only and is described in docs/provenance/ui-delivery.md."
+}

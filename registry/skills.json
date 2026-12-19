@@ -112,25 +112,25 @@
     },
     {
       "name": "browser-ui-verification",
-      "description": "Verifies rendered web interfaces in a live browser across desktop and mobile viewports, capturing runtime telemetry and inspecting screenshots for layout and visual defects. Use when running visual UAT, checking responsive overflow, console or network errors, accessibility, or prototype parity; not for backend-only unit tests, frontend feature implementation, or general CLI completion checks.",
-      "version": "1.0.2",
+      "description": "Verifies rendered websites and browser DOM interfaces across routes, states, and display profiles. Use when running live visual UAT, checking mobile overflow, browser accessibility or telemetry, or comparing screenshots; not for canvas or engine UI playtesting, implementation, design critique, or backend tests.",
+      "version": "1.1.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
         "evidence": [
           {
             "type": "structural-validation",
             "reference": "evidence/browser-ui-verification/validation.json",
-            "sha256": "ed75d6a50a1001637831633cdbea2b5bfb37edac4949638c2973250b95144472",
-            "recordedAt": "2026-12-02"
+            "sha256": "09a6e048acae6cba84f46a06dc0a5c6274a72811e9aa0a743bd077e992f3dd64",
+            "recordedAt": "2026-12-19"
           },
           {
             "type": "maintainer-approval",
             "reference": "evidence/browser-ui-verification/approval.json",
-            "sha256": "bf5fe66ca2a1c50681f3f012e392d9b4234648865cff4498c13cff00491b284b",
-            "recordedAt": "2026-12-02"
+            "sha256": "c055be7db8b137b1abc2aafea0f062018b12b7c7bf1e6faf534c75342b0b264d",
+            "recordedAt": "2026-12-19"
           }
         ]
       },
@@ -150,13 +150,13 @@
           },
           {
             "type": "verification-scope",
-            "description": "Target routes, desktop and mobile viewports, browser engines, and optional prototype or baseline views."
+            "description": "DOM routes and states, reported browser and viewport, relevant theme/text conditions, and optional prototype or baseline views."
           }
         ],
         "outputs": [
           {
             "type": "uat-evidence-report",
-            "description": "Visually inspected screenshot findings, viewport overflow measurements, runtime console and network telemetry, and cleanup status."
+            "description": "Per-cell geometry, accessibility, inspected screenshots or comparisons, runtime telemetry, and explicit coverage gaps."
           }
         ],
         "risk": {
@@ -184,7 +184,10 @@
           }
         ],
         "relatedSkills": [
+          "game-ui-verification",
           "systematic-debugging",
+          "ui-design-review",
+          "ui-implementation-standards",
           "ui-prototype-exploration",
           "verification-before-completion"
         ],
@@ -197,8 +200,8 @@
       "lifecycle": {
         "status": "active",
         "license": "MIT",
-        "lastReviewedAt": "2026-12-02",
-        "reviewDueAt": "2027-12-02",
+        "lastReviewedAt": "2026-12-18",
+        "reviewDueAt": "2027-12-18",
         "origin": {
           "type": "first-party",
           "repository": "https://github.com/Cody-Sims/agent-skills",
@@ -208,7 +211,7 @@
       },
       "path": "skills/browser-ui-verification",
       "skillFile": "skills/browser-ui-verification/SKILL.md",
-      "sha256": "fdec4326bc84daf48ee8bed85454e93df6729386f685574d2e6c8490b2ae03c6",
+      "sha256": "d4220a6882f4e829e3f96fba390e383092b34d8ffd6c858effbd24d5f17e6349",
       "resources": [
         "references/uat-checklist.md"
       ]
@@ -749,6 +752,211 @@
       "sha256": "c30e789e4fd54a4eeb81e210bb276af8eef894f4228a6edaa6ab02b62408f880",
       "resources": [
         "references/inspection-checklist.md"
+      ]
+    },
+    {
+      "name": "game-ui-design",
+      "description": "Designs HUDs, menus, inventories, onboarding, and settings for games. Use when defining player flows, controller navigation, input prompts, safe areas, or game accessibility options in Unity, Phaser, or another engine; not for visual direction alone, engine setup, or running playtests.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/game-ui-design/validation.json",
+            "sha256": "4f0c5e39ceb74c7e7388a40401cdf222abd1bdccb4f2326747cea21922d63c44",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/game-ui-design/approval.json",
+            "sha256": "8759ec99e92d7689b344359bbed8e178ce15480e5f5c555689182202d9544283",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "planning",
+        "tags": [
+          "accessibility",
+          "controller",
+          "game-ui",
+          "hud",
+          "input",
+          "player-flow"
+        ],
+        "inputs": [
+          {
+            "type": "game-ui-brief",
+            "description": "Target player tasks, display and input profiles, and existing game UI decisions."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "player-ui-contract",
+            "description": "HUD priorities, state and input graph, accessibility options, and testable cases."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "design-decisions"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "game-ui-verification",
+          "ui-design-direction",
+          "ui-implementation-standards",
+          "ui-prototype-exploration"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Design how the pause menu and settings work with only a controller.",
+          "Plan a handheld HUD that keeps large captions and touch controls in the safe area."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/game-ui-design",
+      "skillFile": "skills/game-ui-design/SKILL.md",
+      "sha256": "b0df71afc1d544a43a6ab2bc57ba6a452a331c6007d47e3437315f6ca764ae8d",
+      "resources": [
+        "assets/game-ui-flow.md"
+      ]
+    },
+    {
+      "name": "game-ui-verification",
+      "description": "Verifies rendered game UI in a running build or play session across scenes, displays, and supported inputs. Use when playtesting HUD clipping, controller focus, menu transitions, safe areas, or accessibility options in Unity, Phaser, or another game; not for DOM-only checks or gameplay balance.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/game-ui-verification/validation.json",
+            "sha256": "cef6ae11c3da63b2c35ab67bd8dfdb45e6a9a7b1e4b8031cef7df4c43a5705a4",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/game-ui-verification/approval.json",
+            "sha256": "623270f749aca237f607bda3e849061024c515b7c1db86b7e249e76b5b17d281",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "quality",
+        "tags": [
+          "canvas",
+          "controller",
+          "game-ui",
+          "hud",
+          "playtest",
+          "visual-verification"
+        ],
+        "inputs": [
+          {
+            "type": "game-target",
+            "description": "Runnable game at a known revision with authorized scenes, fixtures, and input tooling."
+          },
+          {
+            "type": "verification-scope",
+            "description": "Affected scenes, transitions, display profiles, supported inputs, and relevant settings."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "game-ui-evidence",
+            "description": "Inspected frames, game-state and input traces, measurements, logs, and per-profile results."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "code-execution",
+            "game-runtime",
+            "synthetic-state"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "conditional",
+            "notes": "Requires access to a runnable game target and authorized input and capture tooling."
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "conditional",
+            "notes": "Requires access to a runnable game target and authorized input and capture tooling."
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "conditional",
+            "notes": "Requires access to a runnable game target and authorized input and capture tooling."
+          }
+        ],
+        "relatedSkills": [
+          "browser-ui-verification",
+          "game-ui-design",
+          "ui-design-review",
+          "ui-implementation-standards"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Playtest the Phaser inventory and inspect in-canvas clipping at 4:3.",
+          "Verify that gamepad focus and input prompts recover after reconnecting in the pause menu."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "reviewDueAt": "2027-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/game-ui-verification",
+      "skillFile": "skills/game-ui-verification/SKILL.md",
+      "sha256": "30d55fa9ba6b9a3ba0c0efe21330f27ce62663545633b1b0d0f218d2e799001f",
+      "resources": [
+        "references/runtime-matrix.md"
       ]
     },
     {
@@ -2559,6 +2767,105 @@
       ]
     },
     {
+      "name": "skill-eval-design",
+      "description": "Designs, audits, and reports paired baseline-versus-candidate evaluations of agent skills so a pass can fail honestly. Use when planning skill evals, holdouts, oracles, graders, or model comparisons, interpreting ties, regressions, or invalid runs, or judging whether evidence supports promoting a skill; not for writing skill content, auditing ordinary application tests, or running unrelated benchmarks.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/skill-eval-design/validation.json",
+            "sha256": "6d1a2176d08ab2aa44b77aabf2b9097af3ab96990f6e95d16ef3d8a55f8f5280",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/skill-eval-design/approval.json",
+            "sha256": "4f013adcff2c48c8fcc09c683437aa4f5437039bf7771e2df959f937f77d4aa2",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "quality",
+        "tags": [
+          "baseline-comparison",
+          "evaluation",
+          "holdout",
+          "oracle",
+          "skill-evidence"
+        ],
+        "inputs": [
+          {
+            "type": "skill-evaluation-artifacts",
+            "description": "A candidate skill tree, its baseline, suites or run records, and the target repository's evidence rules."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "evaluation-plan-or-report",
+            "description": "A preregistered plan, ranked suite review, or evidence report with limits; promotion stays with the maintainer."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "read-only"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "skill-creator",
+          "verification-before-completion",
+          "verification-discipline"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Plan a paired comparison of this skill against its previous release with sealed final cases.",
+          "Our evaluation tied at 100% on both arms. What does that mean and how do we make the next round discriminating?"
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/skill-eval-design",
+      "skillFile": "skills/skill-eval-design/SKILL.md",
+      "sha256": "3b14683a211fe37f929095b9fccf78fce815046133be284632980d09c0342599",
+      "resources": [
+        "assets/preregistration.md",
+        "references/failure-patterns.md",
+        "references/reporting.md"
+      ]
+    },
+    {
       "name": "systematic-debugging",
       "description": "Diagnoses failures, bugs, and regressions by reproducing exact errors, testing one hypothesis at a time, and isolating the root cause before fixing. Use when diagnosing an unconfirmed bug, regression, failing test or build, crash, exception, wrong output, or intermittent failure; not for implementing agreed behavior or a confirmed reproducible fix test-first, reviewing a patch, or auditing already-green tests.",
       "version": "1.6.0",
@@ -2728,32 +3035,428 @@
       ]
     },
     {
-      "name": "ui-prototype-exploration",
-      "description": "Explores structurally distinct interactive HTML UI prototypes before coding, hybridizes selected directions, and enforces production visual parity. Use when designing new screens, layouts, navigation models, or UX flows; not for functional specifications (requirements-and-spec-writing), static plan or audit HTML briefings (visual-html-briefing), or automated browser regression testing alone (browser-ui-verification).",
+      "name": "ui-design-direction",
+      "description": "Develops a visual direction and experience brief for a website, app, or game interface. Use when choosing a look and feel, setting visual hierarchy or art direction, or redesigning a surface; not for comparing interactive prototypes, specifying game input flows, or reviewing rendered work.",
       "version": "1.0.0",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
         "status": "verified",
-        "lastEvaluatedAt": "2026-12-02",
+        "lastEvaluatedAt": "2026-12-19",
         "evidence": [
           {
             "type": "structural-validation",
-            "reference": "evidence/ui-prototype-exploration/validation.json",
-            "sha256": "2b3fa8cbc3f147da9f60c8b16ec87038c48bc149a1dd2f732047ad2ddd3530cc",
-            "recordedAt": "2026-12-02"
+            "reference": "evidence/ui-design-direction/validation.json",
+            "sha256": "d1cd8ef3fdf61ebc933c7cd98d38b68c1fe0a6cf88bf1d6bf69dfdce4684d15d",
+            "recordedAt": "2026-12-19"
           },
           {
             "type": "maintainer-approval",
-            "reference": "evidence/ui-prototype-exploration/approval.json",
-            "sha256": "addf0684c44cf098db00ae577035089b4a2f40a5f078a3a4de1d7a05f2c706d1",
-            "recordedAt": "2026-12-02"
+            "reference": "evidence/ui-design-direction/approval.json",
+            "sha256": "b7a32550f22ea7c110ba6f18b3840af50d863fc80987a1054f70943c0f747dc0",
+            "recordedAt": "2026-12-19"
           }
         ]
       },
       "discovery": {
         "category": "planning",
         "tags": [
+          "art-direction",
+          "hierarchy",
+          "journey",
+          "ui-design",
+          "ux-writing"
+        ],
+        "inputs": [
+          {
+            "type": "design-goal",
+            "description": "Audience, primary task, existing identity, and requested change."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "direction-brief",
+            "description": "Journey priorities, visual and copy direction, rationale, and observable acceptance criteria."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "design-decisions"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "game-ui-design",
+          "ui-design-review",
+          "ui-design-system",
+          "ui-prototype-exploration"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Choose a visual direction for our class booking flow that keeps the studio's identity.",
+          "Set the tone and visual hierarchy for this game's pause screen before we prototype it."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/ui-design-direction",
+      "skillFile": "skills/ui-design-direction/SKILL.md",
+      "sha256": "37ef7e21913bccf71060d88b76bbe6b7e6351fa837cbe3d6583a44b30d52a62a",
+      "resources": [
+        "assets/direction-brief.md"
+      ]
+    },
+    {
+      "name": "ui-design-review",
+      "description": "Critiques rendered websites, apps, and game interfaces for clarity, hierarchy, craft, and task usability. Use when judging whether a screen makes sense, feels coherent, or meets its design goals; not for running UAT, reviewing code diffs, or editing the UI.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-design-review/validation.json",
+            "sha256": "4eebfe4720ee672249e8f346f0be4d3634ca37a2a2c451cc3dfc6d46522f48d8",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-design-review/approval.json",
+            "sha256": "a68e5ea928228c563d797ad6621382bffb97529682cd4b4f885dbcfddaa40f6a",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "quality",
+        "tags": [
+          "comprehension",
+          "critique",
+          "game-ui",
+          "hierarchy",
+          "usability"
+        ],
+        "inputs": [
+          {
+            "type": "rendered-evidence",
+            "description": "Revision-bound captures or interaction traces plus the brief and target profiles."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "design-critique",
+            "description": "Severity-ranked, evidence-linked observations with recommendations, preferences, and unknowns separated."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "read-only",
+            "subjective-assessment"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "browser-ui-verification",
+          "game-ui-verification",
+          "ui-design-direction",
+          "verification-before-completion"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Review these screenshots and tell me what might confuse a new customer without editing.",
+          "Critique our gameplay captures for HUD readability and separate actual defects from taste."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/ui-design-review",
+      "skillFile": "skills/ui-design-review/SKILL.md",
+      "sha256": "11d24ea79185f00f01a22ef703c14519eaa9d0396d07b00ebf9ea56eddf4731c",
+      "resources": [
+        "references/critique-rubric.md"
+      ]
+    },
+    {
+      "name": "ui-design-system",
+      "description": "Defines or repairs a UI design system and DESIGN.md from actual tokens and components. Use when standardizing color, typography, spacing, breakpoints, or HUD theme roles across screens, or adding token drift checks; not for styling one screen or choosing a new brand.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-design-system/validation.json",
+            "sha256": "8c92a851fbef3a8d348952e2a01836b9769262464ab0196179dabe53a10a6e82",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-design-system/approval.json",
+            "sha256": "cac95e65f2ba16be6242f19a148b9ad08a00d4a014393768f2bd7e3dcb810077",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "planning",
+        "tags": [
+          "design-contract",
+          "design-system",
+          "design-tokens",
+          "theme",
+          "ui-standards"
+        ],
+        "inputs": [
+          {
+            "type": "ui-token-sources",
+            "description": "Existing design records, token definitions, shared components, and rendered examples."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "design-contract",
+            "description": "Source-linked roles, platform and surface overrides, verification policies, and tracked exceptions."
+          }
+        ],
+        "risk": {
+          "level": "low",
+          "factors": [
+            "documentation",
+            "policy-changes"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "ui-design-direction",
+          "ui-implementation-standards",
+          "verification-discipline"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Write DESIGN.md based on the components and tokens we actually ship.",
+          "Keep existing HUD color exceptions but catch new values outside the palette."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/ui-design-system",
+      "skillFile": "skills/ui-design-system/SKILL.md",
+      "sha256": "ceda205a36712998232faef4f5f404d3bb88589ef21a5d940b88de86f3b54dd9",
+      "resources": [
+        "assets/DESIGN.md"
+      ]
+    },
+    {
+      "name": "ui-implementation-standards",
+      "description": "Builds or repairs UI components against a design contract and fixes shared layout or component regressions across affected states. Use when implementing approved website, app, or game UI or fixing a repeated interface defect; not for planning game controls, running verification alone, or design critique.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-implementation-standards/validation.json",
+            "sha256": "c1cd11c191c73d020ae53c288556d943554422ed837e540b82631a57eb67cc84",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-implementation-standards/approval.json",
+            "sha256": "16b5e36d629ae7bb93f42af4584b71830c585cf8320d3d626f7107773f1fbfb8",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "engineering",
+        "tags": [
+          "class-regression",
+          "components",
+          "responsive-ui",
+          "ui-implementation",
+          "ui-states"
+        ],
+        "inputs": [
+          {
+            "type": "ui-change",
+            "description": "Approved UI behavior or a reported defect with a design contract and relevant reproduction conditions."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "ui-patch",
+            "description": "Contract-aligned UI changes with shared-cause regression coverage and appropriate runtime evidence."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "code-execution",
+            "code-modification"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "compatible",
+            "notes": null
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "compatible",
+            "notes": null
+          }
+        ],
+        "relatedSkills": [
+          "browser-ui-verification",
+          "game-ui-verification",
+          "test-driven-development",
+          "ui-design-system",
+          "ui-prototype-exploration"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Fix the overflowing action row everywhere it uses the shared component.",
+          "Build the approved game pause screen using the existing widgets and input behavior."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-18",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+          "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+        }
+      },
+      "path": "skills/ui-implementation-standards",
+      "skillFile": "skills/ui-implementation-standards/SKILL.md",
+      "sha256": "d4cb7cdda5967c3abc855ab039eca83d9d482b36e0ec608c12b9a57f342c33ed",
+      "resources": [
+        "references/state-and-regression.md"
+      ]
+    },
+    {
+      "name": "ui-prototype-exploration",
+      "description": "Compares structurally distinct interactive prototypes for web screens or game UI journeys and preserves the approved design in production. Use when exploring clickable layouts, navigation, or playable menu flows before choosing what to build; not for a direction brief alone, a static HTML overview, or runtime regression testing.",
+      "version": "1.1.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/ui-prototype-exploration/validation.json",
+            "sha256": "0c94e9b45765c96af2ac0ff5a567316ee736169b3db9c161705aef99352857d2",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/ui-prototype-exploration/approval.json",
+            "sha256": "2b1111f57b0798b0aa35bbcfa03c74387915f6b0becb7794ccdf4c453e591e65",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "planning",
+        "tags": [
+          "game-ui",
           "html-prototype",
           "layout",
           "ui-design",
@@ -2762,7 +3465,7 @@
         "inputs": [
           {
             "type": "app-conventions",
-            "description": "Existing application sizing, typography, spacing, theme tokens, and target desktop/mobile viewports."
+            "description": "Existing product UI conventions, theme tokens, and target display and input profiles."
           },
           {
             "type": "ui-goal",
@@ -2772,11 +3475,11 @@
         "outputs": [
           {
             "type": "parity-handoff",
-            "description": "A converged target prototype with superseded scratch files removed and a browser-ui-verification desktop/mobile visual parity handoff."
+            "description": "An approved target with scratch cleanup and a parity handoff to the appropriate browser or game verifier."
           },
           {
             "type": "prototype-switcher",
-            "description": "Three to five structurally distinct interactive HTML prototypes with a side-by-side switcher index and tradeoff notes."
+            "description": "Three to five structurally distinct interactive web or game flow prototypes with comparable entry points and tradeoff notes."
           }
         ],
         "risk": {
@@ -2805,21 +3508,25 @@
         ],
         "relatedSkills": [
           "browser-ui-verification",
+          "game-ui-design",
+          "game-ui-verification",
           "requirements-and-spec-writing",
+          "ui-design-direction",
+          "ui-implementation-standards",
           "verification-before-completion",
           "visual-html-briefing"
         ],
         "conflictingSkills": [],
         "examplePrompts": [
           "Build four structurally distinct interactive HTML prototypes with a switcher index before coding this new screen.",
-          "Hybridize prototype A navigation with prototype B detail drawer, clean up discarded scratch files, and verify visual parity after implementation."
+          "Prototype three different playable paths through the inventory and equip preview before choosing a design."
         ]
       },
       "lifecycle": {
         "status": "active",
         "license": "MIT",
-        "lastReviewedAt": "2026-12-02",
-        "reviewDueAt": "2027-12-02",
+        "lastReviewedAt": "2026-12-18",
+        "reviewDueAt": "2027-12-18",
         "origin": {
           "type": "first-party",
           "repository": "https://github.com/Cody-Sims/agent-skills",
@@ -2829,7 +3536,7 @@
       },
       "path": "skills/ui-prototype-exploration",
       "skillFile": "skills/ui-prototype-exploration/SKILL.md",
-      "sha256": "621c6ced12fa167778811aa6133417df31857ce03b7ab3e014b001885ceb4a8e",
+      "sha256": "d3c4103b7517d0182e7793f21144b945cad3263e6eb50aca78a0df0b4e1ba4b8",
       "resources": [
         "references/prototype-parity-checklist.md"
       ]
@@ -3667,6 +4374,74 @@
           "from": "shadow-architecture",
           "to": "shadow-drift",
           "when": "Architecture decisions and implementation are updated and ready for read-only drift validation."
+        }
+      ],
+      "conflicts": [],
+      "installPolicy": {
+        "versionMatch": "exact",
+        "conflictAction": "reject",
+        "requiredRuntimes": [
+          "claude-code",
+          "github-copilot",
+          "openai-codex"
+        ]
+      }
+    },
+    {
+      "name": "ui-delivery",
+      "version": "1.0.0",
+      "description": "Carries design-forward website and game UI from a canonical design contract through prototypes, implementation, rendered critique, and evidence-based completion.",
+      "skills": [
+        {
+          "name": "ui-design-direction",
+          "version": "1.0.0"
+        },
+        {
+          "name": "ui-design-review",
+          "version": "1.0.0"
+        },
+        {
+          "name": "ui-design-system",
+          "version": "1.0.0"
+        },
+        {
+          "name": "ui-implementation-standards",
+          "version": "1.0.0"
+        },
+        {
+          "name": "ui-prototype-exploration",
+          "version": "1.1.0"
+        },
+        {
+          "name": "verification-before-completion",
+          "version": "1.4.1"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "ui-design-system",
+          "to": "ui-design-direction",
+          "when": "Existing or newly documented design rules and their authoritative sources are identified."
+        },
+        {
+          "from": "ui-design-direction",
+          "to": "ui-prototype-exploration",
+          "when": "The brief and in-scope journey are agreed; for game UI, use game-ui-design to specify the player and input states before comparing variants."
+        },
+        {
+          "from": "ui-prototype-exploration",
+          "to": "ui-implementation-standards",
+          "when": "A prototype for the whole in-scope journey is approved and production implementation is authorized."
+        },
+        {
+          "from": "ui-implementation-standards",
+          "to": "ui-design-review",
+          "when": "The implemented change has fresh inspected evidence from browser-ui-verification for DOM, game-ui-verification for engine surfaces, or both for a hybrid change."
+        },
+        {
+          "from": "ui-design-review",
+          "to": "verification-before-completion",
+          "when": "Required rendered design findings are resolved and the latest scoped evidence is ready for final verification."
         }
       ],
       "conflicts": [],

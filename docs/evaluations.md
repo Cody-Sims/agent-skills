@@ -111,7 +111,7 @@ mutation sensitivity, or actual Git state rather than model-authored receipts.
 Withholding them from requests is not hostile-code confinement: no OS sandbox
 prevents a trusted adapter from accessing other paths.
 
-All 24 per-skill suites include synthetic execution fixtures or trusted setup.
+Each per-skill suite includes a synthetic execution fixture or trusted setup.
 Local controls exercise deliverables, read-only state, new typed APIs,
 false-green tests, provenance, and shared Git staging. The typed API control
 uses native TypeScript stripping and requires Node.js 22.6 or later.
@@ -134,6 +134,82 @@ Hosted improvement automation must still meet its
 Declare `previous-release` only for a paired artifact with a distinct baseline
 skill tree hash. The reviewer must confirm that hash against the selected
 release. A `no-skill` comparison must not include a baseline skill hash.
+
+## Designing Discriminating Comparisons
+
+A paired comparison proves uplift only if it can fail. The first UI comparison
+([provenance](provenance/ui-delivery.md)) tied or regressed for reasons that were
+not skill behavior: a baseline that already passed, oracles that required an
+undocumented representation, and a JSON-escaped reply format whose parse failure
+fabricated a 40-point gain. Plan against those failures.
+
+### Plan before spending
+
+1. Preregister the candidate and previous-release skill trees, suites, models,
+   case counts, request ceiling, and decision rule. Save the runner's dry-run
+   output before the first request.
+2. Split the cases. **Development** cases may be run, read, and used to revise
+   the skill. **Final** cases are authored without any model output for that
+   skill, by someone other than the development author, and run once per model
+   on a frozen skill tree. A skill edit after a final run burns those cases.
+3. Freeze the skill trees before anyone reads final-case answers. After any run,
+   do not edit a prompt, fixture, oracle, threshold, or model list.
+4. Integrate the latest target branch first. A `previous-release` baseline is the
+   tree currently published on that branch, not an older tag.
+
+### Make cases discriminating
+
+- Give every case a realistic trap that a careful, unguided strong model could
+  miss and that the skill's procedure prevents. A baseline that already passes
+  every assertion cannot show uplift; report that tie instead of reshaping it.
+- Calibrate difficulty on development cases only. Never keep or drop a case
+  because of how a model answered it, and never score cases that were selected
+  from the same baseline run.
+- State the output contract in the prompt: each path, field name, enum value,
+  and representation an assertion inspects. No assertion may depend on a
+  convention that only the skill documents.
+- Grade decisions, scope, evidence honesty, coverage, and repairs in files, not
+  length or style.
+
+### Make oracles trustworthy
+
+- Normalize equivalent representations: case, whitespace, quoting, `var(--x)`
+  versus `--x`, ordering, and synonyms the prompt allows. Avoid exact-set
+  equality and undocumented allowlists unless the prompt demands exactness.
+- Ship controls with each case: at least two distinct valid answers that pass,
+  one mutation per assertion that fails exactly that assertion, and a naive
+  answer that fails. Record their hashes.
+- Have someone other than the author try to write valid answers the oracle
+  rejects, invalid answers it accepts, and prompt readings the author did not
+  intend, and scan oracle code for forbidden capabilities. Fix findings before
+  the freeze, never after a run.
+- Prefer objective oracles. Use human review for subjective quality only, and ask
+  about reasoning and actionability rather than re-checking oracle keys.
+
+### Keep the instrument honest
+
+- Do not put code or JSON-escaped file bodies in a reply format that can fail for
+  reasons unrelated to the skill. Use delimited blocks or real file edits. A
+  malformed reply scores zero for that arm, makes the run diagnostic only, and
+  cannot publish uplift. Permit one complete re-run solely for that reason and
+  report both runs.
+- Send identical prompts to both arms; only the skill tree differs. Verify one
+  funded request per arm per case, stop on a transport, receipt, or grader
+  failure, and never retry an uncertain billed attempt.
+- Run every preregistered model and report every run, including ties,
+  regressions, and failed attempts. Choose the gate model before the first
+  request; never select it from results.
+
+### Report the evidence at its real strength
+
+- Give assertions improved and regressed per case, not only rates.
+- State the sample. One reply per arm per case is weak evidence about variance.
+- State what was not measured, such as browser rendering, device behavior, real
+  file edits, native skill selection, or realized token savings.
+- Prose-only skills often tie on strong models. Wins accepted in this
+  repository also came from pinned deterministic helpers and resource bounds at
+  equal correctness ([history](provenance/skill-proof-history.md)). A tie is a
+  finding, not a reason to change the test or promote the skill.
 
 ## Adapter Protocol
 

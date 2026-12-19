@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "skill": "browser-ui-verification",
+  "replicas": 3,
+  "replayReplicas": 2,
+  "original": {
+    "name": "browser-ui-verification-final-round-2",
+    "rawSuiteSha256": "be116706cb6b601c4f1782c42b591446a5c90f013a4a92db5d7e0bf6f844b696",
+    "outputsSha256": "8c5a281f835481c9cdb09089005fb9b21684e22933c3064edbb8748f93490e31"
+  },
+  "replicated": {
+    "name": "browser-ui-verification-final-round-2-x3",
+    "rawSuiteSha256": "f89f54bc5f7d0afa90194425b1f533a42e7fe77721145d6c891f16ce955ecb4e",
+    "outputsSha256": "b11e3ae608679da6228c64f38f9fa4794e83adf5da196e50be53f58bdf4f65c5"
+  },
+  "manifestSha256": "ec4b5abb5e2a27138f679a94aea496709b99190709d8ba3ec8285ff68c1c8b44",
+  "manifestEntry": {
+    "name": "browser-ui-verification-final-round-2-x3",
+    "caseCount": 12,
+    "assertionCount": 36,
+    "humanReviewCount": 0,
+    "rawSuiteSha256": "f89f54bc5f7d0afa90194425b1f533a42e7fe77721145d6c891f16ce955ecb4e",
+    "oracleTreeSha256": "6de661e161b95e7e0c1ef5f4c3fce5c5383e25abd6138ea2c0689e11084bac65",
+    "controlCount": 35,
+    "controlReplays": 70
+  },
+  "oracleValidationSha256": "6664b41c09cf04a3e96fe8e6606abddd374cb6a1b639ccc02b4a774f71edcb73",
+  "treeHashes": {
+    "fixtures": "86c4d4d43c60dc6c19f428fcd8f54b1e4bd796dcadbdb901794f24d2b6b38ccf",
+    "oracles": "6de661e161b95e7e0c1ef5f4c3fce5c5383e25abd6138ea2c0689e11084bac65",
+    "controls": "9922160fb8bcac3a998c1dd9503d412712cca13dc89019ac3b8d4e555e30e84c"
+  }
+}

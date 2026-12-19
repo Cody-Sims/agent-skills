@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-design-system-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-token-contract",
+      "split": "training",
+      "prompt": "Write DESIGN.md from our actual typography and color tokens and record which stylesheet owns each role.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction", "documentation-maintenance"]
+    },
+    {
+      "id": "training-negative-single-component",
+      "split": "training",
+      "prompt": "Build the approved card using our existing spacing and typography. Do not change the design system.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-system"]
+    },
+    {
+      "id": "validation-positive-game-theme-source",
+      "split": "validation",
+      "prompt": "HUD and settings use three different palettes. Find what actually drives them and document which Unity assets own the colors and control states.",
+      "expected": ["ui-design-system"],
+      "excluded": ["game-ui-design", "ui-design-review"]
+    },
+    {
+      "id": "validation-positive-token-ratchet",
+      "split": "validation",
+      "prompt": "We cannot clean up all the hardcoded spacing today. Record what's already there and make it possible to catch new violations without a wholesale rewrite.",
+      "expected": ["ui-design-system"],
+      "excluded": ["refactoring-and-dead-code-removal"]
+    },
+    {
+      "id": "validation-negative-art-direction",
+      "split": "validation",
+      "prompt": "Propose a new visual identity for the public launch. No token inventory or cross-screen standardization yet.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-design-system"]
+    }
+  ]
+}

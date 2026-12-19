@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "evidenceType": "structural-validation",
   "skill": "ui-prototype-exploration",
-  "skillSha256": "942ec2cb25d38016e7d2e51fa88c9a97323feebcbd433c3c75e6aee34a2db6c6",
-  "evaluatedAt": "2026-12-02",
+  "skillSha256": "96522ccbed46ea0c80395f9fb847362bdbe62c3a437484f78334378e2c7b0a93",
+  "evaluatedAt": "2026-12-19",
   "profile": "experimental-entry",
   "checks": [
     {

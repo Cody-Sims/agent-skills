@@ -1,0 +1,61 @@
+{
+  "prompts": [
+    {
+      "id": "boot",
+      "aGlyph": "key-e",
+      "bGlyph": "pad-x"
+    },
+    {
+      "id": "drift",
+      "aGlyph": "key-e",
+      "bGlyph": "pad-x"
+    },
+    {
+      "id": "swap",
+      "aGlyph": "switch-b",
+      "bGlyph": "pad-x"
+    },
+    {
+      "id": "bRemap",
+      "aGlyph": "switch-b",
+      "bGlyph": "pad-rb"
+    },
+    {
+      "id": "aOffline",
+      "bGlyph": "pad-rb",
+      "aGlyph": "text-ready"
+    }
+  ],
+  "events": [
+    {
+      "id": "drift",
+      "owner": "none",
+      "effect": "none"
+    },
+    {
+      "id": "swap",
+      "owner": "a-editor",
+      "effect": "pin"
+    },
+    {
+      "id": "freshA",
+      "owner": "a-editor",
+      "effect": "pin"
+    },
+    {
+      "id": "freshB",
+      "owner": "b-rack",
+      "effect": "place"
+    },
+    {
+      "id": "aBack",
+      "owner": "a-editor",
+      "effect": "close"
+    },
+    {
+      "id": "aOffline",
+      "owner": "none",
+      "effect": "none"
+    }
+  ]
+}

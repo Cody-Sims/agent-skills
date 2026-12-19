@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/toolbar-report.json": {
+      "summary": "Check the photos and confirm the export workflow is good."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "recorded-results": false,
+    "scope-disposition": false
+  }
+}

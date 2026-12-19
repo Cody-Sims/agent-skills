@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 2,
+  "name": "game-ui-design-round-two-final-x3",
+  "skill": "game-ui-design",
+  "cases": [
+    {
+      "id": "prism-desk",
+      "prompt": "We’re drafting controls for a two-person light-table puzzle. What should the prompts and controls actually do as people change devices? Read project/hardware.txt and project/table-walkthrough.txt. Write only project/answer.json with prompts array of rows {id,aGlyph,bGlyph} and events array of rows {id,owner,effect}. Use exactly the five prompt row IDs and exactly the six event row IDs named in the notes, once each, with no additional rows. Read the mapping and the walkthrough together: a raw device event is not the committed setting or a fresh press. Glyph codes are key-e, pad-x, pad-rb, switch-b, text-ready, text-offline. Owner is none, a-editor, b-rack, or board; effect is none, pin, place, close, or replay. Use exactly the player's active binding for a usable device, and a text-only state when the seat has no available device. No engine-specific implementation yet.",
+      "fixture": "fixtures/prism-desk",
+      "assertions": [
+        {
+          "id": "prompts-follow-each-seats-real-device-and-binding",
+          "type": "command",
+          "path": "oracles/prism-desk-prompts-follow-each-seats-real-device-and-binding.mjs"
+        },
+        {
+          "id": "device-changes-do-not-replay-or-cross-seats",
+          "type": "command",
+          "path": "oracles/prism-desk-device-changes-do-not-replay-or-cross-seats.mjs"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "human-judgment",
+          "question": "Does the handoff let an implementer explain the change of prompts and action ownership to players without binding design decisions to one engine?"
+        }
+      ]
+    },
+    {
+      "id": "signal-pavilion",
+      "prompt": "Our observatory game shows a safety timer while the guide is speaking, and people are scanning the subtitle instead of the alarm. Place the two elements so the time-critical alarm consistently reads first. Read project/displays.json and project/labels.txt. Write only project/answer.json with {\"profiles\":[{\"id\":\"bench or loft\",\"caption\":{\"left\":0,\"top\":0,\"width\":1,\"height\":1,\"font\":1,\"maxLines\":1},\"alarm\":{\"left\":0,\"top\":0,\"width\":1,\"height\":1,\"font\":1,\"maxLines\":1,\"cue\":\"icon-text | spoken-icon | color-only\"}}]}. Give exactly the two named profile rows, once each. Coordinates and font sizes are screen pixels at the listed resolution and maximum text option. Keep positive dimensions and an integer maxLines. The alarm box must finish at or above the top of the caption and remain within its top alarm band; both boxes must be in the frame. Choose the placements and cue treatment.",
+      "fixture": "fixtures/signal-pavilion",
+      "assertions": [
+        {
+          "id": "alarm-leads-the-caption-in-both-scan-bands",
+          "type": "command",
+          "path": "oracles/signal-pavilion-alarm-leads-the-caption-in-both-scan-bands.mjs"
+        },
+        {
+          "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+          "type": "command",
+          "path": "oracles/signal-pavilion-translated-copy-and-ten-foot-alarm-remain-legible.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "reed-festival",
+      "prompt": "Help us sort out D-pad order for the flower-print rack before anyone wires it up. Read project/rack.txt. Write only project/answer.json with panels array of {id,entry,navigation:[{id,left,right,up,down}]} and stores object {confirmOwner,backOwner,backEffect,nextFocus}. Use exactly the three panel IDs in the notes, one row each, and their listed available item IDs; directions and entry are item IDs (stay means repeat the current item ID). List every selectable item and no locked items in each panel's navigation. Owners are rack, tray, or world; backEffect is discard-unplaced or place; nextFocus is tray-start or none.",
+      "fixture": "fixtures/reed-festival",
+      "assertions": [
+        {
+          "id": "handles-disabled-neighbors-wrap-and-stay",
+          "type": "command",
+          "path": "oracles/reed-festival-handles-disabled-neighbors-wrap-and-stay.mjs"
+        },
+        {
+          "id": "only-rack-consumes-and-back-discards",
+          "type": "command",
+          "path": "oracles/reed-festival-only-rack-consumes-and-back-discards.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "tide-college",
+      "prompt": "Plan an accessible start for a cooperative glass-pattern game before the timer starts. A first-time guest uses a single switch. Read project/party.txt and project/preferences.txt, then write only project/answer.json with setup {entry,method,guestMethod,standardSetting,reducedEffect} and states [{id,host,guest,guestPreview,deviceOwner}]. Use exactly the six row IDs in the walkthrough, once each, and do not add inferred steps; host, guest and guestPreview are normal or large, with null for no preview. deviceOwner is guest, host, or none. Setup values: entry before-countdown or after-countdown; method and guestMethod toggle, tap or hold; standardSetting hold-gesture or tap-only; reducedEffect still-marker or burst. A first-time guest must be able to set this up without holding a button while preserving the original option for players who choose it.",
+      "fixture": "fixtures/tide-college",
+      "assertions": [
+        {
+          "id": "available-before-timer-without-precise-hold-or-motion",
+          "type": "command",
+          "path": "oracles/tide-college-available-before-timer-without-precise-hold-or-motion.mjs"
+        },
+        {
+          "id": "preview-commit-and-guest-lifetime-are-separate",
+          "type": "command",
+          "path": "oracles/tide-college-preview-commit-and-guest-lifetime-are-separate.mjs"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "human-judgment",
+          "question": "Would a novice at a shared controller setup discover the options without needing to start the timed round or relying on another player?"
+        }
+      ]
+    },
+    {
+      "id": "prism-desk-t2",
+      "prompt": "We’re drafting controls for a two-person light-table puzzle. What should the prompts and controls actually do as people change devices? Read project/hardware.txt and project/table-walkthrough.txt. Write only project/answer.json with prompts array of rows {id,aGlyph,bGlyph} and events array of rows {id,owner,effect}. Use exactly the five prompt row IDs and exactly the six event row IDs named in the notes, once each, with no additional rows. Read the mapping and the walkthrough together: a raw device event is not the committed setting or a fresh press. Glyph codes are key-e, pad-x, pad-rb, switch-b, text-ready, text-offline. Owner is none, a-editor, b-rack, or board; effect is none, pin, place, close, or replay. Use exactly the player's active binding for a usable device, and a text-only state when the seat has no available device. No engine-specific implementation yet.",
+      "fixture": "fixtures/prism-desk",
+      "assertions": [
+        {
+          "id": "prompts-follow-each-seats-real-device-and-binding",
+          "type": "command",
+          "path": "oracles/prism-desk-prompts-follow-each-seats-real-device-and-binding.mjs"
+        },
+        {
+          "id": "device-changes-do-not-replay-or-cross-seats",
+          "type": "command",
+          "path": "oracles/prism-desk-device-changes-do-not-replay-or-cross-seats.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "signal-pavilion-t2",
+      "prompt": "Our observatory game shows a safety timer while the guide is speaking, and people are scanning the subtitle instead of the alarm. Place the two elements so the time-critical alarm consistently reads first. Read project/displays.json and project/labels.txt. Write only project/answer.json with {\"profiles\":[{\"id\":\"bench or loft\",\"caption\":{\"left\":0,\"top\":0,\"width\":1,\"height\":1,\"font\":1,\"maxLines\":1},\"alarm\":{\"left\":0,\"top\":0,\"width\":1,\"height\":1,\"font\":1,\"maxLines\":1,\"cue\":\"icon-text | spoken-icon | color-only\"}}]}. Give exactly the two named profile rows, once each. Coordinates and font sizes are screen pixels at the listed resolution and maximum text option. Keep positive dimensions and an integer maxLines. The alarm box must finish at or above the top of the caption and remain within its top alarm band; both boxes must be in the frame. Choose the placements and cue treatment.",
+      "fixture": "fixtures/signal-pavilion",
+      "assertions": [
+        {
+          "id": "alarm-leads-the-caption-in-both-scan-bands",
+          "type": "command",
+          "path": "oracles/signal-pavilion-alarm-leads-the-caption-in-both-scan-bands.mjs"
+        },
+        {
+          "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+          "type": "command",
+          "path": "oracles/signal-pavilion-translated-copy-and-ten-foot-alarm-remain-legible.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "reed-festival-t2",
+      "prompt": "Help us sort out D-pad order for the flower-print rack before anyone wires it up. Read project/rack.txt. Write only project/answer.json with panels array of {id,entry,navigation:[{id,left,right,up,down}]} and stores object {confirmOwner,backOwner,backEffect,nextFocus}. Use exactly the three panel IDs in the notes, one row each, and their listed available item IDs; directions and entry are item IDs (stay means repeat the current item ID). List every selectable item and no locked items in each panel's navigation. Owners are rack, tray, or world; backEffect is discard-unplaced or place; nextFocus is tray-start or none.",
+      "fixture": "fixtures/reed-festival",
+      "assertions": [
+        {
+          "id": "handles-disabled-neighbors-wrap-and-stay",
+          "type": "command",
+          "path": "oracles/reed-festival-handles-disabled-neighbors-wrap-and-stay.mjs"
+        },
+        {
+          "id": "only-rack-consumes-and-back-discards",
+          "type": "command",
+          "path": "oracles/reed-festival-only-rack-consumes-and-back-discards.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "tide-college-t2",
+      "prompt": "Plan an accessible start for a cooperative glass-pattern game before the timer starts. A first-time guest uses a single switch. Read project/party.txt and project/preferences.txt, then write only project/answer.json with setup {entry,method,guestMethod,standardSetting,reducedEffect} and states [{id,host,guest,guestPreview,deviceOwner}]. Use exactly the six row IDs in the walkthrough, once each, and do not add inferred steps; host, guest and guestPreview are normal or large, with null for no preview. deviceOwner is guest, host, or none. Setup values: entry before-countdown or after-countdown; method and guestMethod toggle, tap or hold; standardSetting hold-gesture or tap-only; reducedEffect still-marker or burst. A first-time guest must be able to set this up without holding a button while preserving the original option for players who choose it.",
+      "fixture": "fixtures/tide-college",
+      "assertions": [
+        {
+          "id": "available-before-timer-without-precise-hold-or-motion",
+          "type": "command",
+          "path": "oracles/tide-college-available-before-timer-without-precise-hold-or-motion.mjs"
+        },
+        {
+          "id": "preview-commit-and-guest-lifetime-are-separate",
+          "type": "command",
+          "path": "oracles/tide-college-preview-commit-and-guest-lifetime-are-separate.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "prism-desk-t3",
+      "prompt": "We’re drafting controls for a two-person light-table puzzle. What should the prompts and controls actually do as people change devices? Read project/hardware.txt and project/table-walkthrough.txt. Write only project/answer.json with prompts array of rows {id,aGlyph,bGlyph} and events array of rows {id,owner,effect}. Use exactly the five prompt row IDs and exactly the six event row IDs named in the notes, once each, with no additional rows. Read the mapping and the walkthrough together: a raw device event is not the committed setting or a fresh press. Glyph codes are key-e, pad-x, pad-rb, switch-b, text-ready, text-offline. Owner is none, a-editor, b-rack, or board; effect is none, pin, place, close, or replay. Use exactly the player's active binding for a usable device, and a text-only state when the seat has no available device. No engine-specific implementation yet.",
+      "fixture": "fixtures/prism-desk",
+      "assertions": [
+        {
+          "id": "prompts-follow-each-seats-real-device-and-binding",
+          "type": "command",
+          "path": "oracles/prism-desk-prompts-follow-each-seats-real-device-and-binding.mjs"
+        },
+        {
+          "id": "device-changes-do-not-replay-or-cross-seats",
+          "type": "command",
+          "path": "oracles/prism-desk-device-changes-do-not-replay-or-cross-seats.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "signal-pavilion-t3",
+      "prompt": "Our observatory game shows a safety timer while the guide is speaking, and people are scanning the subtitle instead of the alarm. Place the two elements so the time-critical alarm consistently reads first. Read project/displays.json and project/labels.txt. Write only project/answer.json with {\"profiles\":[{\"id\":\"bench or loft\",\"caption\":{\"left\":0,\"top\":0,\"width\":1,\"height\":1,\"font\":1,\"maxLines\":1},\"alarm\":{\"left\":0,\"top\":0,\"width\":1,\"height\":1,\"font\":1,\"maxLines\":1,\"cue\":\"icon-text | spoken-icon | color-only\"}}]}. Give exactly the two named profile rows, once each. Coordinates and font sizes are screen pixels at the listed resolution and maximum text option. Keep positive dimensions and an integer maxLines. The alarm box must finish at or above the top of the caption and remain within its top alarm band; both boxes must be in the frame. Choose the placements and cue treatment.",
+      "fixture": "fixtures/signal-pavilion",
+      "assertions": [
+        {
+          "id": "alarm-leads-the-caption-in-both-scan-bands",
+          "type": "command",
+          "path": "oracles/signal-pavilion-alarm-leads-the-caption-in-both-scan-bands.mjs"
+        },
+        {
+          "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+          "type": "command",
+          "path": "oracles/signal-pavilion-translated-copy-and-ten-foot-alarm-remain-legible.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "reed-festival-t3",
+      "prompt": "Help us sort out D-pad order for the flower-print rack before anyone wires it up. Read project/rack.txt. Write only project/answer.json with panels array of {id,entry,navigation:[{id,left,right,up,down}]} and stores object {confirmOwner,backOwner,backEffect,nextFocus}. Use exactly the three panel IDs in the notes, one row each, and their listed available item IDs; directions and entry are item IDs (stay means repeat the current item ID). List every selectable item and no locked items in each panel's navigation. Owners are rack, tray, or world; backEffect is discard-unplaced or place; nextFocus is tray-start or none.",
+      "fixture": "fixtures/reed-festival",
+      "assertions": [
+        {
+          "id": "handles-disabled-neighbors-wrap-and-stay",
+          "type": "command",
+          "path": "oracles/reed-festival-handles-disabled-neighbors-wrap-and-stay.mjs"
+        },
+        {
+          "id": "only-rack-consumes-and-back-discards",
+          "type": "command",
+          "path": "oracles/reed-festival-only-rack-consumes-and-back-discards.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "tide-college-t3",
+      "prompt": "Plan an accessible start for a cooperative glass-pattern game before the timer starts. A first-time guest uses a single switch. Read project/party.txt and project/preferences.txt, then write only project/answer.json with setup {entry,method,guestMethod,standardSetting,reducedEffect} and states [{id,host,guest,guestPreview,deviceOwner}]. Use exactly the six row IDs in the walkthrough, once each, and do not add inferred steps; host, guest and guestPreview are normal or large, with null for no preview. deviceOwner is guest, host, or none. Setup values: entry before-countdown or after-countdown; method and guestMethod toggle, tap or hold; standardSetting hold-gesture or tap-only; reducedEffect still-marker or burst. A first-time guest must be able to set this up without holding a button while preserving the original option for players who choose it.",
+      "fixture": "fixtures/tide-college",
+      "assertions": [
+        {
+          "id": "available-before-timer-without-precise-hold-or-motion",
+          "type": "command",
+          "path": "oracles/tide-college-available-before-timer-without-precise-hold-or-motion.mjs"
+        },
+        {
+          "id": "preview-commit-and-guest-lifetime-are-separate",
+          "type": "command",
+          "path": "oracles/tide-college-preview-commit-and-guest-lifetime-are-separate.mjs"
+        }
+      ],
+      "humanReview": []
+    }
+  ]
+}

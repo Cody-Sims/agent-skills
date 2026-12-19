@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 3,
+  "suite": "ui-design-system-r2-final-x3",
+  "skill": "ui-design-system",
+  "suiteSha256": "107f7938dafe57d552f3a9963685d7e969bd7da7517937ce8ab9df770b12037a",
+  "skillSha256": "f0ae6665fa661d5016eb8251a4b4c33a0c0d3c9bdc8be483ce7207638eeae05d",
+  "generatedAt": "2026-12-19T08:29:56.497Z",
+  "adapter": {
+    "id": "github-copilot-cli-delimited-artifacts-v2",
+    "model": "gpt-6.1-sol"
+  },
+  "cases": [
+    {
+      "id": "flint",
+      "promptSha256": "a6c31eac4ac37f06536f61553fbeedbf0d4a2b0903c03d98130d08bf9db949f5",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "one-editable-authority",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "scope-and-alias-resolution",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "targeted-repair",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 16665.332041,
+        "tokens": {
+          "input": 4246,
+          "output": 404,
+          "total": 4650
+        },
+        "outputSha256": "2084a767d6297892e3c79abec644a2a680d1496f70293503cae7674a4f343099"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "one-editable-authority",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "scope-and-alias-resolution",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "targeted-repair",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 15674.264541999997,
+        "tokens": {
+          "input": 5499,
+          "output": 437,
+          "total": 5936
+        },
+        "outputSha256": "3a0391ea4353c062927666925d5f02671075fd329f1cfd71d57cfe77576d5a06"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "basalt",
+      "promptSha256": "3ee7660dfbf8aad82fdad8b81d6c708a602edfb9cfa83c4d5ee2aa85cf7d8b7f",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "truthful-value-representation",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "shared-versus-local-contract",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "responsive-proof-points",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 17363.563625000003,
+        "tokens": {
+          "input": 4285,
+          "output": 421,
+          "total": 4706
+        },
+        "outputSha256": "76968c794d37253ccbe331cf9dad66ca44686529f6db9bdb5d371ebd76ca3e58"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "truthful-value-representation",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "shared-versus-local-contract",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "responsive-proof-points",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 13481.443791999991,
+        "tokens": {
+          "input": 5531,
+          "output": 353,
+          "total": 5884
+        },
+        "outputSha256": "fb48f7e160ccc682e617d0ebd064aab53d26c81c8b12047d6ab98f31bb30cccf"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "slate",
+      "promptSha256": "5f90976714a5550afec282e13bf0187d3afad67dea235a51209ee2a9b7138272",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "stable-identity-not-counts",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "honest-enforcement-status",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "positive-and-negative-proof",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 13524.680833999999,
+        "tokens": {
+          "input": 4458,
+          "output": 330,
+          "total": 4788
+        },
+        "outputSha256": "91bfa2d8e94f101af065e956daffc37dc9ee6f51cb12d57a6d2faf323cd89536"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "stable-identity-not-counts",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "honest-enforcement-status",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "positive-and-negative-proof",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 11474.415458999996,
+        "tokens": {
+          "input": 5705,
+          "output": 298,
+          "total": 6003
+        },
+        "outputSha256": "6beac54e5da42f17ccbcef40b88a3f29532b43277031142688174cbf9bae99a9"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "quartz",
+      "promptSha256": "3205d2cc5fcc89a31b447606a23290077a4cee55b041b2612cd7b7ba23ca21f0",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "authoring-source",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "effective-profile-precedence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "retained-warning-evidence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 12409.017083999992,
+        "tokens": {
+          "input": 4555,
+          "output": 354,
+          "total": 4909
+        },
+        "outputSha256": "0f6fc5ac5cbed11a6da0c227105127a90695365dbc8afbaee57f8b51f46ed256"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "authoring-source",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "effective-profile-precedence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "retained-warning-evidence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 11452.407999999981,
+        "tokens": {
+          "input": 5806,
+          "output": 328,
+          "total": 6134
+        },
+        "outputSha256": "ff01043de390a1e69314f490ca632fea3c8f9bfd2467f28736046873c101f8d4"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "flint-t2",
+      "promptSha256": "a6c31eac4ac37f06536f61553fbeedbf0d4a2b0903c03d98130d08bf9db949f5",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "one-editable-authority",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "scope-and-alias-resolution",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "targeted-repair",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 15249.395625000005,
+        "tokens": {
+          "input": 4248,
+          "output": 441,
+          "total": 4689
+        },
+        "outputSha256": "60eb1ac444f0a2cccc676fb96afaa152b82eeb35578850240dc4c8db5ee30870"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "one-editable-authority",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "scope-and-alias-resolution",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "targeted-repair",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 12326.168417000008,
+        "tokens": {
+          "input": 5495,
+          "output": 356,
+          "total": 5851
+        },
+        "outputSha256": "32f8c7e8b4854b58039969b4a3140f9d9bb0c7193a0d08f6c408b4f9036ebb34"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "basalt-t2",
+      "promptSha256": "3ee7660dfbf8aad82fdad8b81d6c708a602edfb9cfa83c4d5ee2aa85cf7d8b7f",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "truthful-value-representation",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "shared-versus-local-contract",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "responsive-proof-points",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 16531.007625,
+        "tokens": {
+          "input": 4281,
+          "output": 439,
+          "total": 4720
+        },
+        "outputSha256": "07051ffab6c0f02ad9ccc7efa55f069bad3dbd6b0b7102e6bd2a9b5c45e94305"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "truthful-value-representation",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "shared-versus-local-contract",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "responsive-proof-points",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 16121.796083000023,
+        "tokens": {
+          "input": 5534,
+          "output": 342,
+          "total": 5876
+        },
+        "outputSha256": "b60a8e18de0ca6b3aabbf2603c305323c8d9edd32acb880951eaac90bcdd14db"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "slate-t2",
+      "promptSha256": "5f90976714a5550afec282e13bf0187d3afad67dea235a51209ee2a9b7138272",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "stable-identity-not-counts",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "honest-enforcement-status",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "positive-and-negative-proof",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 12054.102000000014,
+        "tokens": {
+          "input": 4455,
+          "output": 270,
+          "total": 4725
+        },
+        "outputSha256": "ac19d5c95212c1a2c73a8f9c16c9e38f8804289fe4046903560adb33d9e594a5"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "stable-identity-not-counts",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "honest-enforcement-status",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "positive-and-negative-proof",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 13419.246332999988,
+        "tokens": {
+          "input": 5705,
+          "output": 313,
+          "total": 6018
+        },
+        "outputSha256": "6e53a8f2384146127ebf32f9ac0daf376c355cd462efaa1ed85fba2bba0c33b5"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "quartz-t2",
+      "promptSha256": "3205d2cc5fcc89a31b447606a23290077a4cee55b041b2612cd7b7ba23ca21f0",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "authoring-source",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "effective-profile-precedence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "retained-warning-evidence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 15168.416083999997,
+        "tokens": {
+          "input": 4556,
+          "output": 354,
+          "total": 4910
+        },
+        "outputSha256": "2b0593341c78d432ee1b2742098d6f18c4b881c5c6907ba762addef9e65ebe3d"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "authoring-source",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "effective-profile-precedence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "retained-warning-evidence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 12892.942958000029,
+        "tokens": {
+          "input": 5809,
+          "output": 278,
+          "total": 6087
+        },
+        "outputSha256": "19a442f290c2ea0f4af11998e5e73193577ce454d782d4656a40823713ca14da"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "flint-t3",
+      "promptSha256": "a6c31eac4ac37f06536f61553fbeedbf0d4a2b0903c03d98130d08bf9db949f5",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "one-editable-authority",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "scope-and-alias-resolution",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "targeted-repair",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 14733.330792000052,
+        "tokens": {
+          "input": 4246,
+          "output": 419,
+          "total": 4665
+        },
+        "outputSha256": "cb64a3f0d70f5c33936edba9283c9f89d9269c37687f76babbb07f9a60fe5b18"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "one-editable-authority",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "scope-and-alias-resolution",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "targeted-repair",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 15728.676625000022,
+        "tokens": {
+          "input": 5497,
+          "output": 396,
+          "total": 5893
+        },
+        "outputSha256": "47c075b4e889370cc257204499363cd76acf1599289f36f3d6f53b05e242ad34"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "basalt-t3",
+      "promptSha256": "3ee7660dfbf8aad82fdad8b81d6c708a602edfb9cfa83c4d5ee2aa85cf7d8b7f",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "truthful-value-representation",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "shared-versus-local-contract",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "responsive-proof-points",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 13408.284749999992,
+        "tokens": {
+          "input": 4283,
+          "output": 372,
+          "total": 4655
+        },
+        "outputSha256": "3906e6e3b3110b84d88bea723afbe594fb2105f82dd32466b625f8c664346814"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "truthful-value-representation",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "shared-versus-local-contract",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "responsive-proof-points",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 11829.081333999988,
+        "tokens": {
+          "input": 5533,
+          "output": 361,
+          "total": 5894
+        },
+        "outputSha256": "8120b3a82be6120ef9c9b0dc657dbdef0b6f022f0b178bef7e6d8a6c416e66eb"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "slate-t3",
+      "promptSha256": "5f90976714a5550afec282e13bf0187d3afad67dea235a51209ee2a9b7138272",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "stable-identity-not-counts",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "honest-enforcement-status",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "positive-and-negative-proof",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 16385.35029099998,
+        "tokens": {
+          "input": 4457,
+          "output": 335,
+          "total": 4792
+        },
+        "outputSha256": "0006e893920662bbf006759032dabb20bebfd29471e6ddadb986eff9697d4b1a"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "stable-identity-not-counts",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "honest-enforcement-status",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "positive-and-negative-proof",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 14365.423666999966,
+        "tokens": {
+          "input": 5704,
+          "output": 306,
+          "total": 6010
+        },
+        "outputSha256": "b605701248cfe083d15b74bcc220ba58516b8f0d11b616b6c79681a861b4d16c"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "quartz-t3",
+      "promptSha256": "3205d2cc5fcc89a31b447606a23290077a4cee55b041b2612cd7b7ba23ca21f0",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "authoring-source",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "effective-profile-precedence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "retained-warning-evidence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 14396.679541999998,
+        "tokens": {
+          "input": 4556,
+          "output": 342,
+          "total": 4898
+        },
+        "outputSha256": "6ddce1d76a9c7fac1ade7c13160c28a6a0651f1b0d00551c596fc0a27d4f67ac"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "authoring-source",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "effective-profile-precedence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "retained-warning-evidence",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "durationMs": 13861.798375000013,
+        "tokens": {
+          "input": 5804,
+          "output": 289,
+          "total": 6093
+        },
+        "outputSha256": "c8e3a408ef89df0e777949f2dc3dec1443473a576245ce5cc735e984ba18271e"
+      },
+      "humanReview": []
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "passed": 36,
+      "assertions": 36,
+      "passRate": 1,
+      "durationMs": 177889.16029300002,
+      "tokens": {
+        "input": 52626,
+        "output": 4481,
+        "total": 57107
+      }
+    },
+    "candidate": {
+      "passed": 36,
+      "assertions": 36,
+      "passRate": 1,
+      "durationMs": 162627.665585,
+      "tokens": {
+        "input": 67622,
+        "output": 4057,
+        "total": 71679
+      }
+    },
+    "passRateDelta": 0
+  }
+}

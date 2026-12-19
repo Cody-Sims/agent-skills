@@ -1,0 +1,17 @@
+{
+  "job": "Document the currently wired web theme, not a new palette. These relative paths describe an exported synthetic project.",
+  "files": {
+    "theme/source.json": "Only file the packaging job accepts as input for the shared web theme.",
+    "public/theme.css": "Build output consumed by current web screens. A hand edit is replaced the next time it is built.",
+    "docs/theme-guide.md": "Explanatory contract for maintainers. It once re-listed two hex values, but those are not shipped definitions.",
+    "archive/showroom.scss": "Frozen one-off preview, accidentally matching one current hex."
+  },
+  "definitionLookup": {
+    "global": { "--muted-label": "var(--ink-700)", "--ink-700": "#415060", "--accessible-ink": "#252b32", "--badge-width": "12px" },
+    "gallery": { "--muted-label": "var(--local-neutral)", "--local-neutral": "var(--muted-label)" },
+    "overlay": { "--muted-label": "var(--badge-width)" },
+    "footer": { "--muted-label": "var(--draft-grey)" }
+  },
+  "consumers": "The shell (unscoped), gallery, overlay, and footer all draw text using --muted-label. Scoped definitions override the global definition of that name; aliases resolve against the same effective scope. Distinguish invalid binding from anything a CSS fallback happens to paint.",
+  "repairAssignment": "Only the overlay was authorised for a repair proposal now. Remove its invalid scoped rule to inherit the global colour, or use its approved local alternative --accessible-ink. Do not repair all themes as a side effect; leave one editable shared theme and document the other two defects."
+}

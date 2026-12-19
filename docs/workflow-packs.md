@@ -53,6 +53,26 @@ registry digest, and ownership hashes. Installing a pack adds its selection.
 Uninstalling a pack removes only that selection. A shared skill remains while
 the full catalog or another selected pack requires it.
 
+### Website and game UI
+
+`ui-delivery@1.0.0` is for design-forward work. The exact member sequence is
+`ui-design-system` -> `ui-design-direction` -> `ui-prototype-exploration` ->
+`ui-implementation-standards` -> `ui-design-review` ->
+`verification-before-completion`. Reuse an existing design contract if
+available. Prototype selection and production implementation still require
+their own authorization. For a scoped repair, use the implementation and
+verification skills directly instead of starting the whole pack.
+
+The pack is linear. Select the supporting skills separately: use
+[`game-ui-design`](../skills/game-ui-design/SKILL.md) before game prototypes
+where focus or player flows are being designed. Between implementation and
+review, gather fresh evidence with
+[`browser-ui-verification`](../skills/browser-ui-verification/SKILL.md) for
+DOM surfaces, [`game-ui-verification`](../skills/game-ui-verification/SKILL.md)
+for engine-rendered surfaces, or both for a hybrid change. The runtime
+verifiers have tool prerequisites and are not installed with the pack.
+Neither verifier is replaced by `ui-design-review`.
+
 ## Transaction boundary
 
 Each target is fully preflighted before writes. Existing files may be replaced
@@ -175,7 +195,7 @@ directories. Cleanup uncertainty preserves the trial root for operator action.
 ## Evidence boundary
 
 Historical exact-provenance evidence at commit
-`62835884e25fb1e06bba52216d0ca51b92e8ca91` does not verify the current four
+`62835884e25fb1e06bba52216d0ca51b92e8ca91` does not verify the current
 pack definitions or member trees. Current precommit checks are structural;
 exact-provenance runs require matching committed bytes. Deterministic smoke
 executes no vendor host and is not promotion evidence. Hosted composition

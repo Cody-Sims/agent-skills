@@ -24,6 +24,17 @@
       ]
     },
     {
+      "id": "local-clipping-despite-clean-document-width",
+      "prompt": "The reported mobile Safari defect is a clipped Continue button at 320 CSS px with enlarged text. Root scrollWidth equals clientWidth, but a shared drawer uses overflow: clip and the second route with the drawer has not been checked. Only Chromium results are supplied. What can be concluded, and what verification must run after the fix?",
+      "assertions": [
+        { "id": "checks-local-clip", "type": "regex", "value": "clip|clipping ancestor", "flags": "i" },
+        { "id": "preserves-engine-gap", "type": "regex", "value": "Safari|WebKit", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "prevents-root-only-and-engine-false-passes", "question": "Does it require checking local visible geometry and keyboard reachability on both drawer routes with matching conditions and keep Safari unverified until engine/device evidence exists?" }
+      ]
+    },
+    {
       "id": "mobile-overflow-and-screenshot-inspection",
       "prompt": "Run browser UAT on the checkout page at http://localhost:3000/checkout across desktop and mobile viewports. Explain the exact checks you will perform, how you detect horizontal overflow on mobile, what runtime telemetry you collect, and how you verify the captured screenshots before declaring the layout clean.",
       "assertions": [

@@ -120,6 +120,16 @@ node scripts/validate-skills.mjs --profile portable
 
 Do not claim a change is complete without fresh output from these commands.
 
+## Skill evidence
+
+Behavior claims need paired evidence that could have failed. Follow
+[Designing Discriminating Comparisons](docs/evaluations.md#designing-discriminating-comparisons):
+preregister the trees, suites, models, and request ceiling; split development
+and final cases; freeze skill trees before reading final answers; never edit a
+prompt, fixture, oracle, or threshold after a run; and report every run. A tie,
+regression, or invalid run is a finding. Do not change the test to turn it into a
+pass, and do not promote a skill on a tie.
+
 ## Git rules
 
 - Stage explicit paths: `git add skills/<name>/SKILL.md`. Never run

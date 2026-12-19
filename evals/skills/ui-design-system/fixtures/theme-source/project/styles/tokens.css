@@ -1,0 +1,10 @@
+:root {
+  --surface: #f7fafb;
+  --text: #132637;
+  --space-section: 1.5rem;
+}
+
+[data-theme="night"] {
+  --surface: #132637;
+  --text: #f7fafb;
+}

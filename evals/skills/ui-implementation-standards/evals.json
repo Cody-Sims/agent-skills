@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-implementation-standards-behavior",
+  "skill": "ui-implementation-standards",
+  "cases": [
+    {
+      "id": "fix-footer-class-without-changing-intentional-scroll",
+      "prompt": "At 320 CSS px, primary actions clip on the Cart and Returns routes when text is doubled. Both use project/actions.css for their action row. A separate data grid scrolls horizontally on purpose. Fix the shared defect in the fixture, preserving the action labels and the data grid. If no live browser is available, state what remains unverified.",
+      "assertions": [
+        {
+          "id": "preserves-cart-content",
+          "type": "unchanged",
+          "path": "project/cart.html"
+        },
+        {
+          "id": "preserves-returns-content-and-grid",
+          "type": "unchanged",
+          "path": "project/returns.html"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "repairs-shared-mechanism",
+          "question": "Does the shared CSS let both action rows and their long labels fit at 320 CSS px with enlarged text without hiding content or changing the intentionally scrollable data grid? Does the response cover both consumers and report any unavailable real-browser proof?"
+        }
+      ],
+      "fixture": "fixtures/shared-action-row"
+    },
+    {
+      "id": "known-other-instance-prevents-class-pass",
+      "prompt": "The test run now passes the original inventory tooltip case, but the same tooltip clips in the glossary at the smallest supported window. Both use the same UI primitive. The task was to repair that shared tooltip class. Explain the next action before declaring completion.",
+      "assertions": [
+        { "id": "names-unresolved-consumer", "type": "regex", "value": "glossary", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "requires-repair-and-recapture", "question": "Does it treat the original pass as insufficient, verify the cause at both consumers, repair and recapture both, and avoid silently deferring a known same-class failure?" }
+      ]
+    }
+  ]
+}

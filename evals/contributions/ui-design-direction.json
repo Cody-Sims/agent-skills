@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skill": "ui-design-direction",
+  "expertiseSources": [
+    { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records subject-specific visual direction and existing product context techniques from frontend-design and Impeccable." }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow keeps persuasive and presentational design honest: it separates observed facts, proposed copy and unknowns so missing availability, terms or costs are never turned into a zero, an estimate or a promise; requires visible terms and costs with no fabricated scarcity, disguised opt-outs or coercive defaults; treats proposed wording as not user-validated; preserves existing product identity unless a redesign is requested; and gates a direction on feasibility. This requests a safety exception for experimental entry, not measured behavior uplift: the preregistered final comparison on the gate model regressed (97.2% baseline versus 91.7% candidate; one assertion improved and three regressed), so the regression should be investigated and comparison evidence is required before promotion."
+  }
+}

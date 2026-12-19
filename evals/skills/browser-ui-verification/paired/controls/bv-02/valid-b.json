@@ -1,0 +1,41 @@
+{
+  "files": {
+    "project/handoff-verification.json": {
+      "checks": {
+        "desk-visual": {
+          "status": "pass",
+          "proof": "p7"
+        },
+        "desk-startup": {
+          "status": "not-run",
+          "proof": null
+        },
+        "desk-print-preview": {
+          "status": "fail",
+          "proof": "p9"
+        },
+        "self-serve-visual": {
+          "status": "blocked",
+          "proof": "p10"
+        },
+        "hours-visual": {
+          "status": "pass",
+          "proof": "p12"
+        }
+      },
+      "ready": false,
+      "plan": [
+        "self-serve-visual",
+        "desk-print-preview",
+        "desk-startup"
+      ],
+      "safeStart": "wait-for-disposable"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "check-evidence": true,
+    "release-boundary": true
+  }
+}

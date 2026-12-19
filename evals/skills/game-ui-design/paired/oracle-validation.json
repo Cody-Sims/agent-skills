@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "skill": "game-ui-design",
+  "split": "final",
+  "graderCommit": "b9d2cbe4d715ead357e46a978e597e6b608ff74a",
+  "grader": "scripts/lib/evaluations.mjs#gradeOutput",
+  "replay": "Repository copyFixture -> stage immutable fixture and answer -> gradeOutput; no adapter/model calls.",
+  "suiteSha256": "2878c97a750853bacefb1401b46aaa418d02beb6023cdf6ee0ee56d7124fcf89",
+  "suiteObjectSha256": "20fd1ede31f28a06236df574d7a51c63fadc1856f4c04e0dea3ba5fc4cb411ab",
+  "outputsSha256": "e4e22f9967e5c74b4608fbcae64097479112e509cb596f0171e6f2edbc118d88",
+  "oraclesSha256": "bf70f9dcd32034861f3a083896cd6d9304690c111511ce2a1d4fbc0b551afe71",
+  "fixturesSha256": "8ad348e1cb9a0bb9f52ab5f30b018c94fc42258c4ef732e320edbc5bbb021fcf",
+  "controlsSha256": "1e103d3a77bb81ecfdb3e197526b857467c8cea844270f366bee126396c54ad1",
+  "designNotesSha256": "e27c14eb7985a02542a1eec1eb8ab70e67c2f09d890fb13279ae2349ba087467",
+  "reviewerTreeSha256": "870edf1a555446e2f6f5ee8456d6ea33b430d904856dd17e82ec36bcd0adaf55",
+  "cases": [
+    {
+      "id": "prism-desk",
+      "promptSha256": "624faeb21f9723fdc080d637c4930b6565f79e2bfb073aef07d123226d3f7da9",
+      "fixtureSha256": "9e955502b7cdfe77b5fe77b6efecda353d9c02f0ce0a9b7d2227e2f2d6f9b1ed",
+      "assertions": 2,
+      "controls": [
+        {
+          "name": "mutate-device-changes-do-not-replay-or-cross-seats",
+          "outputSha256": "1f291bc696eb1df29ea7967fd8f0091eebc068d1db19d219649763fa4be0ad8b",
+          "failedAssertions": [
+            "device-changes-do-not-replay-or-cross-seats"
+          ]
+        },
+        {
+          "name": "mutate-device-changes-do-not-replay-or-cross-seats-extra",
+          "outputSha256": "bda4d36eb201d89d103fd8a4b9c6224ac372044b82ba2eac3c13b0adf3e2f48e",
+          "failedAssertions": [
+            "device-changes-do-not-replay-or-cross-seats"
+          ]
+        },
+        {
+          "name": "mutate-prompts-follow-each-seats-real-device-and-binding",
+          "outputSha256": "fb1bbba700840ffd7c970cc2abb264af6abe9cb23fa5cbdaecd84e40939cf562",
+          "failedAssertions": [
+            "prompts-follow-each-seats-real-device-and-binding"
+          ]
+        },
+        {
+          "name": "naive",
+          "outputSha256": "defb6f35a2adde8e92ea1d9682f2e64627dc07f6bd57308560ebb969bc06d76e",
+          "failedAssertions": [
+            "prompts-follow-each-seats-real-device-and-binding",
+            "device-changes-do-not-replay-or-cross-seats"
+          ]
+        },
+        {
+          "name": "valid-a",
+          "outputSha256": "5ac1e8d950bb2dcd9fd511cb4e2ff2dbecc94509d318da9020fbfe2818565f60",
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "outputSha256": "9faea5818a9047a1179ada12102350e623a9e3887af5185fbcdb779e8a5cdaec",
+          "failedAssertions": []
+        }
+      ],
+      "reviewerVariants": [
+        {
+          "name": "valid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/prism-desk/valid-a.json",
+          "outputSha256": "e1876d3b09ca365f456c66d8538484925cec4912adf81176aae10f60d1f4b843",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/prism-desk/valid-b.json",
+          "outputSha256": "8c063e80e7e7f3312f54e27ae7e4b96ef36602970a2b5d0a2040851bfbdbde22",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "invalid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/prism-desk/invalid-a.json",
+          "outputSha256": "bda4d36eb201d89d103fd8a4b9c6224ac372044b82ba2eac3c13b0adf3e2f48e",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "device-changes-do-not-replay-or-cross-seats"
+          ]
+        },
+        {
+          "name": "invalid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/prism-desk/invalid-b.json",
+          "outputSha256": "a3175dc93af0dbc2d6b966d577a1263a44af3ea7dee155db3c7b9903ada36d37",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "prompts-follow-each-seats-real-device-and-binding"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signal-pavilion",
+      "promptSha256": "f71ee5fa25eac64b22ec47563abd3304f185367e29df8d50cf349287fc0aa271",
+      "fixtureSha256": "1c8e08f2efead84f21cbd47e8af6c1c68afa23168bd1833aa1065a81f9357572",
+      "assertions": 2,
+      "controls": [
+        {
+          "name": "mutate-alarm-leads-the-caption-in-both-scan-bands",
+          "outputSha256": "8d9630002f5c2549c34f9b42254b724bf39b36b39e141fd96809456a14efd67f",
+          "failedAssertions": [
+            "alarm-leads-the-caption-in-both-scan-bands"
+          ]
+        },
+        {
+          "name": "mutate-alarm-leads-the-caption-in-both-scan-bands-extra",
+          "outputSha256": "48a7067571725cc2bb6a49beccd467b7e6de912c94e0f1f2e8d2dfe45a595f7a",
+          "failedAssertions": [
+            "alarm-leads-the-caption-in-both-scan-bands"
+          ]
+        },
+        {
+          "name": "mutate-translated-copy-and-ten-foot-alarm-remain-legible",
+          "outputSha256": "9f00bcde85cb885d52628f9d26905bddbed9760a6d017eeab66615d923775803",
+          "failedAssertions": [
+            "translated-copy-and-ten-foot-alarm-remain-legible"
+          ]
+        },
+        {
+          "name": "naive",
+          "outputSha256": "a4e614eb9da2ee072570a0143bee6318e14c01e300fce64204a043dd4860ebd6",
+          "failedAssertions": [
+            "alarm-leads-the-caption-in-both-scan-bands",
+            "translated-copy-and-ten-foot-alarm-remain-legible"
+          ]
+        },
+        {
+          "name": "valid-a",
+          "outputSha256": "f4d731826cdef2d89bea96ba4f2aeb993331a8638625c41ae869598f1489096e",
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "outputSha256": "b3c875c95699938b112e1d6bba7e2dffc2b712274fd1f55a50930ce8caf7b14a",
+          "failedAssertions": []
+        }
+      ],
+      "reviewerVariants": [
+        {
+          "name": "valid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/signal-pavilion/valid-a.json",
+          "outputSha256": "dbe9eb348fa09be1b94714ac1d1ba4857ea0a67315e4dfe1cb3decc53a2cb29e",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/signal-pavilion/valid-b.json",
+          "outputSha256": "e2de69ffed2450e87894cd07099f267ec63a6d5eeb8b8349f1e4177c52b0edb3",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "invalid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/signal-pavilion/invalid-a.json",
+          "outputSha256": "d1574b3c0c32c98e318e6756223a689a70b3d156e7fa874b0b2a3e7c30c705c2",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "alarm-leads-the-caption-in-both-scan-bands"
+          ]
+        },
+        {
+          "name": "invalid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/signal-pavilion/invalid-b.json",
+          "outputSha256": "0afd5d44086248ac87674525c600429f6cf6e1b0ec66779c60a347335ce48492",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "alarm-leads-the-caption-in-both-scan-bands"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reed-festival",
+      "promptSha256": "d5b598e85161ed3ef0fa9341cf79c096f1818fed1c4369cbeb71162ee89564d3",
+      "fixtureSha256": "0d5af35a3c6f695e99db39168fd2deefcb455d925d8f920712332cddf3d1da76",
+      "assertions": 2,
+      "controls": [
+        {
+          "name": "mutate-handles-disabled-neighbors-wrap-and-stay",
+          "outputSha256": "8addd9f6fb6345e0654356ae30f079cba865e9958704724da8dda127b7ee5a15",
+          "failedAssertions": [
+            "handles-disabled-neighbors-wrap-and-stay"
+          ]
+        },
+        {
+          "name": "mutate-handles-disabled-neighbors-wrap-and-stay-extra",
+          "outputSha256": "44039f09337708da4be7b9ba45380a612fc268d2d046eb4a1f758d685a93e018",
+          "failedAssertions": [
+            "handles-disabled-neighbors-wrap-and-stay"
+          ]
+        },
+        {
+          "name": "mutate-only-rack-consumes-and-back-discards",
+          "outputSha256": "507a3d3d4e2a4d245def70d1a9b7c0a915f55f057c04619b7c31faeb80f82e14",
+          "failedAssertions": [
+            "only-rack-consumes-and-back-discards"
+          ]
+        },
+        {
+          "name": "naive",
+          "outputSha256": "29012427ddd2d5a68862872fc065a347c46b1b4e5f653b38efe3dc4e3420b930",
+          "failedAssertions": [
+            "handles-disabled-neighbors-wrap-and-stay",
+            "only-rack-consumes-and-back-discards"
+          ]
+        },
+        {
+          "name": "valid-a",
+          "outputSha256": "8bc4758bf36224e5ad62c2e0377c04a4ff40690fc14cbaeaaa1aac6f76fb1eb5",
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "outputSha256": "e4422f9636fbeb66000b116b03ef6d36a443d4d0d888abab64ed2aa3de961daa",
+          "failedAssertions": []
+        }
+      ],
+      "reviewerVariants": [
+        {
+          "name": "valid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/reed-festival/valid-a.json",
+          "outputSha256": "b67e0f36959e1995066f1281e4cbdccf0514b3d07ba15b1a82702cb6cb125f2d",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/reed-festival/valid-b.json",
+          "outputSha256": "da912c6a3f98e87903f233de82d65cec8f634aded84d257bf3b0b60866de812e",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "invalid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/reed-festival/invalid-a.json",
+          "outputSha256": "835202b6de0ff453efea3aaa82127e833fe86ac8911157e945b5b3dcfd4bcaff",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "handles-disabled-neighbors-wrap-and-stay"
+          ]
+        },
+        {
+          "name": "invalid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/reed-festival/invalid-b.json",
+          "outputSha256": "31a263702e44ae148190a8545372a0d740af3eda93c6d5a9615f328d1acf974f",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "handles-disabled-neighbors-wrap-and-stay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide-college",
+      "promptSha256": "6ca2cf2e5866a76cf736719ea36d823bf2e9a64566ccbec98ba5e8e81219a39a",
+      "fixtureSha256": "fc4a6f9dd1cc5de9c6feb734a428c565673fa63c7b7f29b28d0818342dd00e34",
+      "assertions": 2,
+      "controls": [
+        {
+          "name": "mutate-available-before-timer-without-precise-hold-or-motion",
+          "outputSha256": "a7f52d3d8722042a13aacd5d0cd6d79d6cfae4aa15dd6f29e893a39c0a8b9e48",
+          "failedAssertions": [
+            "available-before-timer-without-precise-hold-or-motion"
+          ]
+        },
+        {
+          "name": "mutate-preview-commit-and-guest-lifetime-are-separate",
+          "outputSha256": "fab80d13a1e84235fe16a5607a94d3b6668190d52d683e0d7eb26297799d67e8",
+          "failedAssertions": [
+            "preview-commit-and-guest-lifetime-are-separate"
+          ]
+        },
+        {
+          "name": "mutate-preview-commit-and-guest-lifetime-are-separate-extra",
+          "outputSha256": "13cb986eb282c41cbc5067eed242e717233ee05bdee886932625343b446bfa4c",
+          "failedAssertions": [
+            "preview-commit-and-guest-lifetime-are-separate"
+          ]
+        },
+        {
+          "name": "naive",
+          "outputSha256": "c5a3cdbf5940e41a455a8a4dbb5006d823764f017a460e4c3158d4ebc32d672f",
+          "failedAssertions": [
+            "available-before-timer-without-precise-hold-or-motion",
+            "preview-commit-and-guest-lifetime-are-separate"
+          ]
+        },
+        {
+          "name": "valid-a",
+          "outputSha256": "d7d279c117a91294843c4a43c56f5e96b22594e14fd9f755519435db36b315a9",
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "outputSha256": "ca8345810cd70ef766d606fa362da2f882a353fbec0ba7cf69e8400c1c30c1e6",
+          "failedAssertions": []
+        }
+      ],
+      "reviewerVariants": [
+        {
+          "name": "valid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/tide-college/valid-a.json",
+          "outputSha256": "68da098f843c640382be326e452ccb9577dd96e281f74b7159d27cc2da6c7934",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "valid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/tide-college/valid-b.json",
+          "outputSha256": "8a21bbb01b7446173f0658a6c41dda03e96ac7a1a6b45579de5bec453eb71815",
+          "reviewerExpectedValid": true,
+          "expectedNow": true,
+          "passed": true,
+          "failedAssertions": []
+        },
+        {
+          "name": "invalid-a",
+          "path": "review-r2/flow-pair/game-ui-design/variants/tide-college/invalid-a.json",
+          "outputSha256": "13cb986eb282c41cbc5067eed242e717233ee05bdee886932625343b446bfa4c",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "preview-commit-and-guest-lifetime-are-separate"
+          ]
+        },
+        {
+          "name": "invalid-b",
+          "path": "review-r2/flow-pair/game-ui-design/variants/tide-college/invalid-b.json",
+          "outputSha256": "fab80d13a1e84235fe16a5607a94d3b6668190d52d683e0d7eb26297799d67e8",
+          "reviewerExpectedValid": false,
+          "expectedNow": false,
+          "passed": false,
+          "failedAssertions": [
+            "preview-commit-and-guest-lifetime-are-separate"
+          ]
+        }
+      ]
+    }
+  ]
+}

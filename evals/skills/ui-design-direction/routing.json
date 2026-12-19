@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-design-direction-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-preserve-identity",
+      "split": "training",
+      "prompt": "The booking homepage looks like a generic template. Set a visual direction specific to our ceramics studio without changing the existing brand.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-design-system", "ui-design-review"]
+    },
+    {
+      "id": "training-negative-working-variants",
+      "split": "training",
+      "prompt": "Make interactive alternatives that compare sidebar and step-by-step navigation. We already agreed on the visual direction.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-design-direction"]
+    },
+    {
+      "id": "validation-positive-game-art-direction",
+      "split": "validation",
+      "prompt": "Give our night-train game's pause screen a visual identity that fits the world, and explain what the typography and composition should communicate.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["game-ui-design", "ui-implementation-standards"]
+    },
+    {
+      "id": "validation-positive-journey-hierarchy",
+      "split": "validation",
+      "prompt": "Before anyone codes, decide what visitors need to notice first through the class list, detail, and review screens, and describe how the pages should feel.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-prototype-exploration"]
+    },
+    {
+      "id": "validation-negative-controller-graph",
+      "split": "validation",
+      "prompt": "Specify D-pad focus neighbors and what gets focus when the inventory compare modal closes. Keep the look unchanged.",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-design-direction"]
+    }
+  ]
+}

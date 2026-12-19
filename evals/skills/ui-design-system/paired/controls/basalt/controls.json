@@ -1,0 +1,16 @@
+{
+  "valid": [
+    { "uses": { "nav-gap": { "kind": "property", "unit": "css-px", "ref": "var(--rail-gap)" }, "reader-edge": { "kind": "expression", "unit": "css-px", "ref": "max(var(--rail-gap), env(safe-area-inset-left))" }, "hud-step": { "kind": "native-value", "unit": "ref-units", "ref": "layout-gap-ref" }, "focus-ring": { "kind": "property", "unit": "color", "ref": "--focus-ink" } }, "relation": { "gaps": "analogous", "handheld": "retain-native", "webOverride": "reader-only" }, "probes": { "edgeAtZeroPx": 8, "edgeAt18Px": 18, "measure": "boundary-points" } },
+    { "uses": { "nav-gap": { "kind": "property", "unit": "css-px", "ref": "--rail-gap" }, "reader-edge": { "kind": "expression", "unit": "css-px", "ref": "'calc((max(env(safe-area-inset-left), var(\t--rail-gap\r\n))))'" }, "hud-step": { "kind": "native-value", "unit": "ref-units", "ref": "layout-gap-ref" }, "focus-ring": { "kind": "property", "unit": "color", "ref": " var( --focus-ink ) " } }, "relation": { "gaps": "analogous", "handheld": "retain-native", "webOverride": "reader-only" }, "probes": { "edgeAtZeroPx": 8, "edgeAt18Px": 18, "measure": "safe-inset-sweep" } }
+  ],
+  "mutants": [
+    { "assertion": "truthful-value-representation", "path": ["uses", "reader-edge", "ref"], "value": "max (var(--rail-gap), env(safe-area-inset-left))" },
+    { "assertion": "shared-versus-local-contract", "path": ["relation", "webOverride"], "value": "all-platforms" },
+    { "assertion": "responsive-proof-points", "path": ["probes", "edgeAt18Px"], "value": 8 }
+  ],
+  "regressions": [
+    { "id": "other-density-is-not-the-probe", "assertion": "responsive-proof-points", "path": ["probes", "edgeAtZeroPx"], "value": 12 },
+    { "id": "nbsp-changes-css-identifier", "assertion": "truthful-value-representation", "path": ["uses", "reader-edge", "ref"], "value": "max(var(\u00a0--rail-gap), env(safe-area-inset-left))" }
+  ],
+  "naive": { "plan": "Reuse shared values where possible and check native spacing visually." }
+}

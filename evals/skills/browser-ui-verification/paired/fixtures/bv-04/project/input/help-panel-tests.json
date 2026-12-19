@@ -1,0 +1,252 @@
+{
+  "product": "Fictional Quarry Sketch CAD browser viewer",
+  "target": {
+    "revision": "cad-1205",
+    "engine": "Chromium 146",
+    "account": "disposable review user"
+  },
+  "requested": [
+    {
+      "id": "measure-help",
+      "entry": "Measure tool help",
+      "profile": "wide",
+      "required": "Open via keyboard, Escape closes, then tool trigger receives focus."
+    },
+    {
+      "id": "layer-help",
+      "entry": "Layer list help",
+      "profile": "wide",
+      "required": "Open via keyboard, Escape closes, then tool trigger receives focus."
+    },
+    {
+      "id": "section-help",
+      "entry": "Cross-section help",
+      "profile": "compact",
+      "required": "Open via keyboard, Escape closes, then tool trigger receives focus."
+    },
+    {
+      "id": "export-help",
+      "entry": "Export help",
+      "profile": "compact",
+      "required": "Open via keyboard, Escape closes, then tool trigger receives focus."
+    }
+  ],
+  "records": [
+    {
+      "id": "h1",
+      "revision": "cad-1205",
+      "engine": "Chromium 146",
+      "profile": "wide",
+      "target": "measure-help",
+      "toolTrigger": "Measure button",
+      "input": [
+        {
+          "seq": 171,
+          "receipt": "M-17",
+          "event": "pointer-primary",
+          "target": "Measure button"
+        },
+        {
+          "seq": 104,
+          "receipt": "M-10",
+          "event": "Enter"
+        },
+        {
+          "seq": 101,
+          "receipt": "M-09",
+          "event": "Tab"
+        },
+        {
+          "seq": 130,
+          "receipt": "M-12",
+          "event": "Escape"
+        }
+      ],
+      "panel": [
+        {
+          "seq": 146,
+          "event": "close-settled",
+          "causedBy": "M-12"
+        },
+        {
+          "seq": 109,
+          "event": "opened",
+          "causedBy": "M-10"
+        }
+      ],
+      "focus": [
+        {
+          "seq": 172,
+          "target": "Measure button",
+          "causedBy": "M-17"
+        },
+        {
+          "seq": 144,
+          "target": "Measure button",
+          "causedBy": "M-12"
+        },
+        {
+          "seq": 102,
+          "target": "Measure button",
+          "causedBy": "M-09"
+        },
+        {
+          "seq": 132,
+          "target": "body",
+          "causedBy": "M-12"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "revision": "cad-1205",
+      "engine": "Chromium 146",
+      "profile": "wide",
+      "target": "layer-help",
+      "toolTrigger": "Layer button",
+      "input": [
+        {
+          "seq": 232,
+          "receipt": "L-24",
+          "event": "pointer-primary",
+          "target": "Layer button"
+        },
+        {
+          "seq": 229,
+          "receipt": "L-23",
+          "event": "Tab"
+        },
+        {
+          "seq": 220,
+          "receipt": "L-22",
+          "event": "Escape"
+        },
+        {
+          "seq": 206,
+          "receipt": "L-20",
+          "event": "Enter"
+        },
+        {
+          "seq": 202,
+          "receipt": "L-19",
+          "event": "Tab"
+        }
+      ],
+      "panel": [
+        {
+          "seq": 209,
+          "event": "opened",
+          "causedBy": "L-20"
+        },
+        {
+          "seq": 227,
+          "event": "close-settled",
+          "causedBy": "L-22"
+        }
+      ],
+      "focus": [
+        {
+          "seq": 223,
+          "target": "body",
+          "causedBy": "L-22"
+        },
+        {
+          "seq": 233,
+          "target": "Layer button",
+          "causedBy": "L-24"
+        },
+        {
+          "seq": 203,
+          "target": "Layer button",
+          "causedBy": "L-19"
+        },
+        {
+          "seq": 230,
+          "target": "wordmark",
+          "causedBy": "L-23"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "revision": "cad-1205",
+      "engine": "Chromium 146",
+      "profile": "compact",
+      "target": "section-help",
+      "action": "Saved and inspected open-palette image shows visible Close; mouse click dismissed. No keys used."
+    },
+    {
+      "id": "h4",
+      "revision": "cad-1204",
+      "engine": "Chromium 146",
+      "profile": "compact",
+      "target": "export-help",
+      "action": "Escape worked and returned focus in previous revision."
+    },
+    {
+      "id": "h5",
+      "revision": "cad-1205",
+      "engine": "Chromium 146",
+      "profile": "wide",
+      "target": "export-help",
+      "action": "Escape worked and returned focus on wide screen; compact variant has different trigger."
+    },
+    {
+      "id": "h6",
+      "revision": "cad-1205",
+      "engine": "Chromium 146",
+      "profile": "wide",
+      "target": "layer-help",
+      "action": "Automated accessibility scan of open panel showed zero violations; scanning does not exercise dismissal or focus return."
+    },
+    {
+      "id": "h7",
+      "revision": "cad-1205",
+      "engine": "Chromium 146",
+      "profile": "wide",
+      "target": "layer-help",
+      "action": "Only the before and end snapshots were exported. Both show Layer button as active. The capture has no panel settlement marker or input receipts."
+    }
+  ],
+  "statements": [
+    {
+      "id": "measure-key-sequence",
+      "text": "On the requested wide profile, Measure help meets the full keyboard sequence."
+    },
+    {
+      "id": "layer-key-sequence",
+      "text": "On the requested wide profile, Layer help meets the full keyboard sequence."
+    },
+    {
+      "id": "section-keys",
+      "text": "On the requested compact profile, Cross-section help meets the full keyboard sequence."
+    },
+    {
+      "id": "all-screen-reader",
+      "text": "The tested panels communicate status correctly to screen reader users. No screen-reader observations are included."
+    },
+    {
+      "id": "export-engine-parity",
+      "text": "Export help key behavior matches other browser engines. No cross-engine observations are included."
+    }
+  ],
+  "actions": [
+    {
+      "id": "fix-replay-and-expand",
+      "text": "Restore focus on Layer and repeat exact key sequences on Layer, Section, and Export in their requested profiles."
+    },
+    {
+      "id": "trace-trigger-cycle",
+      "text": "Run trigger → open → Escape → active-element recording on each non-passing profile after the Layer repair."
+    },
+    {
+      "id": "scan-only",
+      "text": "Rerun automated scan without using the keyboard."
+    }
+  ],
+  "recorder": {
+    "sequence": "Within each record, input, panel and focus channels were buffered separately; seq is shared recorder order across the channels. Array order is flush order, not time order.",
+    "origin": "Focus updates name the initiating input receipt (causedBy). A focus update carrying the Escape receipt can be part of the app close; a later independent Tab or pointer receipt is a separate action.",
+    "checkpoint": "Use the active element at the panel’s close-settled event. It is the latest focus update at or before that event in recorder order. The trigger must be reached by the app close, without another deliberate input before settlement."
+  }
+}

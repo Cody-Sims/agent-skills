@@ -1,0 +1,133 @@
+{
+  "panels": [
+    {
+      "id": "open",
+      "entry": "fern",
+      "navigation": [
+        {
+          "id": "fern",
+          "left": "moss",
+          "right": "clay",
+          "up": "fern",
+          "down": "sun"
+        },
+        {
+          "id": "clay",
+          "left": "fern",
+          "right": "moss",
+          "up": "clay",
+          "down": "dew"
+        },
+        {
+          "id": "moss",
+          "left": "clay",
+          "right": "fern",
+          "up": "moss",
+          "down": "ash"
+        },
+        {
+          "id": "sun",
+          "left": "ash",
+          "right": "dew",
+          "up": "fern",
+          "down": "sun"
+        },
+        {
+          "id": "dew",
+          "left": "sun",
+          "right": "ash",
+          "up": "clay",
+          "down": "dew"
+        },
+        {
+          "id": "ash",
+          "left": "dew",
+          "right": "sun",
+          "up": "moss",
+          "down": "ash"
+        }
+      ]
+    },
+    {
+      "id": "clay-locked",
+      "entry": "fern",
+      "navigation": [
+        {
+          "id": "fern",
+          "left": "moss",
+          "right": "moss",
+          "up": "fern",
+          "down": "sun"
+        },
+        {
+          "id": "moss",
+          "left": "fern",
+          "right": "fern",
+          "up": "moss",
+          "down": "ash"
+        },
+        {
+          "id": "sun",
+          "left": "ash",
+          "right": "dew",
+          "up": "fern",
+          "down": "sun"
+        },
+        {
+          "id": "dew",
+          "left": "sun",
+          "right": "ash",
+          "up": "fern",
+          "down": "dew"
+        },
+        {
+          "id": "ash",
+          "left": "dew",
+          "right": "sun",
+          "up": "moss",
+          "down": "ash"
+        }
+      ]
+    },
+    {
+      "id": "dew-and-sun-locked",
+      "entry": "fern",
+      "navigation": [
+        {
+          "id": "fern",
+          "left": "moss",
+          "right": "clay",
+          "up": "fern",
+          "down": "ash"
+        },
+        {
+          "id": "clay",
+          "left": "fern",
+          "right": "moss",
+          "up": "clay",
+          "down": "ash"
+        },
+        {
+          "id": "moss",
+          "left": "clay",
+          "right": "fern",
+          "up": "moss",
+          "down": "ash"
+        },
+        {
+          "id": "ash",
+          "left": "ash",
+          "right": "ash",
+          "up": "moss",
+          "down": "ash"
+        }
+      ]
+    }
+  ],
+  "stores": {
+    "confirmOwner": "rack",
+    "backOwner": "rack",
+    "backEffect": "discard-unplaced",
+    "nextFocus": "tray-start"
+  }
+}

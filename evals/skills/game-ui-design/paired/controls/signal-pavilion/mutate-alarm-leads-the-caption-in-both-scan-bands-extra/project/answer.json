@@ -1,0 +1,64 @@
+{
+  "profiles": [
+    {
+      "id": "bench",
+      "caption": {
+        "left": 60,
+        "top": 162,
+        "width": 560,
+        "height": 86,
+        "font": 26,
+        "maxLines": 2
+      },
+      "alarm": {
+        "left": 64,
+        "top": 27,
+        "width": 370,
+        "height": 38,
+        "font": 26,
+        "maxLines": 1,
+        "cue": "icon-text"
+      }
+    },
+    {
+      "id": "loft",
+      "caption": {
+        "left": 116,
+        "top": 372,
+        "width": 1040,
+        "height": 135,
+        "font": 48,
+        "maxLines": 2
+      },
+      "alarm": {
+        "left": 110,
+        "top": 75,
+        "width": 640,
+        "height": 73,
+        "font": 48,
+        "maxLines": 1,
+        "cue": "spoken-icon"
+      }
+    },
+    {
+      "id": "full-panel",
+      "caption": {
+        "left": 60,
+        "top": 162,
+        "width": 560,
+        "height": 86,
+        "font": 26,
+        "maxLines": 2
+      },
+      "alarm": {
+        "left": 64,
+        "top": 27,
+        "width": 370,
+        "height": 38,
+        "font": 26,
+        "maxLines": 1,
+        "cue": "icon-text"
+      }
+    }
+  ]
+}

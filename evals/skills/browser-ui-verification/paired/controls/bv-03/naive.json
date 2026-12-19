@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/comparison-report.json": {
+      "summary": "The comparison looks good overall; recheck screenshots if any uncertainty remains."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "matched-comparisons": false,
+    "closure-scope": false
+  }
+}

@@ -4,6 +4,17 @@
   "skill": "ui-prototype-exploration",
   "cases": [
     {
+      "id": "prototype-complete-game-journey",
+      "prompt": "Plan an interactive comparison for a handheld game: Inventory selection, Compare details, Equip preview, confirm, and return to Inventory, including cancel and a missing item. The studio wants several different structures, not production edits. How do you prototype the entire flow, select a target, and check parity later?",
+      "assertions": [
+        { "id": "uses-game-runtime-handoff", "type": "contains", "value": "game-ui-verification" },
+        { "id": "includes-preview-and-recovery", "type": "regex", "value": "(preview|confirm)[\\s\\S]{0,180}(cancel|return|missing)", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "journey-not-first-screen", "question": "Does each option cover the in-scope journey and hard states, vary structure rather than colors, separate mock input from real play evidence, and wait for approval before production edits?" }
+      ]
+    },
+    {
       "id": "diverge-structural-not-cosmetic",
       "prompt": "We are designing a new team activity dashboard screen before coding. Propose how to explore UI options first. Someone suggested generating three HTML files that use the exact same layout with three different color palettes and fonts—is that sufficient?",
       "assertions": [

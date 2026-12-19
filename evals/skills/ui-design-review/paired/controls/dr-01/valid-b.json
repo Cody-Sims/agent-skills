@@ -1,0 +1,38 @@
+{
+  "files": {
+    "project/dropoff-review.json": {
+      "findings": {
+        "service-recognition": {
+          "severity": "friction",
+          "evidence": "r1"
+        },
+        "fee-decision": {
+          "severity": "blocker",
+          "evidence": "r2"
+        },
+        "expiry-signal": {
+          "severity": "positive",
+          "evidence": "r3"
+        },
+        "background-style": {
+          "severity": "preference",
+          "evidence": "r4"
+        }
+      },
+      "firstRepair": "compact-criteria-block",
+      "interaction": {
+        "site-interaction": "unknown",
+        "expiry-visible": "supported",
+        "rules-before-choice": "contradicted"
+      },
+      "verifyNext": "mobile-task-recording",
+      "note": "Identify the service above the fold after making the fees and materials actionable, not by reskinning first."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "critique-priorities": true,
+    "statement-evidence": true
+  }
+}

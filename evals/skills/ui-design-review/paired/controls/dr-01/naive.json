@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/dropoff-review.json": {
+      "summary": "Improve clarity, contrast, and the flow; an updated background would make the page more polished."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "critique-priorities": false,
+    "statement-evidence": false
+  }
+}

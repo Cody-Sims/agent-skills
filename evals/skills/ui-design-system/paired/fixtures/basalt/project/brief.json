@@ -1,0 +1,12 @@
+{
+  "surfaces": "Web reading panels and a handheld build with intentionally separate scaling. The numerical preview with a notch-free window is not a policy definition.",
+  "consumers": {
+    "nav-gap": "Web nav uses var(--rail-gap); it inherits the active narrow reading density.",
+    "reader-edge": "Reader-only rule uses max(var(--rail-gap), env(safe-area-inset-left)). The runtime supplies the inset; it is not another named token.",
+    "hud-step": "Handheld action row uses setting layout-gap-ref at 8 engine reference units, before scaling. The local engine theme owns it.",
+    "focus-ring": "Web focus uses var(--focus-ink). It resolves to a colour; it is not a measure of ring width."
+  },
+  "packageResolution": "The generated inspector default panel shows --rail-gap: 12px from the spacious editing mode. The test target is the narrow reading density, which resolves that same property to 8px after the density rule; no later rule overrides it. The handheld preview with its scale at one also happens to display a number eight but its engine value remains reference units.",
+  "contract": "The web and handheld gaps are analogous, not interchangeable. The reader's inset policy applies only to the web reader. Other web screens still use their selected density gap; do not broaden the inset selector or override the handheld.",
+  "verification": "The reader's generated CSS must maintain the smallest allowed gap and allow a larger display inset to win. Check the effective CSS pixel value at inset 0 and inset 18; can use an explicit boundary-points check or cover both in a safe-inset-sweep, but a notch-free still alone is insufficient."
+}

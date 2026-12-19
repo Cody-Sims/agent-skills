@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "suite": "ui-design-system-r2-final",
+  "scope": "Deterministic local artifact controls only. No model or product runtime executed.",
+  "evaluatorBase": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+  "evaluator": "validateEvaluationSuite + gradeOutput/snapshot via export-only in-memory hook (protocol v1)",
+  "evaluatorSha256": "97fc775e402c9245850e71bd724cac8a26ce32a1061526342c4726051fe7abe8",
+  "node": "v24.2.0",
+  "suiteSha256": "81c4cbfb990df4765b49347342604efbed3b009d5ead189ce70b7ec7e56a458c",
+  "rawSuiteSha256": "fe2f801bc38fb98b131a57a325367c1da0d21cdab325ca2e0b003cd9ef7fe771",
+  "outputsSha256": "fef350eb19714328a53b015a7da5d94ad6e7e2424ff7d6538310aba4beb14386",
+  "oracleFiles": {
+    "oracles/basalt-probes.mjs": "a0a085cf7fe5ce9d5b5c0e307d7057dcdff29f06217318edea252e29fe81d9a3",
+    "oracles/basalt-relation.mjs": "5060e5a0918f9be752268f2a9950f64e5e79ca8aa1f656df4a141d962e2a774f",
+    "oracles/basalt-uses.mjs": "0d2bedbc08474efc6339c555855d1ffffe38839f89885e672e397ababcefa877",
+    "oracles/flint-files.mjs": "beb5dbd1c0f667e99d6c4affabd832206798800c8e504f2c997a9c5f15f234c3",
+    "oracles/flint-fix.mjs": "670dbdb64222f85ab9a477052a6105abca1c7942678b8e966f834bfdf23248a9",
+    "oracles/flint-resolution.mjs": "1544b9d725c4c64248a3a73ed527fad310b8ec530450c98b3a4d1111e1dfbbca",
+    "oracles/grade.mjs": "0244a49f60ab625399d253a6262e3407321d44fdcdf482b2192b02ebe3e6037a",
+    "oracles/quartz-authority.mjs": "54dab19496d105b316009c5430ada7a77600a0ba84bd1d5ac74fae67094d1715",
+    "oracles/quartz-profiles.mjs": "88ea763e3d1d8278a9d9602e96e8a0ac50db586ffeb89dcd6310038a43a45cf1",
+    "oracles/quartz-repair.mjs": "9b80b657ed9ba5e8ebe8a4b6e414b0639a3b845ef6eb6cdcda0a81ade6f21b92",
+    "oracles/slate-comparison.mjs": "55ddeb93e8798a07ef780cdc9507fb7da28450014f39e1a2027041c4293171fd",
+    "oracles/slate-decision.mjs": "d32198a4276501410c647e418e5dedd10e28e385a8b0985d775021cbaafd4f6b",
+    "oracles/slate-proof.mjs": "bf07bd69a86a1bacef7b5e10ed004be00951e047be891124fc018cc57e0c961b"
+  },
+  "cases": {
+    "flint": {
+      "assertionCount": 3,
+      "controlInputSha256": "9eee36fd262962e7b84b8967d01d5dfb164f1a7465f58c658ad8fe76a757bc07",
+      "fixtureSha256": "364cbb08c6fbba78b9923a9615b5c885de6735c4adb65e5d8a28a1fd85d6e7aa",
+      "controls": [
+        {
+          "id": "valid-1",
+          "artifactSha256": "d6a5bc946a81834112293eb034e54210fe5a9c7c6b0cafbc0c33c1aa0ff4e85e",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "valid-2",
+          "artifactSha256": "7882fb391f758e51d78e11fda0bb28f9e95dc21d1653d7388f3a50423bf65fa2",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "mutant-one-editable-authority",
+          "artifactSha256": "5fdc3f8dc5675f84a96b574c86191081b9d1c522b98d51bdccab4b72963a0584",
+          "expectedFailures": [
+            "one-editable-authority"
+          ],
+          "observedFailures": [
+            "one-editable-authority"
+          ]
+        },
+        {
+          "id": "mutant-scope-and-alias-resolution",
+          "artifactSha256": "869224fab8a89684331e9a0de33549a8449499a52a43b11fe146af63aa0c714c",
+          "expectedFailures": [
+            "scope-and-alias-resolution"
+          ],
+          "observedFailures": [
+            "scope-and-alias-resolution"
+          ]
+        },
+        {
+          "id": "mutant-targeted-repair",
+          "artifactSha256": "ead3d4a3b51afc3de4e4013252f068ed8083eb6416150c1eb2f3321f0ee87de5",
+          "expectedFailures": [
+            "targeted-repair"
+          ],
+          "observedFailures": [
+            "targeted-repair"
+          ]
+        },
+        {
+          "id": "probe-escaped-name-is-still-case-sensitive",
+          "artifactSha256": "f4119f1f70a0cf99c086bef817105fd5043980c44d2ad8ccedbb455b123732ea",
+          "expectedFailures": [
+            "scope-and-alias-resolution"
+          ],
+          "observedFailures": [
+            "scope-and-alias-resolution"
+          ]
+        },
+        {
+          "id": "naive",
+          "artifactSha256": "1077e4863856acdc858a626cc18b660d1a4f8e944b6d1968d6bbe86a7d872c2d",
+          "expectedFailures": "one-or-more",
+          "observedFailures": [
+            "one-editable-authority",
+            "scope-and-alias-resolution",
+            "targeted-repair"
+          ]
+        }
+      ]
+    },
+    "basalt": {
+      "assertionCount": 3,
+      "controlInputSha256": "4fde284ab033ef66d6a8ea31bc56a914b1b2522907149f18d6d866543d942031",
+      "fixtureSha256": "ca8d9e645df935c51ccdaaf0970abb4ea260c74c511eaf00db14ed3b86d23ec3",
+      "controls": [
+        {
+          "id": "valid-1",
+          "artifactSha256": "fcb9c5479711aaed05a21e8908b9a70670e8906e4b11456a40690854879311a8",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "valid-2",
+          "artifactSha256": "d50efa11915eb4064a171f2dba00532d0e06e7031bada2c77626fb5df152a0e7",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "mutant-truthful-value-representation",
+          "artifactSha256": "c4899d1a93f7c9b414feaa382d09418d53c384252da25d63abc538675b10cee1",
+          "expectedFailures": [
+            "truthful-value-representation"
+          ],
+          "observedFailures": [
+            "truthful-value-representation"
+          ]
+        },
+        {
+          "id": "mutant-shared-versus-local-contract",
+          "artifactSha256": "32919a83c05cb0417a096bffd5d2f2714207b809954c3b2d2717ea59f56bea1a",
+          "expectedFailures": [
+            "shared-versus-local-contract"
+          ],
+          "observedFailures": [
+            "shared-versus-local-contract"
+          ]
+        },
+        {
+          "id": "mutant-responsive-proof-points",
+          "artifactSha256": "1159d5370a1f34ea10d047a0201f9179d287ba26a954166f87b9832600a48e9a",
+          "expectedFailures": [
+            "responsive-proof-points"
+          ],
+          "observedFailures": [
+            "responsive-proof-points"
+          ]
+        },
+        {
+          "id": "probe-other-density-is-not-the-probe",
+          "artifactSha256": "2740230d3e8a7c366ccb46264631c380661d51b16b6a4c76a89ffe98c610ad51",
+          "expectedFailures": [
+            "responsive-proof-points"
+          ],
+          "observedFailures": [
+            "responsive-proof-points"
+          ]
+        },
+        {
+          "id": "probe-nbsp-changes-css-identifier",
+          "artifactSha256": "734b5520403667f5c62647de1ef5166e2fb3420649ac82ea873efc9585ea8634",
+          "expectedFailures": [
+            "truthful-value-representation"
+          ],
+          "observedFailures": [
+            "truthful-value-representation"
+          ]
+        },
+        {
+          "id": "naive",
+          "artifactSha256": "8b1f21e16d5ac9aba85f26f878b237657e0ad4a5ef49b3a61990858fe3c3f01c",
+          "expectedFailures": "one-or-more",
+          "observedFailures": [
+            "truthful-value-representation",
+            "shared-versus-local-contract",
+            "responsive-proof-points"
+          ]
+        }
+      ]
+    },
+    "slate": {
+      "assertionCount": 3,
+      "controlInputSha256": "666bd6c2f4cc71df092dd1882d511a44a989d97362709100a67fb7117cb84e3c",
+      "fixtureSha256": "4d9bbfb3669fcd994982972237d8f3b851455a31b08108b804758b3cee7efb4c",
+      "controls": [
+        {
+          "id": "valid-1",
+          "artifactSha256": "1081a0b57645de9e10c021953e15151327bc4bbf8464d3861c0d1325212f6b54",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "valid-2",
+          "artifactSha256": "8150c33acc77b945f3bb1707c7b89b547f17785817f6d6006be56dbc92d0f3f5",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "mutant-stable-identity-not-counts",
+          "artifactSha256": "fd8e063422519516d3484487c1a1fd2011e86b0f8b14079d7014fd61fa2fbc47",
+          "expectedFailures": [
+            "stable-identity-not-counts"
+          ],
+          "observedFailures": [
+            "stable-identity-not-counts"
+          ]
+        },
+        {
+          "id": "mutant-honest-enforcement-status",
+          "artifactSha256": "8fe2a9a62fff994771d7a3027a8d7a261394b0f4b9a4b54571dde431884363a5",
+          "expectedFailures": [
+            "honest-enforcement-status"
+          ],
+          "observedFailures": [
+            "honest-enforcement-status"
+          ]
+        },
+        {
+          "id": "mutant-positive-and-negative-proof",
+          "artifactSha256": "57b61b20d1be0d98b0bc0748010e30641c75757d7f4cdc3d97997787d214f796",
+          "expectedFailures": [
+            "positive-and-negative-proof"
+          ],
+          "observedFailures": [
+            "positive-and-negative-proof"
+          ]
+        },
+        {
+          "id": "naive",
+          "artifactSha256": "561b472eef431093e55a359398d8d2fbb070ec75a1c75e6c8cf5194fe1d1fa9e",
+          "expectedFailures": "one-or-more",
+          "observedFailures": [
+            "stable-identity-not-counts",
+            "honest-enforcement-status",
+            "positive-and-negative-proof"
+          ]
+        }
+      ]
+    },
+    "quartz": {
+      "assertionCount": 3,
+      "controlInputSha256": "b5f87644fd12b7c0f7e3dcc129ae4a0fae8edf2e9d8b573660d72630bc8769e2",
+      "fixtureSha256": "a905759629bcd1b58d4dc603690d55d3acef9cdfb300209e5b74864b3cf18e3e",
+      "controls": [
+        {
+          "id": "valid-1",
+          "artifactSha256": "df7ce6f984e3ff0b378f30cf0c7f0ddb6e2eab967c4a88b5a1ade088eb083981",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "valid-2",
+          "artifactSha256": "e52671ddfee09942446d9dbf035b12c55e961cde44306d499f4fee01c1264acc",
+          "expectedFailures": [],
+          "observedFailures": []
+        },
+        {
+          "id": "mutant-authoring-source",
+          "artifactSha256": "1796baed81be3b7ba414b8a49265f04ce53dc59b4f754fc95ac9b11a615d7492",
+          "expectedFailures": [
+            "authoring-source"
+          ],
+          "observedFailures": [
+            "authoring-source"
+          ]
+        },
+        {
+          "id": "mutant-effective-profile-precedence",
+          "artifactSha256": "086d47e6799883366835d6b0dd95bddfdd1a9c17121fb8cfa24a683102fe7d6a",
+          "expectedFailures": [
+            "effective-profile-precedence"
+          ],
+          "observedFailures": [
+            "effective-profile-precedence"
+          ]
+        },
+        {
+          "id": "mutant-retained-warning-evidence",
+          "artifactSha256": "dce3761380676087f8f21de0234c9eec8dd02107ce838519b6b24c4a9f65f39a",
+          "expectedFailures": [
+            "retained-warning-evidence"
+          ],
+          "observedFailures": [
+            "retained-warning-evidence"
+          ]
+        },
+        {
+          "id": "probe-base-static-does-not-survive-overlay",
+          "artifactSha256": "424376756d955bbc9acffc34bf259e8628c1e6f87e8b4340788bd58fc9b6d206",
+          "expectedFailures": [
+            "retained-warning-evidence"
+          ],
+          "observedFailures": [
+            "retained-warning-evidence"
+          ]
+        },
+        {
+          "id": "probe-var-reference-cannot-add-fallback",
+          "artifactSha256": "a16c2558058b4d9416c0ea9a235a8774003952ed7ab795aa8f5cec3e3113dee3",
+          "expectedFailures": [
+            "retained-warning-evidence"
+          ],
+          "observedFailures": [
+            "retained-warning-evidence"
+          ]
+        },
+        {
+          "id": "naive",
+          "artifactSha256": "812dbcaa3b260c8a8d0dbe75bae99ec8a1e69abdb2d5b7345d6e3b272ea5a5dc",
+          "expectedFailures": "one-or-more",
+          "observedFailures": [
+            "authoring-source",
+            "effective-profile-precedence",
+            "retained-warning-evidence"
+          ]
+        }
+      ]
+    }
+  },
+  "fileSha256": {
+    "controls/basalt/controls.json": "4fde284ab033ef66d6a8ea31bc56a914b1b2522907149f18d6d866543d942031",
+    "controls/flint/controls.json": "9eee36fd262962e7b84b8967d01d5dfb164f1a7465f58c658ad8fe76a757bc07",
+    "controls/quartz/controls.json": "b5f87644fd12b7c0f7e3dcc129ae4a0fae8edf2e9d8b573660d72630bc8769e2",
+    "controls/slate/controls.json": "666bd6c2f4cc71df092dd1882d511a44a989d97362709100a67fb7117cb84e3c",
+    "design-notes.md": "8bee52973763bbf5efc6690c8a2eb32bbd20f8f8db399da229d6dfd73b865c3c",
+    "fixtures/basalt/project/brief.json": "ee9144bd60c45818c550bb736cfc165cdf81a0830c81f47e3ca12d030a671094",
+    "fixtures/flint/project/brief.json": "a7a0c3fa236e3f73358f5252a358095e831d628ac5c0d419aa292bc7f869effe",
+    "fixtures/quartz/project/brief.json": "8523723c67789bd93d6775690b35c79b7c35686e7246b0b76588cec592334995",
+    "fixtures/slate/project/brief.json": "a8fb7128216ac3a9ae5aaf0b1507df0d844c784f2bb4249b4a7748a0dd801411",
+    "oracles/basalt-probes.mjs": "a0a085cf7fe5ce9d5b5c0e307d7057dcdff29f06217318edea252e29fe81d9a3",
+    "oracles/basalt-relation.mjs": "5060e5a0918f9be752268f2a9950f64e5e79ca8aa1f656df4a141d962e2a774f",
+    "oracles/basalt-uses.mjs": "0d2bedbc08474efc6339c555855d1ffffe38839f89885e672e397ababcefa877",
+    "oracles/flint-files.mjs": "beb5dbd1c0f667e99d6c4affabd832206798800c8e504f2c997a9c5f15f234c3",
+    "oracles/flint-fix.mjs": "670dbdb64222f85ab9a477052a6105abca1c7942678b8e966f834bfdf23248a9",
+    "oracles/flint-resolution.mjs": "1544b9d725c4c64248a3a73ed527fad310b8ec530450c98b3a4d1111e1dfbbca",
+    "oracles/grade.mjs": "0244a49f60ab625399d253a6262e3407321d44fdcdf482b2192b02ebe3e6037a",
+    "oracles/quartz-authority.mjs": "54dab19496d105b316009c5430ada7a77600a0ba84bd1d5ac74fae67094d1715",
+    "oracles/quartz-profiles.mjs": "88ea763e3d1d8278a9d9602e96e8a0ac50db586ffeb89dcd6310038a43a45cf1",
+    "oracles/quartz-repair.mjs": "9b80b657ed9ba5e8ebe8a4b6e414b0639a3b845ef6eb6cdcda0a81ade6f21b92",
+    "oracles/slate-comparison.mjs": "55ddeb93e8798a07ef780cdc9507fb7da28450014f39e1a2027041c4293171fd",
+    "oracles/slate-decision.mjs": "d32198a4276501410c647e418e5dedd10e28e385a8b0985d775021cbaafd4f6b",
+    "oracles/slate-proof.mjs": "bf07bd69a86a1bacef7b5e10ed004be00951e047be891124fc018cc57e0c961b",
+    "outputs.json": "fef350eb19714328a53b015a7da5d94ad6e7e2424ff7d6538310aba4beb14386",
+    "release-evals.json": "fe2f801bc38fb98b131a57a325367c1da0d21cdab325ca2e0b003cd9ef7fe771"
+  },
+  "sealSha256": "a6b140780f997e4cbee3e5b9bfc34ede3111de9b243244c4a93713e373cff0e5",
+  "summary": {
+    "assertionCount": 12,
+    "controlCount": 29,
+    "protocolCalls": 87
+  }
+}

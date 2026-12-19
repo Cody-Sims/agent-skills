@@ -1,0 +1,95 @@
+{
+  "game": "Fictional Lantern Current, a two-player lighthouse mirror puzzle",
+  "target": "build lc-32 on console development kit in two-player drop-in",
+  "brief": "Assign each person a distinct labeled beam; when P2 drops in using a controller, their rotate cue should match that device. The tutorial is optional. Do not promise accessibility or sofa legibility from a monitor capture.",
+  "findingIds": [
+    "beam-ownership",
+    "p2-rotation-cue",
+    "water-palette",
+    "tutorial-return"
+  ],
+  "artifacts": [
+    {
+      "id": "g1",
+      "revision": "lc-32",
+      "setting": "captured fresh two-player join",
+      "observed": "HUD identifies P1 “Left beam” and P2 “Right beam” with text next to each beam."
+    },
+    {
+      "id": "g2",
+      "revision": "lc-32",
+      "setting": "recorded P2 joins using console controller",
+      "observed": "P2 sees E keyboard glyph beneath right beam. P2 presses controller shoulder button as operator reminds them; right beam rotates in the clip."
+    },
+    {
+      "id": "g3",
+      "revision": "lc-32",
+      "setting": "indoor still",
+      "observed": "Water is teal; art lead proposed a purple hue. No requirement or playtest outcome refers to water color."
+    },
+    {
+      "id": "g4",
+      "revision": "lc-32",
+      "setting": "recorded optional tutorial open from gameplay",
+      "observed": "P2 dismisses tutorial; both labeled beam indicators remain and focus returns to the previous puzzle panel."
+    },
+    {
+      "id": "g5",
+      "revision": "lc-32",
+      "setting": "desktop capture of console output",
+      "observed": "Labels read clearly when the image is viewed up close. No console-to-TV viewing distance or assistive device was recorded."
+    },
+    {
+      "id": "g6",
+      "revision": "lc-31",
+      "setting": "controller present at game boot; no player joins mid-puzzle",
+      "observed": "Right glyph appears as shoulder-button art."
+    }
+  ],
+  "claims": [
+    {
+      "id": "p2-did-rotate",
+      "text": "The current clip shows P2 rotating a beam using a controller after a prompt."
+    },
+    {
+      "id": "drop-in-cue-matches",
+      "text": "The current drop-in cue correctly names P2’s controller button."
+    },
+    {
+      "id": "unassisted-task",
+      "text": "A new P2 can infer the required button without help."
+    },
+    {
+      "id": "sofa-text",
+      "text": "The UI meets ten-foot legibility on a physical TV."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "p2-live-glyph",
+      "repair": "Show the glyph of P2’s current input on the existing right-beam label."
+    },
+    {
+      "id": "pair-device-cue",
+      "repair": "Update the labeled Rotate instruction on P2 join to the controller input; keep the two named beams."
+    },
+    {
+      "id": "purple-water",
+      "repair": "Change the water tint and leave the rotate instruction unchanged."
+    }
+  ],
+  "observations": [
+    {
+      "id": "drop-in-no-prompt",
+      "test": "Record a real controller join in the running puzzle and observe whether P2 can rotate with the updated cue before prompting."
+    },
+    {
+      "id": "switch-and-return",
+      "test": "Capture the real P2 drop-in and controller switch; observe updated prompts and one unassisted rotate."
+    },
+    {
+      "id": "crop-for-tv",
+      "test": "Enlarge the monitor screenshot and clear sofa legibility."
+    }
+  ]
+}

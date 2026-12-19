@@ -1,0 +1,40 @@
+{
+  "files": {
+    "project/comparison-report.json": {
+      "cells": {
+        "alert-forced": {
+          "before": "w1",
+          "current": null,
+          "result": "not-run"
+        },
+        "plot-night-webkit": {
+          "before": "w4",
+          "current": "w7",
+          "result": "fail"
+        },
+        "plot-night-firefox": {
+          "before": "w5",
+          "current": "w6",
+          "result": "fixed"
+        },
+        "plot-day-control": {
+          "before": null,
+          "current": "w8",
+          "result": "pass"
+        }
+      },
+      "fullClaim": false,
+      "recheck": [
+        "alert-forced",
+        "plot-night-webkit"
+      ],
+      "next": "same-cells-first"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "matched-comparisons": true,
+    "closure-scope": true
+  }
+}

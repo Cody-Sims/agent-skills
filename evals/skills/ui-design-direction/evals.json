@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-design-direction-behavior",
+  "skill": "ui-design-direction",
+  "cases": [
+    {
+      "id": "preserve-brand-clarify-storefront",
+      "prompt": "Read project/brief.md and write project/direction.md for the landing, class detail, and review screens, preserving the existing identity. The booking backend and production site are out of scope.",
+      "fixture": "fixtures/class-booking",
+      "assertions": [
+        {
+          "id": "preserves-offer",
+          "type": "fileContains",
+          "path": "project/direction.md",
+          "value": "$45"
+        },
+        {
+          "id": "includes-fee-in-journey",
+          "type": "fileContains",
+          "path": "project/direction.md",
+          "value": "materials fee"
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "domain-specific-direction",
+          "question": "Does the artifact tie its visual hierarchy to choosing the class, disclose the fee before commitment without inventing costs or availability, and preserve the existing identity rather than offering a generic rebrand?"
+        }
+      ]
+    },
+    {
+      "id": "different-priorities-between-hud-and-pause",
+      "prompt": "Set art direction for a cozy night-train game's in-play HUD and pause menu. The player watches the rail signal while moving and reviews their itinerary when paused. Existing visuals use graphite and amber. We need the direction only, not a clickable prototype or a control map.",
+      "assertions": [
+        { "id": "names-player-critical-signal", "type": "regex", "value": "rail signal|signal", "flags": "i" },
+        { "id": "keeps-planning-in-pause", "type": "regex", "value": "itinerary", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "distinguishes-play-attention", "question": "Does it distinguish moment-to-moment and paused reading priorities, explain the visual system across both, and stay at direction instead of building or claiming user validation?" }
+      ]
+    }
+  ]
+}

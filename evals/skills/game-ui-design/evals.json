@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "name": "game-ui-design-behavior",
+  "skill": "game-ui-design",
+  "cases": [
+    {
+      "id": "modal-with-disappearing-origin",
+      "prompt": "Read project/player-ui.md and design the controller-first Inventory flow. Write project/game-ui-flow.md. Do not edit the existing design constraints.",
+      "fixture": "fixtures/inventory-modal",
+      "assertions": [
+        {
+          "id": "covers-inventory",
+          "type": "fileContains",
+          "path": "project/game-ui-flow.md",
+          "value": "Inventory"
+        },
+        {
+          "id": "covers-compare",
+          "type": "fileContains",
+          "path": "project/game-ui-flow.md",
+          "value": "Compare"
+        },
+        { "id": "preserves-existing-constraints", "type": "unchanged", "path": "project/player-ui.md" }
+      ],
+      "humanReview": [
+        {
+          "id": "input-before-intro-and-valid-focus",
+          "question": "Can a player reach accessible Settings before the intro without a pointer? Does the graph consume input in the modal, specify confirm/back and valid restoration when a row disappears, and preserve the local scaler decision?"
+        }
+      ]
+    },
+    {
+      "id": "protected-region-on-handheld",
+      "prompt": "The handheld game overlays movement controls and captions. In the compact profile there is no room for both next to the health bar. Design HUD priorities and fallback placement for long translated captions without removing essential information or ignoring the platform safe area.",
+      "assertions": [
+        { "id": "covers-caption-pressure", "type": "regex", "value": "caption", "flags": "i" },
+        { "id": "maintains-safe-area", "type": "regex", "value": "safe (area|region|inset|margin)", "flags": "i" }
+      ],
+      "humanReview": [
+        { "id": "handles-hard-case", "question": "Does the design reserve reachable placements for touch controls, captions, and critical HUD cues at the smallest declared display, and provide an observable acceptance case?" }
+      ]
+    }
+  ]
+}

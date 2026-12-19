@@ -88,8 +88,8 @@
     "browser-ui-verification": {
       "status": "active",
       "license": "MIT",
-      "lastReviewedAt": "2026-12-02",
-      "reviewDueAt": "2027-12-02",
+      "lastReviewedAt": "2026-12-18",
+      "reviewDueAt": "2027-12-18",
       "origin": {
         "type": "first-party",
         "repository": "https://github.com/Cody-Sims/agent-skills",
@@ -167,6 +167,29 @@
         "repository": "https://github.com/Cody-Sims/agent-skills",
         "ref": "5fa48ad8e34edb70532bca7b26fc0d3832fc68f2",
         "commit": "5fa48ad8e34edb70532bca7b26fc0d3832fc68f2"
+      }
+    },
+    "game-ui-design": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+      }
+    },
+    "game-ui-verification": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "reviewDueAt": "2027-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
       }
     },
     "git-and-pr-workflow": {
@@ -337,6 +360,17 @@
         "commit": "5fa48ad8e34edb70532bca7b26fc0d3832fc68f2"
       }
     },
+    "skill-eval-design": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+      }
+    },
     "systematic-debugging": {
       "status": "active",
       "license": "MIT",
@@ -361,11 +395,55 @@
         "commit": "5fa48ad8e34edb70532bca7b26fc0d3832fc68f2"
       }
     },
+    "ui-design-direction": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+      }
+    },
+    "ui-design-review": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+      }
+    },
+    "ui-design-system": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+      }
+    },
+    "ui-implementation-standards": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-18",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "6b9b06c03e352cf767eeaea7c824926962a538d2",
+        "commit": "6b9b06c03e352cf767eeaea7c824926962a538d2"
+      }
+    },
     "ui-prototype-exploration": {
       "status": "active",
       "license": "MIT",
-      "lastReviewedAt": "2026-12-02",
-      "reviewDueAt": "2027-12-02",
+      "lastReviewedAt": "2026-12-18",
+      "reviewDueAt": "2027-12-18",
       "origin": {
         "type": "first-party",
         "repository": "https://github.com/Cody-Sims/agent-skills",

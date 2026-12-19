@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-implementation-standards-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-shared-repair",
+      "split": "training",
+      "prompt": "The footer buttons clip on several routes with long Spanish labels. Fix the shared layout, not just the first page.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-direction", "ui-design-review"]
+    },
+    {
+      "id": "training-negative-verification-only",
+      "split": "training",
+      "prompt": "Read-only UAT: measure the live checkout drawer at mobile and desktop sizes and screenshot any clipping.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-implementation-standards"]
+    },
+    {
+      "id": "validation-positive-approved-game-overlay",
+      "split": "validation",
+      "prompt": "Implement the agreed pause overlay with our existing button primitive, current theme, and specified focus and back behavior.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["game-ui-design", "ui-prototype-exploration"]
+    },
+    {
+      "id": "validation-positive-build-empty-error-states",
+      "split": "validation",
+      "prompt": "Build the approved search results screen with the existing UI components, including the empty and retry states and keyboard focus.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-system", "ui-design-review"]
+    },
+    {
+      "id": "validation-negative-critique-only",
+      "split": "validation",
+      "prompt": "Based on the supplied checkout captures, tell me where buyers might hesitate. Do not change any component.",
+      "expected": ["ui-design-review"],
+      "excluded": ["ui-implementation-standards"]
+    }
+  ]
+}

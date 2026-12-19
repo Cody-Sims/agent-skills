@@ -100,13 +100,15 @@ command surface.
 | Skill | Description |
 |---|---|
 | `agent-tool-interface-design` | Designs and evaluates CLI, direct MCP, constrained code-execution, and code-over-MCP interfaces using measured context, composition, state, security, and portability trade-offs. |
-| `browser-ui-verification` | Verifies rendered web UIs in a live browser across desktop and mobile viewports with service readiness checks, overflow and runtime telemetry capture, direct screenshot inspection, and synthetic-account and artifact hygiene. |
+| `browser-ui-verification` | Runs live DOM UAT across routes and states, checking local clipping, input and accessibility, runtime telemetry, and matched visual evidence. |
 | `code-review` | Reviews a diff, PR, or staged changes for correctness, tests, edge cases, security, performance, readability, and architectural fit, and reports severity-ranked findings with file and line references. |
 | `codebase-exploration` | Builds an evidence-based map of an unfamiliar repository, its entry points, commands, conventions, and dependency graph before any change, staying read-only. |
 | `codebase-quality-audit` | Audits an entire codebase or subsystem tree read-only using 100% file-manifest partitioning, parallel multi-lens quality scans, adversarial false-positive verification, and issue-ready handoffs. |
 | `copilot-cloud-agent` | Launches and monitors GitHub-hosted Copilot tasks with explicit model selection, task and PR verification, and clear boundaries around unsupported reasoning and context controls. |
 | `documentation-maintenance` | Keeps README, API docs, architecture notes, ADRs, and changelogs accurate when code, configuration, commands, or behavior change. |
 | `external-skill-review` | Reviews third-party agent skills as untrusted code before installing or updating them, assessing provenance, scripts, hidden Unicode, network and secret access, and supply-chain risk. |
+| `game-ui-design` | Designs player flows, HUD priorities, per-input focus and back paths, safe areas, and accessibility settings. |
+| `game-ui-verification` | Playtests engine-rendered HUD and menus across supported profiles using inspected frames, bounds, and input traces. |
 | `git-and-pr-workflow` | Guides Git branching, atomic commits, rebasing, conflict resolution, worktrees, pull request descriptions, PR review-thread resolution, promotion PRs, and safely finishing a branch. |
 | `issue-backlog-authoring` | Verifies candidate findings adversarially, deduplicates against open and recently closed issues, decomposes XL epics into verifiable S/M issues, enforces concurrent-agent claim hygiene, and verifies post-merge closure. |
 | `parallel-worktree-delivery` | Orchestrates multi-agent worktree fleets with exclusive ownership, rolling slot backfill, compact worker gate contracts, one-branch-at-a-time integration, conflict handling, and post-merge gates. |
@@ -127,14 +129,28 @@ command surface.
 | `shadow-drift` | Checks a `.shadow` graph read-only for integrity, stale decisions, unresolved relations, missing evidence, stale derived output, and implementation drift. |
 | `shadow-observe` | Runs bounded, read-only repository analysis to produce evidence-linked candidate architecture observations without creating decisions or proposing future state. |
 | `skill-creator` | Creates, audits, and improves Agent Skills, and identifies reusable workflows from repeated requests with proposal-only lineage and scope counts. |
+| `skill-eval-design` | Designs, audits, and reports paired skill evaluations with preregistration, sealed final cases, oracle controls, and honest handling of ties, regressions, and invalid runs. |
 | `systematic-debugging` | Reproduces failures, captures exact error output, isolates the root cause, and fixes the cause rather than the symptom. |
 | `test-driven-development` | Drives implementation with the red-green-refactor cycle: a failing behavior test first, minimum code to pass, then refactor while green. |
-| `ui-prototype-exploration` | Explores 3-5 structurally distinct interactive HTML UI prototypes with a side-by-side switcher before coding, hybridizes selected directions with scratch cleanup, and enforces production visual parity via `browser-ui-verification`. |
+| `ui-design-direction` | Defines visual direction, hierarchy, and comprehension goals for an in-scope website, app, or game UI journey. |
+| `ui-design-review` | Critiques rendered UI read-only, separating observable task friction and craft issues from preference and missing evidence. |
+| `ui-design-system` | Maps canonical design tokens and components into a source-linked design contract and plans measurable drift controls. |
+| `ui-implementation-standards` | Builds approved interfaces and repairs whole classes of UI defects using shared components and runtime evidence. |
+| `ui-prototype-exploration` | Compares 3-5 structurally distinct interactive variants across complete web or game UI journeys and hands approved targets off for production parity. |
 | `verification-before-completion` | Requires fresh command evidence before any claim that work is done, fixed, passing, or ready. |
 | `verification-discipline` | Hardens tests and CI so green results are meaningful through red-green proof, independent assertions, bounded expensive checks, report-only adoption, and build-purity checks. |
 | `visual-html-briefing` | Generates scannable, offline-safe single-file HTML briefings with inline CSS/SVG, secret redaction, clean output-path hygiene, verification results, and open decisions for 1-2 minute human review. |
 | `wayfinder-planning` | Charts and resolves multi-session open questions, unknowns, research spikes, and Wayfinder decision maps through bounded autonomous loops that resolve frontier work one claim at a time, verify each atomic synchronization, and hand off cleanly to specs. |
 | `web-research-and-verification` | Verifies version-sensitive claims using authoritative sources, audits shared evidence origins in approved dossiers, and cites what the evidence supports. |
+
+### Website and game UI
+
+The experimental [`ui-delivery` pack](docs/workflow-packs.md#website-and-game-ui)
+connects design contracts, direction, prototypes, implementation, critique,
+and completion. Use the independent browser and game verification skills for
+runtime evidence; run both when both surfaces change. See the [design source
+notes](docs/provenance/ui-delivery.md) for what informed the workflows and
+which evaluation claims remain unverified.
 
 ### Product management
 

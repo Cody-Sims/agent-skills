@@ -1,0 +1,41 @@
+{
+  "files": {
+    "project/grant-status-review.json": {
+      "tickets": {
+        "t-draft-status": {
+          "state": "resolved",
+          "latest": "a2",
+          "severity": "blocker"
+        },
+        "t-timeout-recover": {
+          "state": "unverified",
+          "latest": null,
+          "severity": "blocker"
+        },
+        "t-help-hours": {
+          "state": "open",
+          "latest": "a5",
+          "severity": "friction"
+        },
+        "t-mark-shape": {
+          "state": "open",
+          "latest": "a6",
+          "severity": "preference"
+        }
+      },
+      "preserve": [
+        "inline-field-guidance",
+        "save-and-return",
+        "draft-label"
+      ],
+      "firstRepair": "verify-before-recovery-change",
+      "recheck": "matched-applicant-record"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "current-ticket-reconciliation": true,
+    "preservation-and-repair": true
+  }
+}

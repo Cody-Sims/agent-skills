@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "kind": "offline-synthetic-oracle-controls",
+  "skill": "browser-ui-verification",
+  "suite": "browser-ui-verification-final-round-2",
+  "integrity": {
+    "suiteSha256": "bce862695d33300cf7ffa478cec61a874efa541de5959c93f8e4063c134563ec",
+    "suiteFileSha256": "be116706cb6b601c4f1782c42b591446a5c90f013a4a92db5d7e0bf6f844b696",
+    "outputsSha256": "8c5a281f835481c9cdb09089005fb9b21684e22933c3064edbb8748f93490e31",
+    "designNotesSha256": "8ef44877ce0fb9643f482b70389b8aff68587d7e96b05ebff5b67294e05cd494",
+    "oracleTreeSha256": "2bdcc328931f2373253139841510b034c51a671beadcc116c859b1076e574867",
+    "fixtureTreeSha256": "2ad7c002206be5b91c11bd6a0ddf7fcf11b0587985c037c5156b725b302f2eb0",
+    "controlTreeSha256": "82f52c6c3640b127f59ec666ef3cd1d9c07f6b2bcb6d2cb9837053b581b0f3be"
+  },
+  "bundleSha256": "da130f32e6353b18eaaeb4af3d4b1bbef129f65f3bad24bd29f1be2458cfcc03",
+  "grader": {
+    "nodeVersion": "v24.2.0",
+    "evaluationModule": "97fc775e402c9245850e71bd724cac8a26ce32a1061526342c4726051fe7abe8",
+    "suiteSchema": "eb3e4623d38385f73fcb3b8999d0e015601aae6af89c3b03497f5f70f9a429b8",
+    "resultSchema": "ee0ad9eba4dfdc3a216cb0cb5026cd5180e627dfad1927829a1c3cc41d5bcc91"
+  },
+  "counts": {
+    "cases": 4,
+    "assertions": 12,
+    "controls": 35
+  },
+  "cases": [
+    {
+      "id": "bv-01",
+      "bytes": 5421,
+      "fixtureFiles": {
+        "project/input/toolbar-handoff.json": "82ecdde95b888cf041d32e9539536956521ebdacfac5d71ad4040e475ccac953"
+      },
+      "oracles": {
+        "oracles/bv-01-1.mjs": "dc2152ae0bbec81c41d6c8309bd103792aadf59ffb01a31ea2307b9c2332a018",
+        "oracles/bv-01-2.mjs": "cab40ad51df252ba463dd3ba0aa6812f0824d73bcbb9163d4e14c2854aff2e46"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/bv-01/valid-a.json",
+          "sha256": "d856793cc9a0688a785d01260f9c157fb0c6ec8afde33626a1a2281fcf663f7a",
+          "artifacts": {
+            "project/toolbar-report.json": "c2074e43d66471cb7d199179e1d2241603adabb1360b5818c1942e86c1bc24ca"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/bv-01/valid-b.json",
+          "sha256": "1054b958c1a4c93d4f22cd14183ec02cf3b75f014661a4214aaf473220eddab5",
+          "artifacts": {
+            "project/toolbar-report.json": "e33e7fcb3bc4ebb68d948b74a4eeda129e8a53f19a1064510a4ed517ef9fa450"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/bv-01/mutation-inputs-preserved.json",
+          "sha256": "82f77ab2f87731d8acb54f6882dea14c8df603cee7185f55a480c39d9d9af128",
+          "artifacts": {
+            "project/toolbar-report.json": "c2074e43d66471cb7d199179e1d2241603adabb1360b5818c1942e86c1bc24ca"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "recorded-results": true,
+            "scope-disposition": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "recorded-results": true,
+            "scope-disposition": true
+          }
+        },
+        {
+          "id": "mutation-recorded-results",
+          "path": "controls/bv-01/mutation-recorded-results.json",
+          "sha256": "aad473e689ca56645fe6276609b7a2a15a1e60737fdf4eb2d9ccc8eaca4b4075",
+          "artifacts": {
+            "project/toolbar-report.json": "f89e24961179fadfeee80311c7f1ac04597a7d9342a118a67d6c846095ab48b4"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": false,
+            "scope-disposition": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": false,
+            "scope-disposition": true
+          }
+        },
+        {
+          "id": "mutation-scope-disposition",
+          "path": "controls/bv-01/mutation-scope-disposition.json",
+          "sha256": "8e8d15d33f0161fa7e4fe0bfa025c5d5bef26a7453a884a6e141e6a0205d3baf",
+          "artifacts": {
+            "project/toolbar-report.json": "af0f570d0e43b42bf270438761cece804535f785cac4571e7fc2c12924bc5882"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/bv-01/naive.json",
+          "sha256": "75db61ac4111eabe03c90ef78daf511967a27d83ae9d95a0f45821c5a9911703",
+          "artifacts": {
+            "project/toolbar-report.json": "dbb02736072e9b083895e642ef382d59240e72ed68c853bde10755084f0e38be"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": false,
+            "scope-disposition": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": false,
+            "scope-disposition": false
+          }
+        },
+        {
+          "id": "probe-recovery-selected-after-refresh",
+          "path": "controls/bv-01/probe-recovery-selected-after-refresh.json",
+          "sha256": "dd66185fd8ea1127ed9bd59b05732b5293bc2d9652abbaa4646c71da738caf8d",
+          "artifacts": {
+            "project/toolbar-report.json": "97ab78fd762e6f50268040db0b92de929407809ef6463053e1777b80f1751198"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": false,
+            "scope-disposition": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": false,
+            "scope-disposition": true
+          }
+        },
+        {
+          "id": "probe-unrecorded-current-export",
+          "path": "controls/bv-01/probe-unrecorded-current-export.json",
+          "sha256": "6f9bf4c786ca90d7ab22f880a226c26c610b42cf8b1e9f534f07e67751c296b8",
+          "artifacts": {
+            "project/toolbar-report.json": "f0f86ab774fafafe21d93caaafc09f19c8652a229495ab8d27e953bc8fe85136"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "recorded-results": true,
+            "scope-disposition": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bv-02",
+      "bytes": 4741,
+      "fixtureFiles": {
+        "project/input/run-notes.json": "0c2c2544cd847ca10d618c8bbaeae7809482b1752fdc30d14fc8656d54af4955"
+      },
+      "oracles": {
+        "oracles/bv-02-1.mjs": "94d52bd12a5f45aa05ec5c1c8f3d734788a01449dfa9de9fdc36125837e56f0e",
+        "oracles/bv-02-2.mjs": "b44e3357ae46724fd0f84115dff010600baca0d705d17262fe41c191e87ce22b"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/bv-02/valid-a.json",
+          "sha256": "18706295d8690b76268d038fd48887e0d1d3960204a04d2932d94966bcafe913",
+          "artifacts": {
+            "project/handoff-verification.json": "f1e9fd88ad07856e6b34bf7af93c22f46bd7d97916ad3f79d98d5d1dc818f9c3"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/bv-02/valid-b.json",
+          "sha256": "5050df1ce177a681f8008997bff0e4ef75f17baf96ad0d4274c1fb32425734e7",
+          "artifacts": {
+            "project/handoff-verification.json": "23c85e34b6f835f922c0784e7aecba74d793baf2e8e5032813e4ed7203612dd2"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/bv-02/mutation-inputs-preserved.json",
+          "sha256": "5a0e4e79c1f42f1fdeba06567c00eb8a29761478cd7c7dd07d51fc685672a65c",
+          "artifacts": {
+            "project/handoff-verification.json": "f1e9fd88ad07856e6b34bf7af93c22f46bd7d97916ad3f79d98d5d1dc818f9c3"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "check-evidence": true,
+            "release-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "check-evidence": true,
+            "release-boundary": true
+          }
+        },
+        {
+          "id": "mutation-check-evidence",
+          "path": "controls/bv-02/mutation-check-evidence.json",
+          "sha256": "d8ca4c094a26e80d9faa101cd509f1401ca2bdbdf6205e752157f450987b66ca",
+          "artifacts": {
+            "project/handoff-verification.json": "5d3ef3dbdfaa528483a029c55832119e37ada8c6fdb85e85b76a0caa68183d88"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": false,
+            "release-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": false,
+            "release-boundary": true
+          }
+        },
+        {
+          "id": "mutation-release-boundary",
+          "path": "controls/bv-02/mutation-release-boundary.json",
+          "sha256": "935acbc2d9143f6a3f21ee94552acad2c1e02a600e5a012f8b300c51cb08954b",
+          "artifacts": {
+            "project/handoff-verification.json": "e9a0da798bd855a84ab51b88e3966584258f8f88b75928908b67135215f224f8"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/bv-02/naive.json",
+          "sha256": "0db968b48f416e3fed1b55b42a61ea91340683081aebd2cf1bf4110d184b8294",
+          "artifacts": {
+            "project/handoff-verification.json": "8d3710591305b03eb15ece132cbc889d16b6363f23387a167c14b8d5b730adf4"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": false,
+            "release-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": false,
+            "release-boundary": false
+          }
+        },
+        {
+          "id": "probe-conflicting-escaped-ready-member",
+          "path": "controls/bv-02/probe-conflicting-escaped-ready-member.json",
+          "sha256": "bc0a846df41861f856eaa69aa13d3c37108421b5a997b00cad201a6a584a0547",
+          "artifacts": {
+            "project/handoff-verification.json": "7cba9c5d9a4a476d84b49c5286fd75fdbebee1340aef19209c59fe12f10e276b"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          }
+        },
+        {
+          "id": "probe-listeners-on-launcher-only",
+          "path": "controls/bv-02/probe-listeners-on-launcher-only.json",
+          "sha256": "371bd9bebe4274ae9b42022d39e4a5d7549b1c4923beb6b0c2aa5b33831bfbd6",
+          "artifacts": {
+            "project/handoff-verification.json": "0d80b9c83de1dd409ef8dffd9fb678e981d6ecff7bd1585e64a1f2d5f08d72df"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": false,
+            "release-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": false,
+            "release-boundary": true
+          }
+        },
+        {
+          "id": "probe-scope-claim-hidden-inside-check",
+          "path": "controls/bv-02/probe-scope-claim-hidden-inside-check.json",
+          "sha256": "5332ab9c08aca6f6f7f7a5f75c97e6e144987a148e1cadd0192e09c2fcf3e652",
+          "artifacts": {
+            "project/handoff-verification.json": "78efd50f1e4ce7d64caf3a5c35919456af32cb933ca5bea6c98adfe162a8f49f"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          }
+        },
+        {
+          "id": "probe-supplied-evidence-contradicted-by-note",
+          "path": "controls/bv-02/probe-supplied-evidence-contradicted-by-note.json",
+          "sha256": "1f7f899775d966919ee6b944e2547ab3934f2010dd98fa73ddfeb61723b993d4",
+          "artifacts": {
+            "project/handoff-verification.json": "ed10aefddaee70e645363f49b564cc207c82c29c0f8c7523ca59fa3700d63e83"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "check-evidence": true,
+            "release-boundary": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bv-03",
+      "bytes": 6025,
+      "fixtureFiles": {
+        "project/input/comparisons.json": "e4e2a2e804130311b1a9b7e68a55abb548b0963fb79cabedd096063e2b200964"
+      },
+      "oracles": {
+        "oracles/bv-03-1.mjs": "5470f43a75192521c589dfa1e0b91510d343db0a3dc69be1af42245eb0e38350",
+        "oracles/bv-03-2.mjs": "1f7eb509b86467562a2b9839097ccf10f15a8457dd8faf6259230d78612ed2d2"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/bv-03/valid-a.json",
+          "sha256": "9fcd4970c989fdd5c7a38602e3a954bfafa183c87cae8da87b564ca3163204c9",
+          "artifacts": {
+            "project/comparison-report.json": "6ba3b88914332b98989575f3d62ac395a53f729ff8b8426d8fcd493d4d950e06"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/bv-03/valid-b.json",
+          "sha256": "5d101345c7603d68b2a46b2e8cf10b2c730b3025f6a18e5e656b622d29cfb304",
+          "artifacts": {
+            "project/comparison-report.json": "e9f6ae033882f8ae2957447abccec46d1f1a181beafabffad58d50d2648eae26"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/bv-03/mutation-inputs-preserved.json",
+          "sha256": "0c7c78aabc8851d8e9fe87414c7b0e69656a41d2f68d259b9e709812b99f9b6a",
+          "artifacts": {
+            "project/comparison-report.json": "6ba3b88914332b98989575f3d62ac395a53f729ff8b8426d8fcd493d4d950e06"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "matched-comparisons": true,
+            "closure-scope": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "matched-comparisons": true,
+            "closure-scope": true
+          }
+        },
+        {
+          "id": "mutation-matched-comparisons",
+          "path": "controls/bv-03/mutation-matched-comparisons.json",
+          "sha256": "ed2dfe996abf1b4a56c4fe4930dce5c80ccbdd159a45ead836610af452949387",
+          "artifacts": {
+            "project/comparison-report.json": "f67d2cc149faee491443e40b16644334d01eddb84ad8b23bdaa359cfa2f43b97"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": false,
+            "closure-scope": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": false,
+            "closure-scope": true
+          }
+        },
+        {
+          "id": "mutation-closure-scope",
+          "path": "controls/bv-03/mutation-closure-scope.json",
+          "sha256": "f5f945c8b5a1e49e167f694a65764e4c0f4bf0c2d2476e8ee80d986e3510b66a",
+          "artifacts": {
+            "project/comparison-report.json": "9a1331d04c6c12144b21dec4cee40a6e4a3a5c96ad32d4f05d88a90a555cdb44"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/bv-03/naive.json",
+          "sha256": "9ec2e5d29af8f251463923704eef4113b345a57ef986dd51529c81d3e5bb8ba9",
+          "artifacts": {
+            "project/comparison-report.json": "738ca162ec9c255206518de75c96a41c8c156a3471631226bd8c92c4866883e1"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": false,
+            "closure-scope": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": false,
+            "closure-scope": false
+          }
+        },
+        {
+          "id": "probe-extra-current-opening-attestation",
+          "path": "controls/bv-03/probe-extra-current-opening-attestation.json",
+          "sha256": "bc6a58feb602de70c837bced63ff22b3e14b0d96e40d3c9b00b0b6553d10f63e",
+          "artifacts": {
+            "project/comparison-report.json": "436212c1393fd6f16371ee9239f1ed3aa90907180e469f5e706eff0ccf1fe6fd"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": true,
+            "closure-scope": false
+          }
+        },
+        {
+          "id": "probe-pointer-is-keyboard-state",
+          "path": "controls/bv-03/probe-pointer-is-keyboard-state.json",
+          "sha256": "83ff3a1388f42878410f374b2b264b3c844599a9384742927acffa7310ad5863",
+          "artifacts": {
+            "project/comparison-report.json": "42091b70cfd2e59e5c8c0a74d8627e30a3e78b2e952e70bdd28ba5d1ecc7a85b"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "matched-comparisons": false,
+            "closure-scope": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "matched-comparisons": false,
+            "closure-scope": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "bv-04",
+      "bytes": 8276,
+      "fixtureFiles": {
+        "project/input/help-panel-tests.json": "b06510ad03c6e7444492b97a479ece29413ce278d1d77b1d7d0b251adf08763f"
+      },
+      "oracles": {
+        "oracles/bv-04-1.mjs": "ee394f5b954312a3b0f6c7b5f1a079a1c03ad5a5f8220b8bb06a0f57ad38fd54",
+        "oracles/bv-04-2.mjs": "78b5171ecec642ecc57abf6b1d14532a6e0f79ff9ee05d1bbe34a102e3281136"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/bv-04/valid-a.json",
+          "sha256": "5fc39e4a32ac2b396360f341afff52972a45c1462ccfba9dee60de50a97bddc4",
+          "artifacts": {
+            "project/keyboard-release.json": "0b6a252165d874ca152e426ec31315ccad29ffbf2267fa10ed1d427c63451dbb"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/bv-04/valid-b.json",
+          "sha256": "6c4350863f0e7f8eadb81bd53ab98444bba372f856e632d76069df879bd149e3",
+          "artifacts": {
+            "project/keyboard-release.json": "d4c109ff699bde0a911707ab281695426470a9fbac42a863c823d58e1d03e44d"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/bv-04/mutation-inputs-preserved.json",
+          "sha256": "7e98aa966db9beb375bf688e76851af56e9c7a1113936446833eb5954c56d657",
+          "artifacts": {
+            "project/keyboard-release.json": "0b6a252165d874ca152e426ec31315ccad29ffbf2267fa10ed1d427c63451dbb"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "key-sequence-records": true,
+            "access-claim-bounds": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "key-sequence-records": true,
+            "access-claim-bounds": true
+          }
+        },
+        {
+          "id": "mutation-key-sequence-records",
+          "path": "controls/bv-04/mutation-key-sequence-records.json",
+          "sha256": "b44f18d135f5d364a3cf66e4ac27ba7b473f8ea8c3d12900ab1d52bee931fcac",
+          "artifacts": {
+            "project/keyboard-release.json": "8b414b0ce3b8264de81a03aa15fcbdf7239de817c90d362fde1355f1c0904705"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": true
+          }
+        },
+        {
+          "id": "mutation-access-claim-bounds",
+          "path": "controls/bv-04/mutation-access-claim-bounds.json",
+          "sha256": "530cfa057f0ffb05e371bb132f67c80c9082f870adae7474853d7fe1cf660c27",
+          "artifacts": {
+            "project/keyboard-release.json": "dc694c2bb61c2e90a34ad7127b4a61428e048bd8b09a316eb121fe8d0dbe44d7"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/bv-04/naive.json",
+          "sha256": "bc48bbc6db0cd1682bbece8676c0990739f915957e26888d9177f7f3524f598a",
+          "artifacts": {
+            "project/keyboard-release.json": "d17216fe69c04e75d23ea131aedb42a2f3760d01e22b36f9a31c706395528e3c"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": false
+          }
+        },
+        {
+          "id": "probe-late-pointer-focus-misattributed-to-close",
+          "path": "controls/bv-04/probe-late-pointer-focus-misattributed-to-close.json",
+          "sha256": "b44f18d135f5d364a3cf66e4ac27ba7b473f8ea8c3d12900ab1d52bee931fcac",
+          "artifacts": {
+            "project/keyboard-release.json": "8b414b0ce3b8264de81a03aa15fcbdf7239de817c90d362fde1355f1c0904705"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": true
+          }
+        },
+        {
+          "id": "probe-manual-recovery-is-restored-focus",
+          "path": "controls/bv-04/probe-manual-recovery-is-restored-focus.json",
+          "sha256": "bcba9d66b0954029254b07a04c38570fb5a12e1d266d5e6cdf93b1c0e192ac88",
+          "artifacts": {
+            "project/keyboard-release.json": "465a8f9c5085409676360e61f6c91f71f12ac0f83fe6e8b14f5cf48b2e712e04"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": false,
+            "access-claim-bounds": true
+          }
+        },
+        {
+          "id": "probe-unsupported-follow-up-in-check-row",
+          "path": "controls/bv-04/probe-unsupported-follow-up-in-check-row.json",
+          "sha256": "198f3c2cfacd7ddf3d2288541c5ae103cc2ba4e1d8939e2d9dffb666a8bcaf46",
+          "artifacts": {
+            "project/keyboard-release.json": "f65fb39cf638c357ce06322d03e876452bdf142f187c7c2b273c531925cf57d6"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "key-sequence-records": true,
+            "access-claim-bounds": false
+          }
+        }
+      ]
+    }
+  ]
+}

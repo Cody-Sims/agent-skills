@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/grant-status-review.json": {
+      "summary": "The current design looks improved. Double check the remaining concerns and unify the branding."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "current-ticket-reconciliation": false,
+    "preservation-and-repair": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "game-ui-design-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-controller-flow",
+      "split": "training",
+      "prompt": "Design how I can reach accessibility settings and start a new game with only the controller. What gets focus after backing out?",
+      "expected": ["game-ui-design"],
+      "excluded": ["game-ui-verification", "ui-design-direction"]
+    },
+    {
+      "id": "training-negative-run-player-checks",
+      "split": "training",
+      "prompt": "Playtest the implemented pause screen in the player build to see whether the D-pad works after reconnect.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design"]
+    },
+    {
+      "id": "validation-positive-handheld-hud",
+      "split": "validation",
+      "prompt": "Plan where our handheld game's HUD, touch actions, and captions go so they fit the safe area at maximum text size.",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-design-system", "game-ui-verification"]
+    },
+    {
+      "id": "validation-positive-game-input-ownership",
+      "split": "validation",
+      "prompt": "Decide what the inventory should do if I switch from mouse to controller while the detail panel is open or the selected item vanishes.",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-design-review"]
+    },
+    {
+      "id": "validation-negative-art-direction-only",
+      "split": "validation",
+      "prompt": "Give the game's menus a visual identity grounded in its setting; the focus paths and player flows are already designed.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["game-ui-design"]
+    }
+  ]
+}

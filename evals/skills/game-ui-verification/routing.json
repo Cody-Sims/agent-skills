@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "game-ui-verification-routing",
+  "trials": 3,
+  "cases": [
+    {
+      "id": "training-positive-canvas-runtime",
+      "split": "training",
+      "prompt": "Playtest the running Phaser game and see whether the inventory panel clips the last item inside the canvas at 4:3.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["browser-ui-verification", "game-ui-design"]
+    },
+    {
+      "id": "training-negative-dom-host-only",
+      "split": "training",
+      "prompt": "Use a live browser to check keyboard focus and clipping on the game website's conventional HTML login page; do not launch the game.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["game-ui-verification"]
+    },
+    {
+      "id": "validation-positive-player-profile",
+      "split": "validation",
+      "prompt": "Verify in the Unity player build that I can open Settings, enlarge captions, close the menu, and resume with the controller at the narrowest supported display.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design", "ui-design-review"]
+    },
+    {
+      "id": "validation-positive-input-switch",
+      "split": "validation",
+      "prompt": "Capture game frames and action traces proving the button prompts refresh after remapping and reconnecting a controller in a paused scene.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["ui-design-review", "browser-ui-verification"]
+    },
+    {
+      "id": "validation-negative-design-only",
+      "split": "validation",
+      "prompt": "Specify the focus and back paths for the not-yet-built inventory preview.",
+      "expected": ["game-ui-design"],
+      "excluded": ["game-ui-verification"]
+    }
+  ]
+}

@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Document how to design discriminating paired skill comparisons in `AGENTS.md`,
+  `CONTRIBUTING.md`, and `docs/evaluations.md`: preregistration, sealed final
+  cases, explicit prompt contracts, oracle controls, a reply format that cannot
+  fail for unrelated reasons, and reporting every run. A tie, regression, or
+  invalid run is a finding, not a reason to change the test.
+- Upgrade `browser-ui-verification` and `ui-prototype-exploration` to `1.1.0`.
+  Cover local clipping, route-specific readiness, and matched browser
+  evidence, and compare complete web and game journeys through approved
+  production parity. Retain prior approval artifacts as history.
+
 ### Fixed
 
 - Document manual review by a sole maintainer without waiving validation,
@@ -48,6 +60,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add six experimental UI skills (`1.0.0`) for design direction, design contracts,
+  implementation, rendered critique, game UX, and game runtime verification,
+  the experimental `skill-eval-design` skill (`1.0.0`) for preregistered,
+  sealed, honestly reported paired skill evaluations, plus the
+  `ui-delivery@1.0.0` workflow pack and a read-only critic template.
+  On the [preregistered instrument](docs/provenance/ui-delivery.md#frozen-finals),
+  `browser-ui-verification`, `ui-design-system`, `game-ui-design`, and
+  `ui-design-review` met the paired decision rule. Five did not:
+  `game-ui-verification`, `ui-implementation-standards`, `ui-prototype-exploration`,
+  `ui-design-direction`, and `skill-eval-design`. Their experimental inclusion
+  under a maintainer safety exception is not measured uplift.
+  `skill-eval-design` will be repaired and evaluated in a separate preregistered
+  follow-up.
 - Add an offline evidence-lineage audit to `web-research-and-verification`
   (`1.2.1`), pinned by `research-to-backlog@1.0.1`. It distinguishes shared
   origins from independent corroboration in reviewed, versioned dossiers.

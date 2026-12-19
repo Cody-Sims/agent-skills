@@ -336,6 +336,52 @@
           "openai-codex"
         ]
       }
+    },
+    {
+      "name": "ui-delivery",
+      "version": "1.0.0",
+      "description": "Carries design-forward website and game UI from a canonical design contract through prototypes, implementation, rendered critique, and evidence-based completion.",
+      "skills": [
+        { "name": "ui-design-system", "version": "1.0.0" },
+        { "name": "ui-design-direction", "version": "1.0.0" },
+        { "name": "ui-prototype-exploration", "version": "1.1.0" },
+        { "name": "ui-implementation-standards", "version": "1.0.0" },
+        { "name": "ui-design-review", "version": "1.0.0" },
+        { "name": "verification-before-completion", "version": "1.4.1" }
+      ],
+      "handoffs": [
+        {
+          "from": "ui-design-system",
+          "to": "ui-design-direction",
+          "when": "Existing or newly documented design rules and their authoritative sources are identified."
+        },
+        {
+          "from": "ui-design-direction",
+          "to": "ui-prototype-exploration",
+          "when": "The brief and in-scope journey are agreed; for game UI, use game-ui-design to specify the player and input states before comparing variants."
+        },
+        {
+          "from": "ui-prototype-exploration",
+          "to": "ui-implementation-standards",
+          "when": "A prototype for the whole in-scope journey is approved and production implementation is authorized."
+        },
+        {
+          "from": "ui-implementation-standards",
+          "to": "ui-design-review",
+          "when": "The implemented change has fresh inspected evidence from browser-ui-verification for DOM, game-ui-verification for engine surfaces, or both for a hybrid change."
+        },
+        {
+          "from": "ui-design-review",
+          "to": "verification-before-completion",
+          "when": "Required rendered design findings are resolved and the latest scoped evidence is ready for final verification."
+        }
+      ],
+      "conflicts": [],
+      "installPolicy": {
+        "versionMatch": "exact",
+        "conflictAction": "reject",
+        "requiredRuntimes": ["claude-code", "github-copilot", "openai-codex"]
+      }
     }
   ],
   "removed": {}

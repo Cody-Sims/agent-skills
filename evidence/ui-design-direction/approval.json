@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "ui-design-direction",
+  "skillSha256": "9cce763270226bb865c0f7aa37bf2f3e08ec5cd212cf90674a58c0422229b315",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill develops a visual direction and experience brief grounded in the audience, real content and existing product, separating observed facts from proposed copy and unknowns, requiring visible terms and costs with no fabricated scarcity or coercive defaults, and gating directions on feasibility. This is an experimental entry under the maintainer's safety exception, not measured uplift: the preregistered final comparison regressed on the gate model, 97.22% baseline to 91.67% candidate (one assertion improved, three regressed), so the regression should be investigated before any promotion (docs/provenance/ui-delivery.md)."
+}

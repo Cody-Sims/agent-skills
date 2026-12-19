@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "ui-design-review",
+  "skillSha256": "1347950692760aa2f0f2f20d868fafc7fb1a0f7abdff8bb615876f5b92b5b06e",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The skill critiques rendered websites, apps and game interfaces for clarity, hierarchy, craft and task usability as a separate read-only pass, grounding each finding in an observation and keeping comprehension, feedback and recovery apart from taste and from running UAT or editing the interface. A preregistered paired comparison against no skill improved the gate model from 80.56% to 88.89% with the strong model tied at 91.67%, and the maintainer's blind review of the question-bearing replicate passed; the instrument was text-only and is described in docs/provenance/ui-delivery.md."
+}

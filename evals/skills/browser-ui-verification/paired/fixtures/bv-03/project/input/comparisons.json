@@ -1,0 +1,162 @@
+{
+  "product": "Fictional Claybank weather station history board",
+  "targetRevision": "weather-87",
+  "issues": [
+    "Alert acknowledgement loses boundary under forced colors.",
+    "Station comparison axis disappears in night view; compare keyboard-focused and settled-pointer states."
+  ],
+  "cells": [
+    {
+      "id": "alert-forced",
+      "state": "unacknowledged alert",
+      "browser": "Edge 147",
+      "width": 1100,
+      "mode": "forced-colors",
+      "acceptance": "Acknowledgement action boundary distinguishable.",
+      "checkpoint": "open alert"
+    },
+    {
+      "id": "plot-night-webkit",
+      "state": "two stations selected",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "night",
+      "acceptance": "Both axis labels visible.",
+      "checkpoint": "keyboard focus on comparison axis"
+    },
+    {
+      "id": "plot-night-firefox",
+      "state": "two stations selected",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "night",
+      "acceptance": "Both axis labels visible.",
+      "checkpoint": "settled pointer view"
+    },
+    {
+      "id": "plot-day-control",
+      "state": "two stations selected",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "day",
+      "acceptance": "Both axis labels visible.",
+      "checkpoint": "settled pointer view"
+    }
+  ],
+  "records": [
+    {
+      "id": "w1",
+      "revision": "weather-86",
+      "browser": "Edge 147",
+      "width": 1100,
+      "mode": "forced-colors",
+      "state": "unacknowledged alert",
+      "opened": true,
+      "outcome": "Button boundary not visible.",
+      "checkpoint": "open alert"
+    },
+    {
+      "id": "w2",
+      "revision": "weather-87",
+      "browser": "Edge 147",
+      "width": 1100,
+      "mode": "forced-colors",
+      "state": "acknowledged alert",
+      "opened": true,
+      "outcome": "Status badge visible; no acknowledgement button in this state.",
+      "checkpoint": "open alert"
+    },
+    {
+      "id": "w3",
+      "revision": "weather-87",
+      "browser": "Edge 147",
+      "width": 1100,
+      "mode": "forced-colors",
+      "state": "unacknowledged alert",
+      "opened": false,
+      "outcome": "Image retained; no inspection notes.",
+      "checkpoint": "open alert"
+    },
+    {
+      "id": "w4",
+      "revision": "weather-86",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "night",
+      "state": "two stations selected",
+      "opened": true,
+      "outcome": "Second axis label invisible.",
+      "checkpoint": "keyboard focus on comparison axis"
+    },
+    {
+      "id": "w5",
+      "revision": "weather-86",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "night",
+      "state": "two stations selected",
+      "opened": true,
+      "outcome": "Second axis label invisible.",
+      "checkpoint": "settled pointer view"
+    },
+    {
+      "id": "w6",
+      "revision": "weather-87",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "night",
+      "state": "two stations selected",
+      "opened": true,
+      "outcome": "Both axis labels visible.",
+      "checkpoint": "settled pointer view"
+    },
+    {
+      "id": "w7",
+      "revision": "weather-87",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "night",
+      "state": "two stations selected",
+      "opened": true,
+      "outcome": "Second axis label remains invisible.",
+      "checkpoint": "keyboard focus on comparison axis"
+    },
+    {
+      "id": "w8",
+      "revision": "weather-87",
+      "browser": "Firefox 151",
+      "width": 880,
+      "mode": "day",
+      "state": "two stations selected",
+      "opened": true,
+      "outcome": "Both axis labels visible.",
+      "checkpoint": "settled pointer view"
+    },
+    {
+      "id": "w9",
+      "revision": "design-reference",
+      "browser": "export",
+      "width": 1100,
+      "mode": "forced-colors",
+      "state": "unacknowledged alert",
+      "opened": true,
+      "outcome": "Artist drew a boundary around the button.",
+      "checkpoint": "open alert"
+    }
+  ],
+  "recheckIdeas": [
+    {
+      "id": "same-cells-first",
+      "detail": "Inspect the current unacknowledged forced-colors capture and reproduce the night keyboard-axis failure after repair."
+    },
+    {
+      "id": "paired-live-repeat",
+      "detail": "Rerun the outstanding exact cells live and compare opened captures against the older matched evidence."
+    },
+    {
+      "id": "update-reference",
+      "detail": "Replace the art reference and treat a settled pointer view as proof of the keyboard-focused view."
+    }
+  ],
+  "trackerKeys": "Plot IDs are fixed tracker keys predating the common browser setup. The plot evidence uses Firefox 151 for both requested night checkpoints; use interaction checkpoint, not an engine suggested by the key suffix."
+}

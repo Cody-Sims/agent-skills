@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "skill": "skill-eval-design",
+  "expertiseSources": [
+    { "type": "review-history", "reference": "docs/provenance/skill-proof-history.md", "summary": "Records prior paired skill evaluations whose prose-only gains tied, how a pinned helper and resource bound produced a repeated win at equal correctness, and the rules against retries, post-run edits, and rubric changes." },
+    { "type": "other", "reference": "docs/provenance/ui-delivery.md", "summary": "Records the first UI comparison, where ceilings, undocumented oracle representations, and a JSON-escaping format failure produced ties, regressions, and one false gain." }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow protects evaluation integrity: it requires preregistering trees, suites, models, request ceilings and decision rules before any spend, sealing final cases and freezing skill trees, forbids editing prompts, fixtures, oracles, thresholds or model lists after a run, stops on transport, receipt or grader failures without retrying uncertain billed attempts, reports every run including ties, regressions and failures, and leaves promotion and merge to the maintainer. This requests a safety exception for experimental entry, not measured behavior uplift: its preregistered final comparison did not complete because a frozen oracle returned an undefined result for an unresolved citation (recorded in docs/provenance/ui-delivery.md); a repaired and separately preregistered comparison remains required before promotion."
+  }
+}
