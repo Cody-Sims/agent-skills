@@ -216,6 +216,18 @@
         "commit": "a94790e8fcfa293c29942796d76999f120c53aee"
       }
     },
+    "local-session-coordination": {
+      "status": "active",
+      "license": "MIT",
+      "lastReviewedAt": "2026-12-19",
+      "reviewDueAt": "2027-12-19",
+      "origin": {
+        "type": "first-party",
+        "repository": "https://github.com/Cody-Sims/agent-skills",
+        "ref": "149168b83cc7caf9471c5777c8399a793f0c4cd0",
+        "commit": "149168b83cc7caf9471c5777c8399a793f0c4cd0"
+      }
+    },
     "parallel-worktree-delivery": {
       "status": "active",
       "license": "MIT",

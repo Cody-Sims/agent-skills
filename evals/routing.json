@@ -438,6 +438,20 @@
       "excluded": ["session-handoff-and-recovery"]
     },
     {
+      "id": "independent-local-writers",
+      "split": "validation",
+      "prompt": "Two independent agent sessions share one local Git repository. Reserve each session's worktree, paths, and shared test database before edits so disjoint tasks can continue.",
+      "expected": ["local-session-coordination"],
+      "excluded": ["parallel-worktree-delivery", "session-handoff-and-recovery"]
+    },
+    {
+      "id": "single-lead-not-a-peer-ledger",
+      "split": "training",
+      "prompt": "Dispatch a fresh parallel Git worktree fleet from this lead session for three approved independent jobs, then merge them one by one after verification.",
+      "expected": ["parallel-worktree-delivery"],
+      "excluded": ["local-session-coordination"]
+    },
+    {
       "id": "plan-sealed-skill-comparison",
       "split": "training",
       "prompt": "Plan a paired comparison of our revised skill against its previous release on two models, with sealed final cases, oracle controls, and a preregistered decision rule.",

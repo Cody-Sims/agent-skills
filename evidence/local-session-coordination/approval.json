@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "maintainer-approval",
+  "skill": "local-session-coordination",
+  "skillSha256": "798d430e792b42f5cb837f301d1d0f5595585cfbc680e2055aa137c24db00951",
+  "reviewedAt": "2026-12-19",
+  "reviewer": "Cody-Sims",
+  "reviewedCommit": "43acc32b027e25ba11cc981d253ddc5c265a174b",
+  "reviewedEvidence": [
+    "evidence/local-session-coordination/validation.json",
+    "evals/contributions/local-session-coordination.json"
+  ],
+  "decision": "approved-for-experimental-entry",
+  "rationale": "The maintainer reviewed this candidate and its evidence and explicitly approved Experimental entry under the safety exception. The deterministic checks exercise local claim conflict and stale-owner safeguards, not live model uplift. The maintainer authorized a draft with the existing local test failures disclosed; required GitHub checks and protected merge still apply."
+}

@@ -1148,6 +1148,108 @@
       ]
     },
     {
+      "name": "local-session-coordination",
+      "description": "Coordinates separate agent sessions editing the same Git repository on one machine. Use when independent sessions may duplicate work, collide across worktrees, or need to claim files and shared resources before editing; not for resuming a single session, assigning tracker issues alone, or dispatching a lead session's subagents.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tier": "experimental",
+      "maturity": {
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/local-session-coordination/validation.json",
+            "sha256": "d69da25e0310698878759499ed87734cf4af9337f900809cb0b2f2aa8f5beac0",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/local-session-coordination/approval.json",
+            "sha256": "c5f2f09a1172bcd4d55ef9ff6ce3b5170fc205fa907416259e8b78ebca135f13",
+            "recordedAt": "2026-12-19"
+          }
+        ]
+      },
+      "discovery": {
+        "category": "delivery",
+        "tags": [
+          "agent-coordination",
+          "claims",
+          "git",
+          "parallel-work",
+          "worktrees"
+        ],
+        "inputs": [
+          {
+            "type": "peer-task-scopes",
+            "description": "Same-host repository worktrees, approved tasks, dependency milestones, and exclusive paths and resources."
+          }
+        ],
+        "outputs": [
+          {
+            "type": "local-claim-status",
+            "description": "Recorded task grants, active conflicts, ready dependent work, and handoff status."
+          }
+        ],
+        "risk": {
+          "level": "medium",
+          "factors": [
+            "concurrent-writers",
+            "local-state"
+          ]
+        },
+        "runtimeCompatibility": [
+          {
+            "runtime": "claude-code",
+            "status": "conditional",
+            "notes": "Requires trusted same-host Git worktrees and Node.js 22.13 or later with SQLite support."
+          },
+          {
+            "runtime": "github-copilot",
+            "status": "conditional",
+            "notes": "Requires trusted same-host Git worktrees and Node.js 22.13 or later with SQLite support; not for cloud sessions."
+          },
+          {
+            "runtime": "openai-codex",
+            "status": "conditional",
+            "notes": "Requires trusted same-host Git worktrees and Node.js 22.13 or later with SQLite support."
+          }
+        ],
+        "relatedSkills": [
+          "issue-backlog-authoring",
+          "parallel-worktree-delivery",
+          "planning-and-task-breakdown",
+          "session-handoff-and-recovery"
+        ],
+        "conflictingSkills": [],
+        "examplePrompts": [
+          "Two Copilot sessions on this Mac are touching the same repository. Check what each one owns before we both start editing.",
+          "Our separate agents have different worktrees, but their tests share the same local database. Keep their work moving without racing on it.",
+          "Another session already owns the parser. Block just that edit and keep the independent docs task moving."
+        ]
+      },
+      "lifecycle": {
+        "status": "active",
+        "license": "MIT",
+        "lastReviewedAt": "2026-12-19",
+        "reviewDueAt": "2027-12-19",
+        "origin": {
+          "type": "first-party",
+          "repository": "https://github.com/Cody-Sims/agent-skills",
+          "ref": "149168b83cc7caf9471c5777c8399a793f0c4cd0",
+          "commit": "149168b83cc7caf9471c5777c8399a793f0c4cd0"
+        }
+      },
+      "path": "skills/local-session-coordination",
+      "skillFile": "skills/local-session-coordination/SKILL.md",
+      "sha256": "72344517459b63404a085e46e34011d705d2cd6e36886d89d59c898d4ec813be",
+      "resources": [
+        "references/ledger.md",
+        "scripts/coordination.mjs"
+      ]
+    },
+    {
       "name": "parallel-worktree-delivery",
       "description": "Executes multi-agent Git worktree fleets with exclusive ownership, dependency waves, serialized integration, and merge gates. Use when delivering independent streams on separate branches/worktrees; not for task planning alone, one small change, or GitHub-hosted cloud agents.",
       "version": "1.4.0",

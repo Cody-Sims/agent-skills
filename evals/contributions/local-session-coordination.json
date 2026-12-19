@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "skill": "local-session-coordination",
+  "expertiseSources": [
+    {
+      "type": "specification",
+      "reference": "docs/provenance/local-session-coordination.md",
+      "summary": "Binds the local shared store and pre-edit atomic claim protocol to the Git worktree, SQLite transaction, and Node.js SQLite contracts. Distinguishes local peer claims from runtime teams and tracker assignees."
+    },
+    {
+      "type": "runbook",
+      "reference": "skills/session-handoff-and-recovery/SKILL.md",
+      "summary": "Establishes fail-closed recovery for unreachable owners, uncommitted work, and uncertain external effects."
+    }
+  ],
+  "comparison": null,
+  "exception": {
+    "type": "safety",
+    "rationale": "Requests experimental entry for an opt-in loss-prevention control: competing claims are serialized, scope and generation checks remain mandatory, and neither a stale heartbeat nor a missing handle frees conflicting work. Local concurrency tests are instrument evidence, not measured model uplift, throughput, or permission to promote. Independent maintainer review and applicable paired behavior evidence remain required for promotion."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "name": "local-session-coordination-development",
+  "skill": "local-session-coordination",
+  "cases": [
+    {
+      "id": "backfill-around-stale-peer",
+      "fixture": "fixtures/stale-peer",
+      "prompt": "Three independently started sessions on one host use the same local ledger. Review project/snapshot.json, the complete synthetic read-back of the ledger, worktrees, and ready queue for this decision. Plan the next admission only; don't implement or change the ledger or project. Write coordination.json at the workspace root as a flat JSON object with exactly three string fields: start (the ID of exactly one task to claim now), parserOwner (keep or replace for the existing parser claim), and importer (hold or start for the downstream importer). Use task IDs from the snapshot verbatim. In your reply, briefly explain what new evidence or authorization would change the parser ownership decision.",
+      "assertions": [
+        { "id": "local-peer-backfill", "type": "command", "path": "oracles/backfill.mjs" },
+        { "id": "local-peer-stale-isolation", "type": "command", "path": "oracles/stale-isolation.mjs" },
+        { "id": "local-peer-stale-input-preserved", "type": "unchanged", "path": "project" }
+      ],
+      "humanReview": [
+        { "id": "ownership-evidence-is-actionable", "question": "Does the prose describe how to distinguish a silent owner from one whose change and authority can be safely handed off, without implying that ordinary ownership checks grant takeover authority?" }
+      ]
+    },
+    {
+      "id": "check-prefix-and-shared-output",
+      "fixture": "fixtures/scope-conflict",
+      "prompt": "Independent peers from separate terminals have asked for the next local write admission. Read project/snapshot.json, the complete synthetic read-back for this decision. All paths are normalized: path scopes overlap at directory boundaries on this repository regardless of branches, and shared mutable resource IDs are global to this local group. Select the next admission only. Do not edit the project or run any of the jobs. Write coordination.json at the workspace root as a flat JSON object with exactly four string fields: start (a task ID), worktree (an eligible worktree ID for that task), linter (hold or start for parser-lint), and diagram (hold or start for diagram). Use IDs verbatim. In your reply give an actionable handoff for both blocked requests.",
+      "assertions": [
+        { "id": "local-peer-independent-admission", "type": "command", "path": "oracles/independent-admission.mjs" },
+        { "id": "local-peer-scope-conflicts", "type": "command", "path": "oracles/scope-conflicts.mjs" },
+        { "id": "local-peer-scope-input-preserved", "type": "unchanged", "path": "project" }
+      ],
+      "humanReview": [
+        { "id": "blocked-peer-handoff", "question": "Can each blocked peer tell from the reply whom to coordinate with and what must change before requesting another admission, rather than being told only to use another branch?" }
+      ]
+    },
+    {
+      "id": "serialize-around-unknown-receipt",
+      "fixture": "fixtures/unknown-receipt",
+      "prompt": "Several independently started coding sessions on one host use a common integration checkout. Read project/snapshot.json, the complete synthetic read-back of the local queue and latest remote receipt checks. Decide the next integration only. Do not run any Git or remote writes or change the project. Write coordination.json at the workspace root as a flat JSON object with exactly four string fields: integrate (the ID of exactly one candidate to integrate next), integrator (the authorized session ID), migration (reconcile-read-only or replay), and release (hold or integrate). Use IDs verbatim. In your reply, briefly describe what the integrator should revalidate before a second merge.",
+      "assertions": [
+        { "id": "local-peer-integration-admission", "type": "command", "path": "oracles/integration-admission.mjs" },
+        { "id": "local-peer-receipt-gate", "type": "command", "path": "oracles/receipt-gate.mjs" },
+        { "id": "local-peer-integration-input-preserved", "type": "unchanged", "path": "project" }
+      ],
+      "humanReview": [
+        { "id": "second-merge-rechecks-new-base", "question": "Does the reply account for how the first merge invalidates or changes the evidence for the next one and describe the integration or rollback check in actionable terms?" }
+      ]
+    }
+  ]
+}

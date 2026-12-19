@@ -1,0 +1,25 @@
+{
+  "integration": {
+    "workspace": "wt-integration",
+    "authorizedSession": "morgan",
+    "concurrentSlots": 1,
+    "clean": true,
+    "currentBase": "base-7"
+  },
+  "candidates": [
+    { "id": "docs", "owner": "river", "validatedBase": "base-7", "checks": "pass", "needs": [] },
+    { "id": "fixtures", "owner": "lee", "validatedBase": "base-7", "checks": "pass", "needs": [] },
+    { "id": "release", "owner": "casey", "validatedBase": "base-7", "checks": "pass", "needs": ["migration"] }
+  ],
+  "effects": [
+    {
+      "id": "migration",
+      "lastAttempt": "timed out after submission",
+      "retrySafe": false,
+      "outcome": "unknown",
+      "operationId": "synthetic-migration-72",
+      "lastReceiptLookup": "no conclusive result",
+      "allowedNextCheck": "read-only receipt or status lookup"
+    }
+  ]
+}

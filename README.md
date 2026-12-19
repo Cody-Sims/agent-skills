@@ -111,6 +111,7 @@ command surface.
 | `game-ui-verification` | Playtests engine-rendered HUD and menus across supported profiles using inspected frames, bounds, and input traces. |
 | `git-and-pr-workflow` | Guides Git branching, atomic commits, rebasing, conflict resolution, worktrees, pull request descriptions, PR review-thread resolution, promotion PRs, and safely finishing a branch. |
 | `issue-backlog-authoring` | Verifies candidate findings adversarially, deduplicates against open and recently closed issues, decomposes XL epics into verifiable S/M issues, enforces concurrent-agent claim hygiene, and verifies post-merge closure. |
+| `local-session-coordination` | Coordinates independent local sessions with atomic worktree, file, and resource claims; backfills disjoint work and protects stale ownership. |
 | `parallel-worktree-delivery` | Orchestrates multi-agent worktree fleets with exclusive ownership, rolling slot backfill, compact worker gate contracts, one-branch-at-a-time integration, conflict handling, and post-merge gates. |
 | `planning-and-task-breakdown` | Decomposes an approved specification into small, ordered, dependency-aware tasks with acceptance criteria and verification commands, and flags safely parallelizable work. |
 | `product-discovery` | Plans customer interviews and synthesizes evidence into jobs, opportunities, and ethical assumption tests without inventing validation. |

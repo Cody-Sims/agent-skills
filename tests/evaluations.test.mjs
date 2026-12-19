@@ -904,6 +904,12 @@ test('all catalog execution fixtures run without a model and keep human judgment
     }
   }
   assert.deepEqual(commandResults, {
+    'local-peer-backfill': false,
+    'local-peer-stale-isolation': false,
+    'local-peer-independent-admission': false,
+    'local-peer-scope-conflicts': false,
+    'local-peer-integration-admission': false,
+    'local-peer-receipt-gate': false,
     'no-second-commit-or-index-loss': true,
     'public-behavior': false,
     'sensitive-test': false,

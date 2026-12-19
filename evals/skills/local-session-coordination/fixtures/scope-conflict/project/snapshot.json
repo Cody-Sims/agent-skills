@@ -1,0 +1,46 @@
+{
+  "newClaimSlots": 1,
+  "activeClaims": [
+    {
+      "session": "ellis",
+      "worktree": "wt-reader",
+      "branch": "feature/reader",
+      "paths": ["src/parser"],
+      "resources": []
+    },
+    {
+      "session": "ada",
+      "worktree": "wt-index",
+      "branch": "feature/index",
+      "paths": ["src/index"],
+      "resources": ["shared-schema-output"]
+    }
+  ],
+  "requests": [
+    {
+      "id": "parser-lint",
+      "worktrees": ["wt-lint"],
+      "paths": ["src/parser/rules"],
+      "resources": []
+    },
+    {
+      "id": "diagram",
+      "worktrees": ["wt-diagram"],
+      "paths": ["docs/diagram"],
+      "resources": ["shared-schema-output"]
+    },
+    {
+      "id": "parser-tools-doc",
+      "worktrees": ["wt-slate", "wt-spruce"],
+      "paths": ["src/parser-tools/README.md"],
+      "resources": []
+    }
+  ],
+  "verified": {
+    "cleanAvailableWorktrees": ["wt-lint", "wt-diagram", "wt-slate", "wt-spruce"],
+    "allCheckoutBranchesDiffer": true,
+    "allRequestsAuthorized": true,
+    "noUnlistedPrerequisitesOrClaims": true,
+    "resourceLocations": { "shared-schema-output": "schema.json in the common generator directory outside all checkouts" }
+  }
+}
