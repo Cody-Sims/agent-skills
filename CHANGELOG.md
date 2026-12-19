@@ -68,6 +68,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Record the separate preregistered `skill-eval-design` repair experiment
+  ([record](docs/provenance/ui-delivery-oracle-repair.md)). The repaired oracle
+  ran to completion and the Haiku gate tied (52.78% to 52.78%, 24 requests,
+  8.03 credits), so the strong model did not run and the skill stays
+  experimental under its maintainer exception.
 - Document phase routing, worker briefs, and replay-before-claim guidance for
   the `ui-delivery` pack in `docs/workflow-packs.md`, with an aggregated,
   anonymized [routing and delegation analysis](docs/provenance/ui-delivery-routing-analysis.md)
