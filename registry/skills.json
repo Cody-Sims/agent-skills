@@ -113,7 +113,7 @@
     {
       "name": "browser-ui-verification",
       "description": "Verifies rendered web interfaces in a live browser across desktop and mobile viewports, capturing runtime telemetry and inspecting screenshots for layout and visual defects. Use when running visual UAT, checking responsive overflow, console or network errors, accessibility, or prototype parity; not for backend-only unit tests, frontend feature implementation, or general CLI completion checks.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
@@ -208,7 +208,7 @@
       },
       "path": "skills/browser-ui-verification",
       "skillFile": "skills/browser-ui-verification/SKILL.md",
-      "sha256": "59d354467947bea8f547a248ebc5d1290c25690076ff7362a84570bbd01ac5d8",
+      "sha256": "fdec4326bc84daf48ee8bed85454e93df6729386f685574d2e6c8490b2ae03c6",
       "resources": [
         "references/uat-checklist.md"
       ]

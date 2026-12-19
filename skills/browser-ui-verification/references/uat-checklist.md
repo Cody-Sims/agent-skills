@@ -17,13 +17,15 @@ when conducting a multi-route sweep, mobile layout check, or parity review.
 
 - Confirm the exact target URL, running branch or build revision, and whether
   assets are built from current source.
-- Probe both the frontend document endpoint and required backend/API health or
-  data endpoints before starting browser capture.
+- For each route or state, probe its frontend document and any required backend
+  health or data endpoints before verifying it.
 - Record browser engine and version (for example, Chromium, WebKit/Safari, or
   Firefox) when browser-specific rendering is in scope.
-- Stop and report **blocked** if headless browser binaries, driver permissions,
-  target services, or seeded fixtures are unavailable. Never substitute unit
-  tests or static source review for live browser evidence.
+- If a service or fixture is unavailable, mark the dependent checks **blocked**
+  and continue checks whose prerequisites are ready. Withhold an overall pass
+  when any required check is blocked. Stop the sweep only when a shared
+  prerequisite, such as browser tooling or driver access, prevents every check.
+  Never substitute unit tests or static source review for live browser evidence.
 
 ## Viewport and responsive layout sweep
 

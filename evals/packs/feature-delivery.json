@@ -3,7 +3,7 @@
   "name": "feature-delivery-composition",
   "version": "1.7.1",
   "source": {
-    "registrySha256": "fda39a896a60ac010ffac4969da6d58a6e74b580147ac23eadab629037aa8cf0",
+    "registrySha256": "11b05c598bcc17da11bda3113ca24bfa5428ee8e950958b12510475dc7e8b97c",
     "memberTreeSha256": "6ed04f4a1db87cd9f6ad22dc7d8cc17f5b06a19f3d4508ed803d6ed8aa60ebc3",
     "suitePath": "evals/packs/feature-delivery.json"
   },
