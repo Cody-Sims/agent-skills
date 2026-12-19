@@ -68,6 +68,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Document phase routing, worker briefs, and replay-before-claim guidance for
+  the `ui-delivery` pack in `docs/workflow-packs.md`, with an aggregated,
+  anonymized [routing and delegation analysis](docs/provenance/ui-delivery-routing-analysis.md)
+  of recent real sessions. Observational only; no skill changed.
 - Add six experimental UI skills (`1.0.0`) for design direction, design contracts,
   implementation, rendered critique, game UX, and game runtime verification,
   the experimental `skill-eval-design` skill (`1.0.0`) for preregistered,
