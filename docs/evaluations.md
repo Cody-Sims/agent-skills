@@ -146,7 +146,10 @@ fabricated a 40-point gain. Plan against those failures.
 ### Plan before spending
 
 1. Preregister the candidate and previous-release skill trees, suites, models,
-   case counts, request ceiling, and decision rule. Save the runner's dry-run
+   the distinct task and repeat counts, request ceiling, primary outcome, and
+   decision rule. Pick the deployment-relevant gate model and smallest
+   worthwhile gain before seeing any development outcomes. Name critical
+   regressions that veto a positive aggregate. Save the offline preflight
    output before the first request.
 2. Split the cases. **Development** cases may be run, read, and used to revise
    the skill. **Final** cases are authored without any model output for that
@@ -162,6 +165,10 @@ fabricated a 40-point gain. Plan against those failures.
 - Give every case a realistic trap that a careful, unguided strong model could
   miss and that the skill's procedure prevents. A baseline that already passes
   every assertion cannot show uplift; report that tie instead of reshaping it.
+- Include cases where the skill should act and similar cases where it should
+  not. Keep known misses as regression guards; use independently authored
+  capability tasks to assess improvement. A known-better synthetic control can
+  validate the instrument, not demonstrate live skill uplift.
 - Calibrate difficulty on development cases only. Never keep or drop a case
   because of how a model answered it, and never score cases that were selected
   from the same baseline run.
@@ -178,13 +185,52 @@ fabricated a 40-point gain. Plan against those failures.
   equality and undocumented allowlists unless the prompt demands exactness.
 - Ship controls with each case: at least two distinct valid answers that pass,
   one mutation per assertion that fails exactly that assertion, and a naive
-  answer that fails. Record their hashes.
+  answer that fails. Probe validly formatted but incorrect answers, including
+  missing, ambiguous, or unresolved references where applicable. These should
+  score `passed: false`, not abort grading. Record the control manifest hash.
 - Have someone other than the author try to write valid answers the oracle
   rejects, invalid answers it accepts, and prompt readings the author did not
   intend, and scan oracle code for forbidden capabilities. Fix findings before
   the freeze, never after a run.
 - Prefer objective oracles. Use human review for subjective quality only, and ask
   about reasoning and actionability rather than re-checking oracle keys.
+
+#### Replay controls before running an adapter
+
+```bash
+npm run --silent eval:preflight -- --suite suite.json --controls controls.json
+```
+
+The controls file uses `"schemaVersion": 1` and a `"cases"` object keyed by
+every case ID in the suite. Each case lists controls with a unique `id`, a
+`kind`, and `fails` (the exact assertion IDs expected to fail). Optional `text`
+sets the reply; optional `files` maps portable workspace-relative paths to
+UTF-8 file bodies. Both default to empty. For a `supported` assertion, a
+negative control could look like:
+
+```json
+{
+  "id": "unresolved-ref",
+  "kind": "probe",
+  "files": {"project/review.json": "{\"source\":\"unknown\",\"note\":\"verified\"}"},
+  "fails": ["supported"]
+}
+```
+
+Each case requires two distinct `valid` outputs with no failures, a `mutation`
+that fails only each targeted assertion, and a `naive` output that fails at
+least one assertion. Optional `probe` controls must fail their listed
+assertions. Controls use the same fixture setup, isolated workspace, and
+grader as normal evaluations, but no model adapter. Grader errors, unexpected
+passes, and unexpected failures stop the preflight with the case and control ID.
+This tests only the supplied examples; reviewers still judge whether the
+alternatives and failure modes are meaningful. Only run suites with trusted
+setup and grader code.
+
+Pass the same `--controls controls.json` to `npm run eval` to make the check a
+gate in the live invocation. Record suite, fixture, oracle, and control hashes
+with the preregistration. `--controls` is optional for existing invocations
+that do not have a control manifest.
 
 ### Keep the instrument honest
 
@@ -202,14 +248,35 @@ fabricated a 40-point gain. Plan against those failures.
 
 ### Report the evidence at its real strength
 
-- Give assertions improved and regressed per case, not only rates.
-- State the sample. One reply per arm per case is weak evidence about variance.
+- Give assertions improved and regressed per case, not only rates. Report
+  candidate-only and baseline-only full-task passes and whether wins repeat on
+  distinct tasks. A full-task pass here means all automated assertions passed;
+  blind human review is separate.
+- State the sample in distinct tasks and repeat trials. Repeats measure
+  variation on the same task, not breadth. A tie is not proof of equivalence or
+  non-regression beyond the observed sample.
 - State what was not measured, such as browser rendering, device behavior, real
   file edits, native skill selection, or realized token savings.
 - Prose-only skills often tie on strong models. Wins accepted in this
   repository also came from pinned deterministic helpers and resource bounds at
   equal correctness ([history](provenance/skill-proof-history.md)). A tie is a
   finding, not a reason to change the test or promote the skill.
+
+```bash
+npm run --silent eval:report -- --suite suite.json --result result.json
+```
+
+The report groups repeated tasks by prompt, fixture, setup, and the complete
+assertion contract. It describes a completed paired artifact, not statistical
+significance or promotion readiness. Check the experiment record for faults
+the result schema does not record, such as a runner's format voids. Keep
+stopped or invalid runs in that record; do not turn them into missing or
+zero-valued task outcomes.
+See [the UI comparison history](provenance/ui-delivery.md#frozen-finals) for a
+12-trial example with only four distinct tasks per skill. For background, see
+[Anthropic's agent-eval guidance](https://www.anthropic.com/research/demystifying-evals-for-ai-agents),
+[EvalPlus](https://arxiv.org/abs/2305.01210), and
+[research on holdout reuse](https://proceedings.neurips.cc/paper/2015/hash/bad5f33780c42f2588878a9d07405083-Abstract.html).
 
 ## Adapter Protocol
 
