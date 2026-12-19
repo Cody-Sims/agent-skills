@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Document manual review by a sole maintainer without waiving validation,
+  promotion evidence, or automated workflow protections.
 - Review draft specifications by reading the text instead of attempting delivery
   gates. Use the authorized session handoff facility without probing writes to
   checkpoints whose permissions have not been established.

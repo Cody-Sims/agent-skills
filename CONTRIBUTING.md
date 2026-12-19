@@ -91,11 +91,23 @@ Add `evals/contributions/<skill-name>.json` using
 sources and either an independently reviewed comparison artifact with positive
 uplift or a requested safety/compliance exception. Comparison artifacts must be
 contained local files, match the skill and declared rates, pass the result
-schema, and contain no pending human review. CODEOWNERS and branch protection
-provide trusted maintainer approval rather than self-declared manifest names.
-Pull-request CI detects
-changed paths under `skills/` and rejects a missing, malformed, or non-uplifting
-manifest with an actionable diagnostic.
+schema, and contain no pending human review. A manifest cannot grant approval.
+Pull-request CI detects changed paths under `skills/` and rejects missing,
+malformed, or non-uplifting comparison evidence unless a valid exception applies.
+
+### Manual review with one maintainer
+
+A second maintainer is not required for a manual change. The sole maintainer
+may review agent-produced work and evidence, even when the pull request was
+opened under the maintainer's account. Record the decision on the pull request
+from the maintainer's authenticated account, citing the exact head commit and
+the evidence reviewed. Review again when the head changes. An agent's report,
+automated review, or self-declared approval does not count.
+
+Do not submit a GitHub approval on your own pull request or skip required checks.
+The maintainer retains the merge decision. Existing repository rules still
+apply, and this path does not waive behavior, routing, runtime, or maturity
+evidence or authorize automated promotion.
 
 ## Tier lifecycle
 
