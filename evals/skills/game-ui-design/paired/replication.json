@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "skill": "game-ui-design",
+  "replicas": 3,
+  "replayReplicas": 2,
+  "original": {
+    "name": "game-ui-design-round-two-final",
+    "rawSuiteSha256": "2878c97a750853bacefb1401b46aaa418d02beb6023cdf6ee0ee56d7124fcf89",
+    "outputsSha256": "e4e22f9967e5c74b4608fbcae64097479112e509cb596f0171e6f2edbc118d88"
+  },
+  "replicated": {
+    "name": "game-ui-design-round-two-final-x3",
+    "rawSuiteSha256": "e9c0922a1ad16acfffeac9e3b9c78c59b5327af6d61a8c41823e3c897937ec81",
+    "outputsSha256": "4728e467bfb0a6898b0cebe3fe4e251454966f44ff4ecbbabecc387dfc1ec4a6"
+  },
+  "manifestSha256": "ec4b5abb5e2a27138f679a94aea496709b99190709d8ba3ec8285ff68c1c8b44",
+  "manifestEntry": {
+    "name": "game-ui-design-round-two-final-x3",
+    "caseCount": 12,
+    "assertionCount": 24,
+    "humanReviewCount": 2,
+    "rawSuiteSha256": "e9c0922a1ad16acfffeac9e3b9c78c59b5327af6d61a8c41823e3c897937ec81",
+    "oracleTreeSha256": "bf70f9dcd32034861f3a083896cd6d9304690c111511ce2a1d4fbc0b551afe71",
+    "controlCount": 24,
+    "controlReplays": 48
+  },
+  "oracleValidationSha256": "443375016f71f880d03274a1048df49eb47cdfec69bec35dfa18b915c298089d",
+  "treeHashes": {
+    "fixtures": "8ad348e1cb9a0bb9f52ab5f30b018c94fc42258c4ef732e320edbc5bbb021fcf",
+    "oracles": "bf70f9dcd32034861f3a083896cd6d9304690c111511ce2a1d4fbc0b551afe71",
+    "controls": "1e103d3a77bb81ecfdb3e197526b857467c8cea844270f366bee126396c54ad1"
+  }
+}

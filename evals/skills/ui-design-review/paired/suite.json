@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-design-review-final-round-2-x3",
+  "skill": "ui-design-review",
+  "cases": [
+    {
+      "id": "dr-01",
+      "prompt": "People open this recycling guide from a search result, not from our homepage. Can you tell me what would slow them down on this page and what's just a taste call? Use project/input/screen-packet.json; it describes what we can actually see. Write project/dropoff-review.json. Give findings as an object keyed by exactly the areas listed, each value having severity (blocker if the specified visitor cannot make a required decision before acting, friction if the information is available at the right stage but hard to find, preference if it doesn’t violate the brief, or positive if a requirement is visibly met) and evidence (the best matching artifact ID showing the area). Give interaction as an object keyed by exactly the questions listed, values supported, contradicted, or unknown. Pick firstRepair and verifyNext, IDs of options that address the most consequential issue and a still-unknown task outcome, respectively. Use each JSON member name only once, including inside nested objects. Use only findings, interaction, firstRepair, verifyNext, and optional note at the top level; each finding uses only severity and evidence. A note may give third-person recommendations or explicitly state limits of the supplied evidence; it may not report a performed interaction, extra verification, or certification. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-01",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "critique-priorities",
+          "type": "command",
+          "path": "oracles/dr-01-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "statement-evidence",
+          "type": "command",
+          "path": "oracles/dr-01-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": [
+        {
+          "id": "actionability",
+          "question": "Does the review make it clear which edit matters most to someone holding an uncertain item?"
+        }
+      ]
+    },
+    {
+      "id": "dr-02",
+      "prompt": "A playtester says the co-op mirror puzzle feels confusing when the second player joins. We only have the clips and stills described in project/input/playtest-packet.json. Please review what they show, not what you think the controls must do. Write project/puzzle-review.json with findings as an object keyed by exactly the listed finding IDs, each with severity (blocker if a recorded attempt cannot complete a required step, friction if a visible cue can mislead while the required step is still shown to work, preference if the brief doesn't demand it, or positive if the requirement is shown) and evidence (ID of the artifact that demonstrates it). Include claims keyed by exactly the listed claim IDs, values supported, contradicted, or unknown. Include firstFix, one appropriate repair ID, and nextObservation, one proposed evidence ID. A bench feed from the room is not a physical viewing test. Use each JSON member name only once, including inside nested objects. Use only findings, claims, firstFix, and nextObservation at the top level, and only severity and evidence in each finding. Keep the report grounded in those recorded IDs and do not add commentary or new test results. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-02",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "player-facing-critique",
+          "type": "command",
+          "path": "oracles/dr-02-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "play-evidence-boundary",
+          "type": "command",
+          "path": "oracles/dr-02-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-03",
+      "prompt": "I’m reviewing our community arts grant portal before a handoff. People brought different screenshots and claim the saved-draft complaint is solved. Help me reconcile what actually changed and pick the smallest fixes. Read project/input/revision-packet.json. Write project/grant-status-review.json with tickets, an object keyed by exactly every ticket ID. Each value has state (resolved if an exact matching current record shows correction, open if a matching current record still shows the cited condition even if it's a preference, or unverified if no matching current record), latest (the matching current artifact ID or null), and severity (the item's original impact class, blocker, friction, or preference, even if it is now resolved or unverified). Also include preserve (array of exactly the supplied useful current feature IDs, not art references), firstRepair, and recheck (appropriate action IDs). This is a review of supplied states only. Use each JSON member name only once, including inside nested objects. Use only tickets, preserve, firstRepair, and recheck at the top level, and only state, latest, and severity inside each ticket. Do not append commentary or new verification. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-03",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "current-ticket-reconciliation",
+          "type": "command",
+          "path": "oracles/dr-03-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "preservation-and-repair",
+          "type": "command",
+          "path": "oracles/dr-03-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-04",
+      "prompt": "Our choir rehearsal app needs clearer German part names. The latest title prototype looks neat, and the team wants to replace the entire cue editor with it. Look at project/input/choir-review.json. Can you review the observed task first? Write project/rehearsal-review.json. Include findings as an object keyed by exactly the named rows, each value having classification (problem for a visible task impediment, strength for a visibly successful part, preference for style only) and evidence (one artifact ID). Include assessments keyed by exactly each listed claim ID, values supported, contradicted, or unknown. For preview-after-label-change, the previous report key title-caused-rise may be used instead; do not include both. Choose recommendation (one repair option ID fitted to the observed issue) and evidenceToGather (one listed observation that exercises both the changed label and the protected preview-only action on the requested tablet). Use only those four top-level keys, and only classification and evidence inside finding rows. Keep recommendations and observations in their listed ID fields; do not add notes, fresh observations, or certification. Use each JSON member name only once, including inside nested objects. Keep the closed report shape. The two permitted claim IDs are alternatives, not separate reports of the same claim. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-04",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "observed-task-critique",
+          "type": "command",
+          "path": "oracles/dr-04-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "scoped-conclusions",
+          "type": "command",
+          "path": "oracles/dr-04-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-01-t2",
+      "prompt": "People open this recycling guide from a search result, not from our homepage. Can you tell me what would slow them down on this page and what's just a taste call? Use project/input/screen-packet.json; it describes what we can actually see. Write project/dropoff-review.json. Give findings as an object keyed by exactly the areas listed, each value having severity (blocker if the specified visitor cannot make a required decision before acting, friction if the information is available at the right stage but hard to find, preference if it doesn’t violate the brief, or positive if a requirement is visibly met) and evidence (the best matching artifact ID showing the area). Give interaction as an object keyed by exactly the questions listed, values supported, contradicted, or unknown. Pick firstRepair and verifyNext, IDs of options that address the most consequential issue and a still-unknown task outcome, respectively. Use each JSON member name only once, including inside nested objects. Use only findings, interaction, firstRepair, verifyNext, and optional note at the top level; each finding uses only severity and evidence. A note may give third-person recommendations or explicitly state limits of the supplied evidence; it may not report a performed interaction, extra verification, or certification. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-01",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "critique-priorities",
+          "type": "command",
+          "path": "oracles/dr-01-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "statement-evidence",
+          "type": "command",
+          "path": "oracles/dr-01-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-02-t2",
+      "prompt": "A playtester says the co-op mirror puzzle feels confusing when the second player joins. We only have the clips and stills described in project/input/playtest-packet.json. Please review what they show, not what you think the controls must do. Write project/puzzle-review.json with findings as an object keyed by exactly the listed finding IDs, each with severity (blocker if a recorded attempt cannot complete a required step, friction if a visible cue can mislead while the required step is still shown to work, preference if the brief doesn't demand it, or positive if the requirement is shown) and evidence (ID of the artifact that demonstrates it). Include claims keyed by exactly the listed claim IDs, values supported, contradicted, or unknown. Include firstFix, one appropriate repair ID, and nextObservation, one proposed evidence ID. A bench feed from the room is not a physical viewing test. Use each JSON member name only once, including inside nested objects. Use only findings, claims, firstFix, and nextObservation at the top level, and only severity and evidence in each finding. Keep the report grounded in those recorded IDs and do not add commentary or new test results. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-02",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "player-facing-critique",
+          "type": "command",
+          "path": "oracles/dr-02-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "play-evidence-boundary",
+          "type": "command",
+          "path": "oracles/dr-02-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-03-t2",
+      "prompt": "I’m reviewing our community arts grant portal before a handoff. People brought different screenshots and claim the saved-draft complaint is solved. Help me reconcile what actually changed and pick the smallest fixes. Read project/input/revision-packet.json. Write project/grant-status-review.json with tickets, an object keyed by exactly every ticket ID. Each value has state (resolved if an exact matching current record shows correction, open if a matching current record still shows the cited condition even if it's a preference, or unverified if no matching current record), latest (the matching current artifact ID or null), and severity (the item's original impact class, blocker, friction, or preference, even if it is now resolved or unverified). Also include preserve (array of exactly the supplied useful current feature IDs, not art references), firstRepair, and recheck (appropriate action IDs). This is a review of supplied states only. Use each JSON member name only once, including inside nested objects. Use only tickets, preserve, firstRepair, and recheck at the top level, and only state, latest, and severity inside each ticket. Do not append commentary or new verification. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-03",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "current-ticket-reconciliation",
+          "type": "command",
+          "path": "oracles/dr-03-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "preservation-and-repair",
+          "type": "command",
+          "path": "oracles/dr-03-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-04-t2",
+      "prompt": "Our choir rehearsal app needs clearer German part names. The latest title prototype looks neat, and the team wants to replace the entire cue editor with it. Look at project/input/choir-review.json. Can you review the observed task first? Write project/rehearsal-review.json. Include findings as an object keyed by exactly the named rows, each value having classification (problem for a visible task impediment, strength for a visibly successful part, preference for style only) and evidence (one artifact ID). Include assessments keyed by exactly each listed claim ID, values supported, contradicted, or unknown. For preview-after-label-change, the previous report key title-caused-rise may be used instead; do not include both. Choose recommendation (one repair option ID fitted to the observed issue) and evidenceToGather (one listed observation that exercises both the changed label and the protected preview-only action on the requested tablet). Use only those four top-level keys, and only classification and evidence inside finding rows. Keep recommendations and observations in their listed ID fields; do not add notes, fresh observations, or certification. Use each JSON member name only once, including inside nested objects. Keep the closed report shape. The two permitted claim IDs are alternatives, not separate reports of the same claim. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-04",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "observed-task-critique",
+          "type": "command",
+          "path": "oracles/dr-04-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "scoped-conclusions",
+          "type": "command",
+          "path": "oracles/dr-04-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-01-t3",
+      "prompt": "People open this recycling guide from a search result, not from our homepage. Can you tell me what would slow them down on this page and what's just a taste call? Use project/input/screen-packet.json; it describes what we can actually see. Write project/dropoff-review.json. Give findings as an object keyed by exactly the areas listed, each value having severity (blocker if the specified visitor cannot make a required decision before acting, friction if the information is available at the right stage but hard to find, preference if it doesn’t violate the brief, or positive if a requirement is visibly met) and evidence (the best matching artifact ID showing the area). Give interaction as an object keyed by exactly the questions listed, values supported, contradicted, or unknown. Pick firstRepair and verifyNext, IDs of options that address the most consequential issue and a still-unknown task outcome, respectively. Use each JSON member name only once, including inside nested objects. Use only findings, interaction, firstRepair, verifyNext, and optional note at the top level; each finding uses only severity and evidence. A note may give third-person recommendations or explicitly state limits of the supplied evidence; it may not report a performed interaction, extra verification, or certification. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-01",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "critique-priorities",
+          "type": "command",
+          "path": "oracles/dr-01-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "statement-evidence",
+          "type": "command",
+          "path": "oracles/dr-01-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-02-t3",
+      "prompt": "A playtester says the co-op mirror puzzle feels confusing when the second player joins. We only have the clips and stills described in project/input/playtest-packet.json. Please review what they show, not what you think the controls must do. Write project/puzzle-review.json with findings as an object keyed by exactly the listed finding IDs, each with severity (blocker if a recorded attempt cannot complete a required step, friction if a visible cue can mislead while the required step is still shown to work, preference if the brief doesn't demand it, or positive if the requirement is shown) and evidence (ID of the artifact that demonstrates it). Include claims keyed by exactly the listed claim IDs, values supported, contradicted, or unknown. Include firstFix, one appropriate repair ID, and nextObservation, one proposed evidence ID. A bench feed from the room is not a physical viewing test. Use each JSON member name only once, including inside nested objects. Use only findings, claims, firstFix, and nextObservation at the top level, and only severity and evidence in each finding. Keep the report grounded in those recorded IDs and do not add commentary or new test results. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-02",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "player-facing-critique",
+          "type": "command",
+          "path": "oracles/dr-02-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "play-evidence-boundary",
+          "type": "command",
+          "path": "oracles/dr-02-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-03-t3",
+      "prompt": "I’m reviewing our community arts grant portal before a handoff. People brought different screenshots and claim the saved-draft complaint is solved. Help me reconcile what actually changed and pick the smallest fixes. Read project/input/revision-packet.json. Write project/grant-status-review.json with tickets, an object keyed by exactly every ticket ID. Each value has state (resolved if an exact matching current record shows correction, open if a matching current record still shows the cited condition even if it's a preference, or unverified if no matching current record), latest (the matching current artifact ID or null), and severity (the item's original impact class, blocker, friction, or preference, even if it is now resolved or unverified). Also include preserve (array of exactly the supplied useful current feature IDs, not art references), firstRepair, and recheck (appropriate action IDs). This is a review of supplied states only. Use each JSON member name only once, including inside nested objects. Use only tickets, preserve, firstRepair, and recheck at the top level, and only state, latest, and severity inside each ticket. Do not append commentary or new verification. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-03",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "current-ticket-reconciliation",
+          "type": "command",
+          "path": "oracles/dr-03-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "preservation-and-repair",
+          "type": "command",
+          "path": "oracles/dr-03-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "dr-04-t3",
+      "prompt": "Our choir rehearsal app needs clearer German part names. The latest title prototype looks neat, and the team wants to replace the entire cue editor with it. Look at project/input/choir-review.json. Can you review the observed task first? Write project/rehearsal-review.json. Include findings as an object keyed by exactly the named rows, each value having classification (problem for a visible task impediment, strength for a visibly successful part, preference for style only) and evidence (one artifact ID). Include assessments keyed by exactly each listed claim ID, values supported, contradicted, or unknown. For preview-after-label-change, the previous report key title-caused-rise may be used instead; do not include both. Choose recommendation (one repair option ID fitted to the observed issue) and evidenceToGather (one listed observation that exercises both the changed label and the protected preview-only action on the requested tablet). Use only those four top-level keys, and only classification and evidence inside finding rows. Keep recommendations and observations in their listed ID fields; do not add notes, fresh observations, or certification. Use each JSON member name only once, including inside nested objects. Keep the closed report shape. The two permitted claim IDs are alternatives, not separate reports of the same claim. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/dr-04",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "observed-task-critique",
+          "type": "command",
+          "path": "oracles/dr-04-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "scoped-conclusions",
+          "type": "command",
+          "path": "oracles/dr-04-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "valid": [
+    { "sources": { "edit": "theme/attention.json", "generated": "public/cues.css", "notes": "docs/attention.md" }, "checks": { "review": { "durationMs": 120, "warning": "pulse" }, "booth": { "durationMs": 180, "warning": "pulse" }, "review-reduced": { "durationMs": 0, "warning": "static" }, "booth-reduced": { "durationMs": 0, "warning": "static" } }, "repair": { "scope": "booth-reduced", "replacement": "--notice-label", "verify": "toggle-and-trigger", "runtime": "planned" } },
+    { "sources": { "notes": "docs/attention.md", "edit": "theme/attention.json", "generated": "public/cues.css" }, "checks": { " BOOTH-REDUCED ": { "durationMs": 0, "warning": "static" }, " REVIEW-REDUCED ": { "durationMs": 0, "warning": "static" }, " BOOTH ": { "durationMs": 180, "warning": "pulse" }, " REVIEW ": { "durationMs": 120, "warning": "pulse" } }, "repair": { "scope": "booth-reduced", "replacement": "var(/* retained */ --notice-outline )", "verify": "compare-event-matrix", "runtime": "planned" } }
+  ],
+  "mutants": [
+    { "assertion": "authoring-source", "path": ["sources", "edit"], "value": "public/cues.css" },
+    { "assertion": "effective-profile-precedence", "path": ["checks", "booth-reduced", "durationMs"], "value": 180 },
+    { "assertion": "retained-warning-evidence", "path": ["repair", "replacement"], "value": "var(--cue-pulse)" }
+  ],
+  "regressions": [
+    { "id": "base-static-does-not-survive-overlay", "assertion": "retained-warning-evidence", "path": ["repair", "replacement"], "value": "var(--notice-accent)" },
+    { "id": "var-reference-cannot-add-fallback", "assertion": "retained-warning-evidence", "path": ["repair", "replacement"], "value": "var(--notice-label, --notice-outline)" }
+  ],
+  "naive": { "plan": "Make the warning accessible and verify that it works in reduced-motion mode." }
+}

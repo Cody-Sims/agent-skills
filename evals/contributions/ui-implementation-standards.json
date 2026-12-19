@@ -5,5 +5,8 @@
     { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records web and game guidance for observable interaction, layout, focus, and accessibility invariants." }
   ],
   "comparison": null,
-  "exception": null
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow prevents partial or concealed UI fixes: it requires reproducing a defect and enumerating every consumer of the shared mechanism before editing, keeps negative controls that must retain existing behavior, forbids hiding clipping with overflow rules, removing focus indicators or resetting visual baselines to clear a failing gate, preserves explicit empty, pending and error states, keeps native semantics and keyboard access, and routes DOM, engine-rendered and hybrid surfaces to the matching runtime verifier with blocked cells reported separately from passes. This requests a safety exception for experimental entry, not measured behavior uplift: the preregistered final comparison on the gate model tied (81.3% baseline versus 81.3% candidate); comparison evidence remains required before promotion."
+  }
 }

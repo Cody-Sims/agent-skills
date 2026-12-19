@@ -65,6 +65,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the experimental `skill-eval-design` skill (`1.0.0`) for preregistered,
   sealed, honestly reported paired skill evaluations, plus the
   `ui-delivery@1.0.0` workflow pack and a read-only critic template.
+  On the [preregistered instrument](docs/provenance/ui-delivery.md#frozen-finals),
+  `browser-ui-verification`, `ui-design-system`, `game-ui-design`, and
+  `ui-design-review` met the paired decision rule. Five did not:
+  `game-ui-verification`, `ui-implementation-standards`, `ui-prototype-exploration`,
+  `ui-design-direction`, and `skill-eval-design`. Their experimental inclusion
+  under a maintainer safety exception is not measured uplift.
+  `skill-eval-design` will be repaired and evaluated in a separate preregistered
+  follow-up.
 - Add an offline evidence-lineage audit to `web-research-and-verification`
   (`1.2.1`), pinned by `research-to-backlog@1.0.1`. It distinguishes shared
   origins from independent corroboration in reviewed, versioned dossiers.

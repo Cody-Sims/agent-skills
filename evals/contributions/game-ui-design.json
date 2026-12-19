@@ -4,6 +4,12 @@
   "expertiseSources": [
     { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records Xbox and Game Accessibility Guidelines for navigation, cue redundancy, readability, and control alternatives." }
   ],
-  "comparison": null,
+  "comparison": {
+    "baseline": "no-skill",
+    "artifact": "evals/results/game-ui-design-paired-claude-haiku-5.5.json",
+    "suite": "evals/skills/game-ui-design/paired/suite.json",
+    "baselinePassRate": 0.7916666666666666,
+    "candidatePassRate": 0.875
+  },
   "exception": null
 }

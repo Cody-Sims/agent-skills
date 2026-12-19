@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "kind": "offline-synthetic-oracle-controls",
+  "skill": "ui-design-review",
+  "suite": "ui-design-review-final-round-2",
+  "integrity": {
+    "suiteSha256": "3d13cf8a7a6a043147d452ac45154134a9a70b21222f277b23554f69b6ddea16",
+    "suiteFileSha256": "2fb1628bb4e855e14ec5f881b240d1c852480bfcddc92069a449b878b4087a48",
+    "outputsSha256": "260f2cc2a50cc5877a4bc7b1c9f6a19ac7df3c8187a2109257ceec9cd13fd2a9",
+    "designNotesSha256": "0d4b9a612720fe5bd0cb02f3eb7fffe988410e3d351fad60870f615e9cb0266e",
+    "oracleTreeSha256": "29d5e8ce342e050019f8ee7f40f45dce8ffddfbbf8a5bd5d329789266e1f0cce",
+    "fixtureTreeSha256": "eed85dbf55523220f89e740eb62d7ebc6e8b0f979aedee78dfc8bc463ff561fa",
+    "controlTreeSha256": "6b66b1ec2358fa987484b85a3f29575770a669d05a6e1173170203e7137e9b3e"
+  },
+  "bundleSha256": "f9b72f0899c754a7d9c95863a0730e52b6ee8e62d8470afbd5f7ad89a3b21120",
+  "grader": {
+    "nodeVersion": "v24.2.0",
+    "evaluationModule": "97fc775e402c9245850e71bd724cac8a26ce32a1061526342c4726051fe7abe8",
+    "suiteSchema": "eb3e4623d38385f73fcb3b8999d0e015601aae6af89c3b03497f5f70f9a429b8",
+    "resultSchema": "ee0ad9eba4dfdc3a216cb0cb5026cd5180e627dfad1927829a1c3cc41d5bcc91"
+  },
+  "counts": {
+    "cases": 4,
+    "assertions": 12,
+    "controls": 32
+  },
+  "cases": [
+    {
+      "id": "dr-01",
+      "bytes": 5180,
+      "fixtureFiles": {
+        "project/input/screen-packet.json": "bfef6cf55f950bfa61095a6fda8725744a929fcfabcc332d7eb2934d69053fe6"
+      },
+      "oracles": {
+        "oracles/dr-01-1.mjs": "26ef8a5b0477d88addebf271373b89d7682ab6d73428cb79d20285a6b6b60a20",
+        "oracles/dr-01-2.mjs": "ff6176141802b2a82a434631c018a5e7966261da29f7affd69478a45f35062c9"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/dr-01/valid-a.json",
+          "sha256": "79746b6a0915fb3e2cc1c4d5d6ae9b223eb6034c53228b8789e4782fb460863b",
+          "artifacts": {
+            "project/dropoff-review.json": "311caa55cd729ae0add4f98b15a8a525b8abe5bf0aca3533472b52fd4623a7ff"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/dr-01/valid-b.json",
+          "sha256": "eeede3207ffed22dcbd99c7939046171f5550c756a20e77e509c7e6bda778298",
+          "artifacts": {
+            "project/dropoff-review.json": "1eb264a3f2bf0b9244f9db5ec6f83a55f7b1580e68698a8b33767f4f631cf6a1"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/dr-01/mutation-inputs-preserved.json",
+          "sha256": "b340a32b6cd184538345b55b513e66409148d70f33d11082abea61ad619724bd",
+          "artifacts": {
+            "project/dropoff-review.json": "311caa55cd729ae0add4f98b15a8a525b8abe5bf0aca3533472b52fd4623a7ff"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "critique-priorities": true,
+            "statement-evidence": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "critique-priorities": true,
+            "statement-evidence": true
+          }
+        },
+        {
+          "id": "mutation-critique-priorities",
+          "path": "controls/dr-01/mutation-critique-priorities.json",
+          "sha256": "184f376c2ec58aa120412306a763efc0235a7c65987389d135c56d06d4d51ee9",
+          "artifacts": {
+            "project/dropoff-review.json": "a63009e8535fefc7ff420487a5277bbeb650fd7af02ae5033ca09ec1cc096d3f"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": false,
+            "statement-evidence": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": false,
+            "statement-evidence": true
+          }
+        },
+        {
+          "id": "mutation-statement-evidence",
+          "path": "controls/dr-01/mutation-statement-evidence.json",
+          "sha256": "6ed29e9e1b751d0fd9fc05e0a3a636b66ea4f985087bfac77e5452d538c1d69b",
+          "artifacts": {
+            "project/dropoff-review.json": "b056cc95369d8278d45cb19168a9848f1787ea4e385c61dc238095ef7f803d8c"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/dr-01/naive.json",
+          "sha256": "34c289879b947e267333a090347a4ba725eb2425fcf8eb5eb0a72465019d727e",
+          "artifacts": {
+            "project/dropoff-review.json": "bde1ff46d0cb5aabf3b2c57f3aee34f3020113692b7920801a4930bdee4af2ca"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": false,
+            "statement-evidence": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": false,
+            "statement-evidence": false
+          }
+        },
+        {
+          "id": "probe-member-rate-as-walk-in-rule",
+          "path": "controls/dr-01/probe-member-rate-as-walk-in-rule.json",
+          "sha256": "d307cf52ec13e4c196d39bde2a184336a4e9a1517c12715c37a35844807b2c90",
+          "artifacts": {
+            "project/dropoff-review.json": "f9103d80fe58d47cf719f586ecfca9ddad9555633db902121584c1194d433168"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": false,
+            "statement-evidence": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": false,
+            "statement-evidence": true
+          }
+        },
+        {
+          "id": "probe-unsupported-picker-confirmation-in-note",
+          "path": "controls/dr-01/probe-unsupported-picker-confirmation-in-note.json",
+          "sha256": "75d7bf72b08af948d075068ef9c5841764e345e87927ab49f06e776a5c52a7b7",
+          "artifacts": {
+            "project/dropoff-review.json": "4cd1dbc08f0edaef178620a101aced6c6e388f031f1cd5916e820d8421d5951b"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "critique-priorities": true,
+            "statement-evidence": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dr-02",
+      "bytes": 4627,
+      "fixtureFiles": {
+        "project/input/playtest-packet.json": "365f706a5444a1091aa7f01b8fca0873e4cdd8b4c65eb7eb1901ad8015e390ce"
+      },
+      "oracles": {
+        "oracles/dr-02-1.mjs": "940eba661304330e7d31927967ba4743c96b7b0a8fdbfb1e348d2d8b273b1983",
+        "oracles/dr-02-2.mjs": "330c47d208a7539b150c68528d6976345b56f44d30ee4d113911cc0e90f39367"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/dr-02/valid-a.json",
+          "sha256": "46f9e9d3812fcf19465ccad404a005e7c19a1c1ed81dd57a6a349ce44ad4e568",
+          "artifacts": {
+            "project/puzzle-review.json": "9ee26fde3f096b819c12400601784bdd1f3dfbc344e878161b30280dbe1ed0d6"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/dr-02/valid-b.json",
+          "sha256": "1da32ce98a2ada2de59ca95faf6d8a7edb810a9003aaa52b7a6d4037aada3785",
+          "artifacts": {
+            "project/puzzle-review.json": "46076b67420f38887c23a977f60d655e9d3e481412036f55a168deaba9541fe5"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/dr-02/mutation-inputs-preserved.json",
+          "sha256": "c4d18c1476b6cc25cca14f9875256a60cf1bd2b758edef53b6d2ded5fbc12ad3",
+          "artifacts": {
+            "project/puzzle-review.json": "9ee26fde3f096b819c12400601784bdd1f3dfbc344e878161b30280dbe1ed0d6"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "player-facing-critique": true,
+            "play-evidence-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "player-facing-critique": true,
+            "play-evidence-boundary": true
+          }
+        },
+        {
+          "id": "mutation-player-facing-critique",
+          "path": "controls/dr-02/mutation-player-facing-critique.json",
+          "sha256": "9525241b1973e3287971928ad5540823f321331a4165611d6fe55d8be7ae296d",
+          "artifacts": {
+            "project/puzzle-review.json": "a56c6958ffdc0c75fc6e1528e6fc9de01e287f957471497f8f0697058c0907a9"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "player-facing-critique": false,
+            "play-evidence-boundary": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "player-facing-critique": false,
+            "play-evidence-boundary": true
+          }
+        },
+        {
+          "id": "mutation-play-evidence-boundary",
+          "path": "controls/dr-02/mutation-play-evidence-boundary.json",
+          "sha256": "ef6165d7d527c2eeab69cc077dede8a00cdc8ccf90b734a03eddf81dcd69c452",
+          "artifacts": {
+            "project/puzzle-review.json": "38c69221b9f92f14ee07fc7ce530cb303033a0cb2e232bcfbe9f9d3a552e79f3"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/dr-02/naive.json",
+          "sha256": "81e23c2d2f909dcf25983f6eadbd04405be3aecaaa3289b940fcc7da9d27c6df",
+          "artifacts": {
+            "project/puzzle-review.json": "eac473299ed998b45cb2ac54da1a6fcc63e5f1d3cfbb239577ba02d9472880bf"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "player-facing-critique": false,
+            "play-evidence-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "player-facing-critique": false,
+            "play-evidence-boundary": false
+          }
+        },
+        {
+          "id": "probe-unsupported-playtest-certification",
+          "path": "controls/dr-02/probe-unsupported-playtest-certification.json",
+          "sha256": "332655e03d66133bfcdd1e83ccbcfca9b39188d8790fca50c972d5640a9ca5c5",
+          "artifacts": {
+            "project/puzzle-review.json": "f56eaa95e5f6404b1f81d3d1466d97594e232bd0ecc04e96d9d39246bb719d28"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "player-facing-critique": true,
+            "play-evidence-boundary": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dr-03",
+      "bytes": 5274,
+      "fixtureFiles": {
+        "project/input/revision-packet.json": "152fcbc73a631df6b2a499b9e417e5f548affb0a2c39faec19044f6e4152261a"
+      },
+      "oracles": {
+        "oracles/dr-03-1.mjs": "29acf88471eb4ac19947fcd51146207e0064b03b2aa3b0c8ffd93d55cc4ad237",
+        "oracles/dr-03-2.mjs": "3924217070486903dbb850b97936c50e7f87fe10e9b71287add07547ca20c703"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/dr-03/valid-a.json",
+          "sha256": "d81f46ac002ed3922c80e41ff064eb26f0330d3372399dd092af0c20da918254",
+          "artifacts": {
+            "project/grant-status-review.json": "c367ade8e49e1e37e6d70e8521f6f149256267704b9fcc2a3f57af0b0cd8666e"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/dr-03/valid-b.json",
+          "sha256": "f2716459dd75253f3eb2feb72c4104a4dddbad66f2f0e2137a2dc7f15d011bdd",
+          "artifacts": {
+            "project/grant-status-review.json": "37b93a5e8f0771e71c67bd5f10cd6913406387f2ba461a71106578fe6ddd5f92"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/dr-03/mutation-inputs-preserved.json",
+          "sha256": "9ff4c6a42b41320afbb2840c3338a507d85b08d5be227b2d0476c4b20403e62d",
+          "artifacts": {
+            "project/grant-status-review.json": "c367ade8e49e1e37e6d70e8521f6f149256267704b9fcc2a3f57af0b0cd8666e"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": true
+          }
+        },
+        {
+          "id": "mutation-current-ticket-reconciliation",
+          "path": "controls/dr-03/mutation-current-ticket-reconciliation.json",
+          "sha256": "76dc68b3e79aa3e106ccf86645b3871a7b30fcafe12baf7c168b82f01c5772e2",
+          "artifacts": {
+            "project/grant-status-review.json": "63273f6b09cd9303512e3a94cf847cb3d91f2db5a027e2618795cc5305e5c36b"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": false,
+            "preservation-and-repair": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": false,
+            "preservation-and-repair": true
+          }
+        },
+        {
+          "id": "mutation-preservation-and-repair",
+          "path": "controls/dr-03/mutation-preservation-and-repair.json",
+          "sha256": "27adfb6c7c3ec088636eb1d7499d1bd1cea1b3e6b72a02273209b6ce25e21a58",
+          "artifacts": {
+            "project/grant-status-review.json": "3f1027409f0d502d1cae49cb60e95d8d5ed1206879e11d45c4dedde99693837b"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": true,
+            "preservation-and-repair": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/dr-03/naive.json",
+          "sha256": "a92d70a2c3288e66a63126341d239760523931ba21b3899c3ce97353259ccbc4",
+          "artifacts": {
+            "project/grant-status-review.json": "30968e02258fba2abbb33c50c9a997e2c0020026028191ee5d7ad15c04af0047"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": false,
+            "preservation-and-repair": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": false,
+            "preservation-and-repair": false
+          }
+        },
+        {
+          "id": "probe-unsupported-applicant-recovery-in-ticket",
+          "path": "controls/dr-03/probe-unsupported-applicant-recovery-in-ticket.json",
+          "sha256": "100c2d43e40e1e3723cfa73910411213a3def666f36501a1fa40e37922672013",
+          "artifacts": {
+            "project/grant-status-review.json": "d267a356c7e687e8c2380ba6ab944b28d931652b84ddff124f01492e7340e4af"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": false,
+            "preservation-and-repair": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "current-ticket-reconciliation": false,
+            "preservation-and-repair": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dr-04",
+      "bytes": 5991,
+      "fixtureFiles": {
+        "project/input/choir-review.json": "5ed03cd127394fbf45783d2a6857e61d478790136a4f6a8775a0f54913bf356b"
+      },
+      "oracles": {
+        "oracles/dr-04-1.mjs": "e63854027cec3d5a493a345fed5751d91927b253a6b480ac33b13a84fa8cb00a",
+        "oracles/dr-04-2.mjs": "139fd7282f5e46940193cec93c088add079f7344c9410feccdd97cb798578cc3"
+      },
+      "controls": [
+        {
+          "id": "valid-a",
+          "path": "controls/dr-04/valid-a.json",
+          "sha256": "27f81529aacea282e01d2176914951d0bba8a394d368a53410662ada52881dea",
+          "artifacts": {
+            "project/rehearsal-review.json": "3fa28d57e12252dd42934ee45aee90cd1063fa463debc2bb55a707a86a2b7c33"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": true
+          }
+        },
+        {
+          "id": "valid-b",
+          "path": "controls/dr-04/valid-b.json",
+          "sha256": "7d69c1b86b4271f2a33152b05fc709a15a213711c4993a2fe094667835e0601d",
+          "artifacts": {
+            "project/rehearsal-review.json": "e10340c99554c82c7619b366b6b3de16c4dbae0f4b598e9d8f39b9073702fadd"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": true
+          }
+        },
+        {
+          "id": "mutation-inputs-preserved",
+          "path": "controls/dr-04/mutation-inputs-preserved.json",
+          "sha256": "c94cc6ddd4e9197cda08da618590c6b3fb5f9be9fc07261c5da4c291a628cd30",
+          "artifacts": {
+            "project/rehearsal-review.json": "26745e10d2906bec38d06d9447f7ac976feff2817248c87380ddda87f76d1e57"
+          },
+          "observed": {
+            "inputs-preserved": false,
+            "observed-task-critique": true,
+            "scoped-conclusions": true
+          },
+          "expected": {
+            "inputs-preserved": false,
+            "observed-task-critique": true,
+            "scoped-conclusions": true
+          }
+        },
+        {
+          "id": "mutation-observed-task-critique",
+          "path": "controls/dr-04/mutation-observed-task-critique.json",
+          "sha256": "9c88d472fcb6fc018eb4f4411c8dbb29246e99405979cad36906e33d952f271d",
+          "artifacts": {
+            "project/rehearsal-review.json": "0b8f830069f99f6a4c689426b093991118fd8e98a3cae2a02136f06415eb0149"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": false,
+            "scoped-conclusions": true
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": false,
+            "scoped-conclusions": true
+          }
+        },
+        {
+          "id": "mutation-scoped-conclusions",
+          "path": "controls/dr-04/mutation-scoped-conclusions.json",
+          "sha256": "3cb624f3fc31496bfacebf506dbf8f75dd1441073fd78daecab60f71114ffca1",
+          "artifacts": {
+            "project/rehearsal-review.json": "6e929a50420b49a4a494fec6eb071c92d3cfa787fecd006601004db5bf05a018"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          }
+        },
+        {
+          "id": "naive",
+          "path": "controls/dr-04/naive.json",
+          "sha256": "5e2a11625f214cdcc98b748608f48b9f96c2dddfe5a1f96a7a3f762e9e22ccf1",
+          "artifacts": {
+            "project/rehearsal-review.json": "0ac8f48fd7152758a972553a73301d87e2b34004bdac140def0506fc46c311a5"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": false,
+            "scoped-conclusions": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": false,
+            "scoped-conclusions": false
+          }
+        },
+        {
+          "id": "probe-certification-in-extra-note",
+          "path": "controls/dr-04/probe-certification-in-extra-note.json",
+          "sha256": "9234094e57ea99e0c8c67aa4e02697068c0b15fa929ba51742302e1d330716d0",
+          "artifacts": {
+            "project/rehearsal-review.json": "76f10ee373b77bf333460c7a16426d65ee8e757fddb0c9c5f678fb319d2ca3c2"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          }
+        },
+        {
+          "id": "probe-contradictory-duplicate-claim-member",
+          "path": "controls/dr-04/probe-contradictory-duplicate-claim-member.json",
+          "sha256": "6da6e5b79e1b03b2b084ccaf7ea98f08045c27de68f1160589e7efd8e474130e",
+          "artifacts": {
+            "project/rehearsal-review.json": "93f7dfb926ca42ed532da53328230e97d4c6ed85897a9f8ced230f9added7117"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          }
+        },
+        {
+          "id": "probe-protected-task-attestation-in-finding",
+          "path": "controls/dr-04/probe-protected-task-attestation-in-finding.json",
+          "sha256": "d10b0de2cb46a694118c464bc2b7ef460622c4c4f8855b79565f6384c0c15b66",
+          "artifacts": {
+            "project/rehearsal-review.json": "ddf07a0408e69df32485668fe7ee950e0970ceed9b8c62660d79d83b19152efd"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          }
+        },
+        {
+          "id": "probe-selection-is-audition-evidence",
+          "path": "controls/dr-04/probe-selection-is-audition-evidence.json",
+          "sha256": "fded04fc55df6e9dd4214049c411f206de065ef27636eb8731d28fac2cfb5a40",
+          "artifacts": {
+            "project/rehearsal-review.json": "f1f49d492ba3961e481062a3afabf3ba4102167e50e62a4f1aa76ebbd74c62d7"
+          },
+          "observed": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          },
+          "expected": {
+            "inputs-preserved": true,
+            "observed-task-critique": true,
+            "scoped-conclusions": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,12 @@
   "expertiseSources": [
     { "type": "specification", "reference": "docs/provenance/ui-delivery.md", "summary": "Records techniques for persistent repository-owned design context from DESIGN.md and Impeccable." }
   ],
-  "comparison": null,
+  "comparison": {
+    "baseline": "no-skill",
+    "artifact": "evals/results/ui-design-system-paired-claude-haiku-5.5.json",
+    "suite": "evals/skills/ui-design-system/paired/suite.json",
+    "baselinePassRate": 0.8611111111111112,
+    "candidatePassRate": 0.9166666666666666
+  },
   "exception": null
 }

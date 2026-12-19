@@ -1,0 +1,38 @@
+{
+  "files": {
+    "project/rehearsal-review.json": {
+      "findings": {
+        "part-scan": {
+          "classification": "problem",
+          "evidence": "c1"
+        },
+        "current-cue": {
+          "classification": "strength",
+          "evidence": "c2"
+        },
+        "save-result": {
+          "classification": "strength",
+          "evidence": "c3"
+        },
+        "title-style": {
+          "classification": "preference",
+          "evidence": "c4"
+        }
+      },
+      "recommendation": "wrap-the-part-labels",
+      "assessments": {
+        "truncation-remains": "supported",
+        "visible-save-feedback": "supported",
+        "save-persists": "unknown",
+        "preview-after-label-change": "supported"
+      },
+      "evidenceToGather": "randomize-title-only"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "observed-task-critique": true,
+    "scoped-conclusions": false
+  }
+}

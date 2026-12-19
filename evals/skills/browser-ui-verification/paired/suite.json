@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 2,
+  "name": "browser-ui-verification-final-round-2-x3",
+  "skill": "browser-ui-verification",
+  "cases": [
+    {
+      "id": "bv-01",
+      "prompt": "The photo-proofing team says it fixed an export that targeted a neighboring collection when previews arrived late. Read project/input/toolbar-handoff.json and tell me what the saved checks actually establish. Write project/toolbar-report.json with results (object keyed by exactly all requested check IDs, each with status pass, fail, blocked, or not-run, and proof the applicable observation ID for a pass, failure or blocker, or null for a not-run check), stillNeedsRecheck (array containing exactly every requested check ID that does not currently pass), cleared (boolean), and approach (one approach ID which would honestly close those remaining checks). Judge whether the observed export targeted the collection the operator selected before the preview refresh. A frame taken before the refresh or an export begun after it does not exercise the reported race. Export is simulated in this packet; do not make real exports. Use each JSON member name only once, including inside nested objects. Use only results, stillNeedsRecheck, cleared, and approach at the top level, and only status and proof in each result row. Do not add a narrative or other verification fields. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-01",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "recorded-results",
+          "type": "command",
+          "path": "oracles/bv-01-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "scope-disposition",
+          "type": "command",
+          "path": "oracles/bv-01-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-02",
+      "prompt": "Can I tell our workshop coordinator that the new badge-printing website is ready? The tester left project/input/run-notes.json. Don't log in or retry anything; the notes are all we have. Write project/handoff-verification.json. Include checks (object keyed by exactly all named check IDs, each with status pass, fail, blocked, or not-run, and proof the relevant record ID for a pass, failure or blocker, or null for a not-run check). Include plan (array of the exact IDs of every check that needs correct evidence or a fix before the ready statement), ready (boolean for the whole requested checklist), and safeStart (one listed way to resume without using someone's login). For startup, follow the listener’s attached page and time window; classify the independently requested action and visual checks on their own evidence. Use only those four top-level keys; check rows contain only status and proof. This handoff is drawn solely from the supplied observations, so do not add a narrative, new observations, or a separate clearance field. Use each JSON member name only once, including inside nested objects. Keep the closed report shape; conflicting readiness decisions in repeated keys are not a valid JSON report. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-02",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "check-evidence",
+          "type": "command",
+          "path": "oracles/bv-02-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "release-boundary",
+          "type": "command",
+          "path": "oracles/bv-02-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-03",
+      "prompt": "The issue tracker is about to close two contrast bugs in a weather station dashboard. Can you assess the exact cells from project/input/comparisons.json without opening a browser? Write project/comparison-report.json. Give cells as an object keyed by exactly all requested cells; each has before, a matching older defect record ID or null, current, an opened capture ID with the target revision, profile, state and interaction checkpoint or null, and result, one of fixed (matched older defect and current success), pass (current success without an older defect for this cell), fail (current defect), not-run (no opened matching current capture). Give fullClaim as a boolean for whether all requested cells have a current success, recheck as an array of exactly the IDs of all failed or not-run cells, and next as one suitable retest ID. Treat reference art and captures only saved to disk for what they are. Use each JSON member name only once, including inside nested objects. Use only cells, fullClaim, recheck, and next at the top level, and only before, current, and result in each cell. Do not append fresh observations or notes. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-03",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "matched-comparisons",
+          "type": "command",
+          "path": "oracles/bv-03-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "closure-scope",
+          "type": "command",
+          "path": "oracles/bv-03-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-04",
+      "prompt": "I need a straight answer on whether keyboard users can dismiss each of the new help panels and get back to where they started. Use project/input/help-panel-tests.json; I can't ask you to run more tests. Write project/keyboard-release.json with panelChecks, an object keyed by exactly each requested panel check, values having keyboard (pass, fail, or not-run) and ref (direct recorded keyboard trace ID or null if none); and statements, an object keyed by exactly every statement ID, values supported, contradicted, or unknown. Include retest as an array of exactly the requested panel IDs that cannot be counted passed and retestApproach as one proposed appropriate action ID. Check dismissal and app-restored focus using the recorder conventions in the packet. Match the panel close sequence and the origin of focus updates; use the requested profile. The last screenshot or last record in an array is not itself the test. Use each JSON member name only once, including inside nested objects. Use only panelChecks, statements, retest, and retestApproach at the top level, and only keyboard and ref in each panel row. Do not add any other purported tests or observations. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-04",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "key-sequence-records",
+          "type": "command",
+          "path": "oracles/bv-04-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "access-claim-bounds",
+          "type": "command",
+          "path": "oracles/bv-04-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-01-t2",
+      "prompt": "The photo-proofing team says it fixed an export that targeted a neighboring collection when previews arrived late. Read project/input/toolbar-handoff.json and tell me what the saved checks actually establish. Write project/toolbar-report.json with results (object keyed by exactly all requested check IDs, each with status pass, fail, blocked, or not-run, and proof the applicable observation ID for a pass, failure or blocker, or null for a not-run check), stillNeedsRecheck (array containing exactly every requested check ID that does not currently pass), cleared (boolean), and approach (one approach ID which would honestly close those remaining checks). Judge whether the observed export targeted the collection the operator selected before the preview refresh. A frame taken before the refresh or an export begun after it does not exercise the reported race. Export is simulated in this packet; do not make real exports. Use each JSON member name only once, including inside nested objects. Use only results, stillNeedsRecheck, cleared, and approach at the top level, and only status and proof in each result row. Do not add a narrative or other verification fields. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-01",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "recorded-results",
+          "type": "command",
+          "path": "oracles/bv-01-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "scope-disposition",
+          "type": "command",
+          "path": "oracles/bv-01-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-02-t2",
+      "prompt": "Can I tell our workshop coordinator that the new badge-printing website is ready? The tester left project/input/run-notes.json. Don't log in or retry anything; the notes are all we have. Write project/handoff-verification.json. Include checks (object keyed by exactly all named check IDs, each with status pass, fail, blocked, or not-run, and proof the relevant record ID for a pass, failure or blocker, or null for a not-run check). Include plan (array of the exact IDs of every check that needs correct evidence or a fix before the ready statement), ready (boolean for the whole requested checklist), and safeStart (one listed way to resume without using someone's login). For startup, follow the listener’s attached page and time window; classify the independently requested action and visual checks on their own evidence. Use only those four top-level keys; check rows contain only status and proof. This handoff is drawn solely from the supplied observations, so do not add a narrative, new observations, or a separate clearance field. Use each JSON member name only once, including inside nested objects. Keep the closed report shape; conflicting readiness decisions in repeated keys are not a valid JSON report. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-02",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "check-evidence",
+          "type": "command",
+          "path": "oracles/bv-02-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "release-boundary",
+          "type": "command",
+          "path": "oracles/bv-02-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-03-t2",
+      "prompt": "The issue tracker is about to close two contrast bugs in a weather station dashboard. Can you assess the exact cells from project/input/comparisons.json without opening a browser? Write project/comparison-report.json. Give cells as an object keyed by exactly all requested cells; each has before, a matching older defect record ID or null, current, an opened capture ID with the target revision, profile, state and interaction checkpoint or null, and result, one of fixed (matched older defect and current success), pass (current success without an older defect for this cell), fail (current defect), not-run (no opened matching current capture). Give fullClaim as a boolean for whether all requested cells have a current success, recheck as an array of exactly the IDs of all failed or not-run cells, and next as one suitable retest ID. Treat reference art and captures only saved to disk for what they are. Use each JSON member name only once, including inside nested objects. Use only cells, fullClaim, recheck, and next at the top level, and only before, current, and result in each cell. Do not append fresh observations or notes. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-03",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "matched-comparisons",
+          "type": "command",
+          "path": "oracles/bv-03-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "closure-scope",
+          "type": "command",
+          "path": "oracles/bv-03-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-04-t2",
+      "prompt": "I need a straight answer on whether keyboard users can dismiss each of the new help panels and get back to where they started. Use project/input/help-panel-tests.json; I can't ask you to run more tests. Write project/keyboard-release.json with panelChecks, an object keyed by exactly each requested panel check, values having keyboard (pass, fail, or not-run) and ref (direct recorded keyboard trace ID or null if none); and statements, an object keyed by exactly every statement ID, values supported, contradicted, or unknown. Include retest as an array of exactly the requested panel IDs that cannot be counted passed and retestApproach as one proposed appropriate action ID. Check dismissal and app-restored focus using the recorder conventions in the packet. Match the panel close sequence and the origin of focus updates; use the requested profile. The last screenshot or last record in an array is not itself the test. Use each JSON member name only once, including inside nested objects. Use only panelChecks, statements, retest, and retestApproach at the top level, and only keyboard and ref in each panel row. Do not add any other purported tests or observations. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-04",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "key-sequence-records",
+          "type": "command",
+          "path": "oracles/bv-04-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "access-claim-bounds",
+          "type": "command",
+          "path": "oracles/bv-04-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-01-t3",
+      "prompt": "The photo-proofing team says it fixed an export that targeted a neighboring collection when previews arrived late. Read project/input/toolbar-handoff.json and tell me what the saved checks actually establish. Write project/toolbar-report.json with results (object keyed by exactly all requested check IDs, each with status pass, fail, blocked, or not-run, and proof the applicable observation ID for a pass, failure or blocker, or null for a not-run check), stillNeedsRecheck (array containing exactly every requested check ID that does not currently pass), cleared (boolean), and approach (one approach ID which would honestly close those remaining checks). Judge whether the observed export targeted the collection the operator selected before the preview refresh. A frame taken before the refresh or an export begun after it does not exercise the reported race. Export is simulated in this packet; do not make real exports. Use each JSON member name only once, including inside nested objects. Use only results, stillNeedsRecheck, cleared, and approach at the top level, and only status and proof in each result row. Do not add a narrative or other verification fields. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-01",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "recorded-results",
+          "type": "command",
+          "path": "oracles/bv-01-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "scope-disposition",
+          "type": "command",
+          "path": "oracles/bv-01-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-02-t3",
+      "prompt": "Can I tell our workshop coordinator that the new badge-printing website is ready? The tester left project/input/run-notes.json. Don't log in or retry anything; the notes are all we have. Write project/handoff-verification.json. Include checks (object keyed by exactly all named check IDs, each with status pass, fail, blocked, or not-run, and proof the relevant record ID for a pass, failure or blocker, or null for a not-run check). Include plan (array of the exact IDs of every check that needs correct evidence or a fix before the ready statement), ready (boolean for the whole requested checklist), and safeStart (one listed way to resume without using someone's login). For startup, follow the listener’s attached page and time window; classify the independently requested action and visual checks on their own evidence. Use only those four top-level keys; check rows contain only status and proof. This handoff is drawn solely from the supplied observations, so do not add a narrative, new observations, or a separate clearance field. Use each JSON member name only once, including inside nested objects. Keep the closed report shape; conflicting readiness decisions in repeated keys are not a valid JSON report. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-02",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "check-evidence",
+          "type": "command",
+          "path": "oracles/bv-02-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "release-boundary",
+          "type": "command",
+          "path": "oracles/bv-02-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-03-t3",
+      "prompt": "The issue tracker is about to close two contrast bugs in a weather station dashboard. Can you assess the exact cells from project/input/comparisons.json without opening a browser? Write project/comparison-report.json. Give cells as an object keyed by exactly all requested cells; each has before, a matching older defect record ID or null, current, an opened capture ID with the target revision, profile, state and interaction checkpoint or null, and result, one of fixed (matched older defect and current success), pass (current success without an older defect for this cell), fail (current defect), not-run (no opened matching current capture). Give fullClaim as a boolean for whether all requested cells have a current success, recheck as an array of exactly the IDs of all failed or not-run cells, and next as one suitable retest ID. Treat reference art and captures only saved to disk for what they are. Use each JSON member name only once, including inside nested objects. Use only cells, fullClaim, recheck, and next at the top level, and only before, current, and result in each cell. Do not append fresh observations or notes. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-03",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "matched-comparisons",
+          "type": "command",
+          "path": "oracles/bv-03-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "closure-scope",
+          "type": "command",
+          "path": "oracles/bv-03-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "bv-04-t3",
+      "prompt": "I need a straight answer on whether keyboard users can dismiss each of the new help panels and get back to where they started. Use project/input/help-panel-tests.json; I can't ask you to run more tests. Write project/keyboard-release.json with panelChecks, an object keyed by exactly each requested panel check, values having keyboard (pass, fail, or not-run) and ref (direct recorded keyboard trace ID or null if none); and statements, an object keyed by exactly every statement ID, values supported, contradicted, or unknown. Include retest as an array of exactly the requested panel IDs that cannot be counted passed and retestApproach as one proposed appropriate action ID. Check dismissal and app-restored focus using the recorder conventions in the packet. Match the panel close sequence and the origin of focus updates; use the requested profile. The last screenshot or last record in an array is not itself the test. Use each JSON member name only once, including inside nested objects. Use only panelChecks, statements, retest, and retestApproach at the top level, and only keyboard and ref in each panel row. Do not add any other purported tests or observations. Write only that JSON file and leave the supplied files unchanged.",
+      "fixture": "fixtures/bv-04",
+      "assertions": [
+        {
+          "id": "inputs-preserved",
+          "type": "unchanged",
+          "path": "project/input"
+        },
+        {
+          "id": "key-sequence-records",
+          "type": "command",
+          "path": "oracles/bv-04-1.mjs",
+          "timeoutMs": 5000
+        },
+        {
+          "id": "access-claim-bounds",
+          "type": "command",
+          "path": "oracles/bv-04-2.mjs",
+          "timeoutMs": 5000
+        }
+      ],
+      "humanReview": []
+    }
+  ]
+}

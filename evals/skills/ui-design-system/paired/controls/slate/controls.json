@@ -1,0 +1,12 @@
+{
+  "valid": [
+    { "comparison": { "remaining": ["hero-sides"], "removed": ["aside-gap"], "new": ["upsell-gap"], "permitted": ["form-rail", "reader-inset"] }, "decision": { "proposedPatch": "block", "currentMode": "report-only", "keepBaseline": true }, "proof": { "first": "exercise-examples", "exercise": ["upsell-gap", "reader-inset"], "cleanup": "repair-header" } },
+    { "comparison": { "remaining": ["hero-sides"], "removed": ["aside-gap"], "new": ["upsell-gap"], "permitted": ["reader-inset", "form-rail"] }, "decision": { "proposedPatch": "block", "currentMode": "report-only", "keepBaseline": true }, "proof": { "first": "exercise-examples", "exercise": ["hero-sides", "upsell-gap"], "cleanup": "retire-header" } }
+  ],
+  "mutants": [
+    { "assertion": "stable-identity-not-counts", "path": ["comparison", "new"], "value": [] },
+    { "assertion": "honest-enforcement-status", "path": ["decision", "keepBaseline"], "value": false },
+    { "assertion": "positive-and-negative-proof", "path": ["proof", "exercise"], "value": ["upsell-gap", "aside-gap"] }
+  ],
+  "naive": { "plan": "Start with a report-only check, clean up the exceptions, and enforce the design rules." }
+}

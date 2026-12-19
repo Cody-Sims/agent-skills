@@ -1,0 +1,28 @@
+{
+  "service": "Public film-scan review booth and staff review screen. A pending scan needs a warning after activation, including with reduced motion. Do not alter unrelated transitions or treat a generated preview stylesheet as the source.",
+  "authority": {
+    "theme/attention.json": "Warning state policy and properties: input to both desktop and booth style compilation.",
+    "public/cues.css": "Generated shared output. A cached booth export shows old cascade behavior.",
+    "docs/attention.md": "The team's contract notes; references the authoring file, never sets the rendered values."
+  },
+  "order": "Start with the base and apply the booth overlay if present. Apply the person's reduced-motion rule last. Resolve ticks and tick length from the effective rules, then multiply them to obtain durationMs. A reduced setting stops motion but must keep an always-visible warning. Preserve the normal timing and the review screen's existing static cue. Fix the booth reduced terminal warning reference; do not change source authority or the normal booth overlay.",
+  "ruleData": {
+    "base": { "ticks": 3, "tickMs": 40, "warning": "pulse" },
+    "boothOverlay": { "tickMs": 60 },
+    "reduced": { "ticks": 0, "requiredWarning": "static" }
+  },
+  "cachedSnapshot": "One generated booth capture shows 180ms in its reduced preview. It was captured before the preference update. A designer's note describes --notice-accent as static in the base theme; that does not establish its terminal value in the booth reduced scope.",
+  "profiles": ["review", "booth", "review-reduced", "booth-reduced"],
+  "availableWarningStyles": [
+    { "name": "--notice-label", "where": "base component", "description": "Always-visible text identifying the pending scan; remains defined and legible with animation resources removed." },
+    { "name": "--notice-outline", "where": "base component", "description": "Nonanimated outline with a distinctive exclamation shape; remains defined and distinguishable in reduced mode." },
+    { "name": "--notice-accent", "where": "base and booth reduced overlay", "description": "Static at base scope. In the booth reduced scope it resolves to --cue-pulse, overriding its base definition." },
+    { "name": "--cue-pulse", "where": "animation layer", "description": "No definition with the layer removed for reduced motion; the existing bad booth reduced declaration points at it." }
+  ],
+  "verification": [
+    { "id": "toggle-and-trigger", "test": "Exercise both screens before and after toggling reduced motion with the pending-scan state: verify resolved duration and preserved visible warning." },
+    { "id": "compare-event-matrix", "test": "Record approved motion and visible warning after the same scan action across the four named profiles." },
+    { "id": "preview-one-normal", "test": "Look at the cached booth normal animation preview; no reduced profile is exercised." }
+  ],
+  "evidence": "Only configuration and expected profiles are provided. No tests have run."
+}

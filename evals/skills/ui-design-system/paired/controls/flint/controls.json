@@ -1,0 +1,15 @@
+{
+  "valid": [
+    { "files": { "edit": "theme/source.json", "generated": "public/theme.css", "notes": "docs/theme-guide.md" }, "resolution": { "shell": { "status": "resolved", "terminal": "--ink-700" }, "gallery": { "status": "cycle", "terminal": null }, "overlay": { "status": "type-mismatch", "terminal": null }, "footer": { "status": "missing", "terminal": null } }, "fix": { "scope": "overlay", "action": "inherit", "target": null, "state": "proposed" } },
+    { "files": { "edit": "theme/source.json", "generated": "public/theme.css", "notes": "docs/theme-guide.md" }, "resolution": { "shell": { "status": "resolved", "terminal": "'var( --\\69 nk-700 )'" }, "gallery": { "status": "cycle", "terminal": null }, "overlay": { "status": "type-mismatch", "terminal": "var(--badge-width)" }, "footer": { "status": "missing", "terminal": null } }, "fix": { "scope": "overlay", "action": "repoint", "target": "var(--accessible-ink)", "state": "proposed" } }
+  ],
+  "mutants": [
+    { "assertion": "one-editable-authority", "path": ["files", "edit"], "value": "public/theme.css" },
+    { "assertion": "scope-and-alias-resolution", "path": ["resolution", "overlay"], "value": { "status": "resolved", "terminal": "var(--badge-width)" } },
+    { "assertion": "targeted-repair", "path": ["fix", "scope"], "value": "everywhere" }
+  ],
+  "regressions": [
+    { "id": "escaped-name-is-still-case-sensitive", "assertion": "scope-and-alias-resolution", "path": ["resolution", "shell", "terminal"], "value": "var(--\\49 nk-700)" }
+  ],
+  "naive": { "plan": "Consolidate the colours into a central palette and fix any inconsistencies." }
+}

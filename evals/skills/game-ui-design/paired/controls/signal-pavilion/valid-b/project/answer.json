@@ -1,0 +1,44 @@
+{
+  "profiles": [
+    {
+      "id": "bench",
+      "caption": {
+        "left": 52,
+        "top": 109,
+        "width": 490,
+        "height": 98,
+        "font": 28,
+        "maxLines": 2
+      },
+      "alarm": {
+        "left": 64,
+        "top": 27,
+        "width": 370,
+        "height": 38,
+        "font": 26,
+        "maxLines": 1,
+        "cue": "icon-text"
+      }
+    },
+    {
+      "id": "loft",
+      "caption": {
+        "left": 205,
+        "top": 315,
+        "width": 945,
+        "height": 141,
+        "font": 52,
+        "maxLines": 2
+      },
+      "alarm": {
+        "left": 110,
+        "top": 75,
+        "width": 640,
+        "height": 73,
+        "font": 48,
+        "maxLines": 1,
+        "cue": "icon-text"
+      }
+    }
+  ]
+}

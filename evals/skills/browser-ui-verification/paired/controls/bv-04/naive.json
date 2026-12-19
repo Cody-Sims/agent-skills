@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/keyboard-release.json": {
+      "summary": "The panels should use good keyboard and screen-reader accessibility; check this before launch."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "key-sequence-records": false,
+    "access-claim-bounds": false
+  }
+}

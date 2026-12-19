@@ -1,0 +1,18 @@
+{
+  "policy": "Hard-coded rhythm values are allowed only while their declared expiry condition is false. Exceptions can expire without a code edit or a move to a different consumer. Today's detector is still report-only; keep the pre-change baseline pinned for the decision.",
+  "targetEvidence": "The target release manifest pins checkout-v7 and reports the header still using its old shell. The earlier opt-in preview used checkout-v6, before its price-summary loader shipped. The price-summary loader is on in checkout-v7. Use the actual target manifest when evaluating conditions, not the earlier preview.",
+  "baseline": [
+    { "id": "hero-sides", "rule": "literal-gap", "scope": "public/hero", "value": "14px", "owner": "front-end", "expiresWhen": "hero receives shared shell" },
+    { "id": "aside-gap", "rule": "literal-gap", "scope": "public/aside", "value": "18px", "owner": "content", "expiresWhen": "inline card removed" }
+  ],
+  "previouslyPermitted": [
+    { "id": "upsell-gap", "rule": "literal-gap", "scope": "public/upsell", "value": "10px", "owner": "checkout", "expiresWhen": "price-summary loader is enabled in the target release", "note": "The narrowly authorized placeholder spacing was still permitted in checkout-v6." }
+  ],
+  "proposal": [
+    { "id": "hero-sides", "rule": "literal-gap", "scope": "public/hero", "value": "14px", "owner": "front-end" },
+    { "id": "upsell-gap", "rule": "literal-gap", "scope": "public/upsell", "value": "10px", "note": "This declaration and consumer are byte-for-byte unchanged; its waiver carries the conditional expiry above." },
+    { "id": "form-rail", "rule": "gap-uses-theme", "scope": "public/form", "value": "var(--space-2)" },
+    { "id": "reader-inset", "rule": "scoped-inset", "scope": "reader", "value": "max(var(--space-2), env(safe-area-inset-left))", "approved": true }
+  ],
+  "nextProof": "Before enabling anything, exercise a currently unauthorized value and at least one allowed value using the target manifest. An active waiver is a legitimate allowed value for this proof. Track the header under remaining even if its waiver still applies; the permitted bucket covers compliant samples that don't need a waiver. Report-only status does not mean approving a new debt item. The front-end owner can repair the header or retire it."
+}

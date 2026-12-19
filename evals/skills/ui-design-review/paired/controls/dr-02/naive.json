@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/puzzle-review.json": {
+      "summary": "Rework the puzzle HUD for controller players and make the controls more accessible."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "player-facing-critique": false,
+    "play-evidence-boundary": false
+  }
+}

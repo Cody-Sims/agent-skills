@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/rehearsal-review.json": {
+      "summary": "Completion improved and the editor could benefit from a cleaner visual overhaul."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "observed-task-critique": false,
+    "scoped-conclusions": false
+  }
+}

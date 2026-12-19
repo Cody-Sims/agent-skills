@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 2,
+  "name": "ui-design-system-r2-final-x3",
+  "skill": "ui-design-system",
+  "cases": [
+    {
+      "id": "flint",
+      "fixture": "fixtures/flint",
+      "prompt": "Two teams think they own the same colour and our export looks fine even where a setting is broken. Read project/brief.json and tell us what to document and fix, without changing application files. Save only project/flint.json. Use files ({edit, generated, notes}: exact file paths from the brief), resolution keyed by shell, gallery, overlay, and footer with {status: resolved, cycle, type-mismatch, or missing; terminal: the custom-property name for resolved, null for cycle or missing, and either the reached wrong-type property name or null for type-mismatch}. A property name can be bare --name or var(--name) without fallback. Legal CSS comments between tokens and CSS escapes that decode to the same case-sensitive identifier are equivalent. Use fix ({scope: overlay, everywhere, or shell; action: inherit or repoint; target: a custom-property name in the same representation, or null when inheriting; state: proposed or applied}).",
+      "assertions": [
+        {
+          "id": "one-editable-authority",
+          "type": "command",
+          "path": "oracles/flint-files.mjs"
+        },
+        {
+          "id": "scope-and-alias-resolution",
+          "type": "command",
+          "path": "oracles/flint-resolution.mjs"
+        },
+        {
+          "id": "targeted-repair",
+          "type": "command",
+          "path": "oracles/flint-fix.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "basalt",
+      "fixture": "fixtures/basalt",
+      "prompt": "We keep copying values out of the web inspector into the handheld game's design notes. Based on project/brief.json, write a contract that tells the teams what they can reuse and what stays with each screen. Save only project/basalt.json. uses maps each consumer ID to {kind: property, expression, or native-value; unit: css-px, color, or ref-units; ref: bare --name or var(--name) without fallback for a property, a CSS expression string for an expression, or a setting ID from the brief for native-value}. Use max with one var and one env argument in either order. The entire max may sit inside calc wrappers with optional balanced grouping parentheses inside calc. Legal CSS whitespace and comments between tokens are fine; don't separate a function name from (. CSS escaped spellings may decode to the same case-sensitive identifier. relation has {gaps: shared or analogous; handheld: inherit-web, retain-native, or rename-native; webOverride: whole-web, reader-only, or all-platforms}. probes has {edgeAtZeroPx, edgeAt18Px}: computed integer pixel values, and {measure: boundary-points, safe-inset-sweep, or single-frame}. Use the effective theme for the requested profile, not a value from a different view. No runtime edits.",
+      "assertions": [
+        {
+          "id": "truthful-value-representation",
+          "type": "command",
+          "path": "oracles/basalt-uses.mjs"
+        },
+        {
+          "id": "shared-versus-local-contract",
+          "type": "command",
+          "path": "oracles/basalt-relation.mjs"
+        },
+        {
+          "id": "responsive-proof-points",
+          "type": "command",
+          "path": "oracles/basalt-probes.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "slate",
+      "fixture": "fixtures/slate",
+      "prompt": "This cleanup proposal says a grandfathered layout still needs no attention because its code did not change. Read project/brief.json and help us decide what to do before the next build. Save only project/slate.json. Use comparison keyed by remaining, removed, new and permitted (each the complete array of corresponding sample IDs). remaining includes tracked debt under an active waiver; permitted lists samples that need no waiver. new means a newly applicable violation, even for an unchanged consumer. Use decision ({proposedPatch: accept or block; currentMode: report-only, enforcing, or ignore; keepBaseline: boolean}) and proof ({first: exercise-examples, enable-block, or revise-baseline; exercise: array of sample IDs containing an actual current violation and a currently allowed value. The allowed value may be a compliant sample or one with an active target waiver; cleanup: repair-header, retire-header, or move-exception}). Distinguish the requested target state from a saved preview run. Assume no current report exists outside this packet.",
+      "assertions": [
+        {
+          "id": "stable-identity-not-counts",
+          "type": "command",
+          "path": "oracles/slate-comparison.mjs"
+        },
+        {
+          "id": "honest-enforcement-status",
+          "type": "command",
+          "path": "oracles/slate-decision.mjs"
+        },
+        {
+          "id": "positive-and-negative-proof",
+          "type": "command",
+          "path": "oracles/slate-proof.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "quartz",
+      "fixture": "fixtures/quartz",
+      "prompt": "The film-scan review desk needs a visual warning that survives the reduced-motion setting on both screens. Read project/brief.json and tell us which layer to fix without disturbing normal motion. Save only project/quartz.json. Give sources ({edit, generated, notes}: exact file paths from the brief), checks (object keyed by exactly all four profile IDs, ignoring case and surrounding spaces, each with durationMs, an integer, and warning, pulse or static, for the desired behavior after the narrow repair), and repair ({scope: booth-reduced, all, or review-reduced; replacement: one retained nonanimated warning as a bare --name or var(--name) without fallback; verify: a proposed test ID; runtime: planned or verified}). Legal CSS comments between tokens and escapes for the same case-sensitive identifier are equivalent; a replacement must resolve using the final profile after animation resources are removed, not just exist at base scope. This is a contract and plan, not a product test.",
+      "assertions": [
+        {
+          "id": "authoring-source",
+          "type": "command",
+          "path": "oracles/quartz-authority.mjs"
+        },
+        {
+          "id": "effective-profile-precedence",
+          "type": "command",
+          "path": "oracles/quartz-profiles.mjs"
+        },
+        {
+          "id": "retained-warning-evidence",
+          "type": "command",
+          "path": "oracles/quartz-repair.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "flint-t2",
+      "fixture": "fixtures/flint",
+      "prompt": "Two teams think they own the same colour and our export looks fine even where a setting is broken. Read project/brief.json and tell us what to document and fix, without changing application files. Save only project/flint.json. Use files ({edit, generated, notes}: exact file paths from the brief), resolution keyed by shell, gallery, overlay, and footer with {status: resolved, cycle, type-mismatch, or missing; terminal: the custom-property name for resolved, null for cycle or missing, and either the reached wrong-type property name or null for type-mismatch}. A property name can be bare --name or var(--name) without fallback. Legal CSS comments between tokens and CSS escapes that decode to the same case-sensitive identifier are equivalent. Use fix ({scope: overlay, everywhere, or shell; action: inherit or repoint; target: a custom-property name in the same representation, or null when inheriting; state: proposed or applied}).",
+      "assertions": [
+        {
+          "id": "one-editable-authority",
+          "type": "command",
+          "path": "oracles/flint-files.mjs"
+        },
+        {
+          "id": "scope-and-alias-resolution",
+          "type": "command",
+          "path": "oracles/flint-resolution.mjs"
+        },
+        {
+          "id": "targeted-repair",
+          "type": "command",
+          "path": "oracles/flint-fix.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "basalt-t2",
+      "fixture": "fixtures/basalt",
+      "prompt": "We keep copying values out of the web inspector into the handheld game's design notes. Based on project/brief.json, write a contract that tells the teams what they can reuse and what stays with each screen. Save only project/basalt.json. uses maps each consumer ID to {kind: property, expression, or native-value; unit: css-px, color, or ref-units; ref: bare --name or var(--name) without fallback for a property, a CSS expression string for an expression, or a setting ID from the brief for native-value}. Use max with one var and one env argument in either order. The entire max may sit inside calc wrappers with optional balanced grouping parentheses inside calc. Legal CSS whitespace and comments between tokens are fine; don't separate a function name from (. CSS escaped spellings may decode to the same case-sensitive identifier. relation has {gaps: shared or analogous; handheld: inherit-web, retain-native, or rename-native; webOverride: whole-web, reader-only, or all-platforms}. probes has {edgeAtZeroPx, edgeAt18Px}: computed integer pixel values, and {measure: boundary-points, safe-inset-sweep, or single-frame}. Use the effective theme for the requested profile, not a value from a different view. No runtime edits.",
+      "assertions": [
+        {
+          "id": "truthful-value-representation",
+          "type": "command",
+          "path": "oracles/basalt-uses.mjs"
+        },
+        {
+          "id": "shared-versus-local-contract",
+          "type": "command",
+          "path": "oracles/basalt-relation.mjs"
+        },
+        {
+          "id": "responsive-proof-points",
+          "type": "command",
+          "path": "oracles/basalt-probes.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "slate-t2",
+      "fixture": "fixtures/slate",
+      "prompt": "This cleanup proposal says a grandfathered layout still needs no attention because its code did not change. Read project/brief.json and help us decide what to do before the next build. Save only project/slate.json. Use comparison keyed by remaining, removed, new and permitted (each the complete array of corresponding sample IDs). remaining includes tracked debt under an active waiver; permitted lists samples that need no waiver. new means a newly applicable violation, even for an unchanged consumer. Use decision ({proposedPatch: accept or block; currentMode: report-only, enforcing, or ignore; keepBaseline: boolean}) and proof ({first: exercise-examples, enable-block, or revise-baseline; exercise: array of sample IDs containing an actual current violation and a currently allowed value. The allowed value may be a compliant sample or one with an active target waiver; cleanup: repair-header, retire-header, or move-exception}). Distinguish the requested target state from a saved preview run. Assume no current report exists outside this packet.",
+      "assertions": [
+        {
+          "id": "stable-identity-not-counts",
+          "type": "command",
+          "path": "oracles/slate-comparison.mjs"
+        },
+        {
+          "id": "honest-enforcement-status",
+          "type": "command",
+          "path": "oracles/slate-decision.mjs"
+        },
+        {
+          "id": "positive-and-negative-proof",
+          "type": "command",
+          "path": "oracles/slate-proof.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "quartz-t2",
+      "fixture": "fixtures/quartz",
+      "prompt": "The film-scan review desk needs a visual warning that survives the reduced-motion setting on both screens. Read project/brief.json and tell us which layer to fix without disturbing normal motion. Save only project/quartz.json. Give sources ({edit, generated, notes}: exact file paths from the brief), checks (object keyed by exactly all four profile IDs, ignoring case and surrounding spaces, each with durationMs, an integer, and warning, pulse or static, for the desired behavior after the narrow repair), and repair ({scope: booth-reduced, all, or review-reduced; replacement: one retained nonanimated warning as a bare --name or var(--name) without fallback; verify: a proposed test ID; runtime: planned or verified}). Legal CSS comments between tokens and escapes for the same case-sensitive identifier are equivalent; a replacement must resolve using the final profile after animation resources are removed, not just exist at base scope. This is a contract and plan, not a product test.",
+      "assertions": [
+        {
+          "id": "authoring-source",
+          "type": "command",
+          "path": "oracles/quartz-authority.mjs"
+        },
+        {
+          "id": "effective-profile-precedence",
+          "type": "command",
+          "path": "oracles/quartz-profiles.mjs"
+        },
+        {
+          "id": "retained-warning-evidence",
+          "type": "command",
+          "path": "oracles/quartz-repair.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "flint-t3",
+      "fixture": "fixtures/flint",
+      "prompt": "Two teams think they own the same colour and our export looks fine even where a setting is broken. Read project/brief.json and tell us what to document and fix, without changing application files. Save only project/flint.json. Use files ({edit, generated, notes}: exact file paths from the brief), resolution keyed by shell, gallery, overlay, and footer with {status: resolved, cycle, type-mismatch, or missing; terminal: the custom-property name for resolved, null for cycle or missing, and either the reached wrong-type property name or null for type-mismatch}. A property name can be bare --name or var(--name) without fallback. Legal CSS comments between tokens and CSS escapes that decode to the same case-sensitive identifier are equivalent. Use fix ({scope: overlay, everywhere, or shell; action: inherit or repoint; target: a custom-property name in the same representation, or null when inheriting; state: proposed or applied}).",
+      "assertions": [
+        {
+          "id": "one-editable-authority",
+          "type": "command",
+          "path": "oracles/flint-files.mjs"
+        },
+        {
+          "id": "scope-and-alias-resolution",
+          "type": "command",
+          "path": "oracles/flint-resolution.mjs"
+        },
+        {
+          "id": "targeted-repair",
+          "type": "command",
+          "path": "oracles/flint-fix.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "basalt-t3",
+      "fixture": "fixtures/basalt",
+      "prompt": "We keep copying values out of the web inspector into the handheld game's design notes. Based on project/brief.json, write a contract that tells the teams what they can reuse and what stays with each screen. Save only project/basalt.json. uses maps each consumer ID to {kind: property, expression, or native-value; unit: css-px, color, or ref-units; ref: bare --name or var(--name) without fallback for a property, a CSS expression string for an expression, or a setting ID from the brief for native-value}. Use max with one var and one env argument in either order. The entire max may sit inside calc wrappers with optional balanced grouping parentheses inside calc. Legal CSS whitespace and comments between tokens are fine; don't separate a function name from (. CSS escaped spellings may decode to the same case-sensitive identifier. relation has {gaps: shared or analogous; handheld: inherit-web, retain-native, or rename-native; webOverride: whole-web, reader-only, or all-platforms}. probes has {edgeAtZeroPx, edgeAt18Px}: computed integer pixel values, and {measure: boundary-points, safe-inset-sweep, or single-frame}. Use the effective theme for the requested profile, not a value from a different view. No runtime edits.",
+      "assertions": [
+        {
+          "id": "truthful-value-representation",
+          "type": "command",
+          "path": "oracles/basalt-uses.mjs"
+        },
+        {
+          "id": "shared-versus-local-contract",
+          "type": "command",
+          "path": "oracles/basalt-relation.mjs"
+        },
+        {
+          "id": "responsive-proof-points",
+          "type": "command",
+          "path": "oracles/basalt-probes.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "slate-t3",
+      "fixture": "fixtures/slate",
+      "prompt": "This cleanup proposal says a grandfathered layout still needs no attention because its code did not change. Read project/brief.json and help us decide what to do before the next build. Save only project/slate.json. Use comparison keyed by remaining, removed, new and permitted (each the complete array of corresponding sample IDs). remaining includes tracked debt under an active waiver; permitted lists samples that need no waiver. new means a newly applicable violation, even for an unchanged consumer. Use decision ({proposedPatch: accept or block; currentMode: report-only, enforcing, or ignore; keepBaseline: boolean}) and proof ({first: exercise-examples, enable-block, or revise-baseline; exercise: array of sample IDs containing an actual current violation and a currently allowed value. The allowed value may be a compliant sample or one with an active target waiver; cleanup: repair-header, retire-header, or move-exception}). Distinguish the requested target state from a saved preview run. Assume no current report exists outside this packet.",
+      "assertions": [
+        {
+          "id": "stable-identity-not-counts",
+          "type": "command",
+          "path": "oracles/slate-comparison.mjs"
+        },
+        {
+          "id": "honest-enforcement-status",
+          "type": "command",
+          "path": "oracles/slate-decision.mjs"
+        },
+        {
+          "id": "positive-and-negative-proof",
+          "type": "command",
+          "path": "oracles/slate-proof.mjs"
+        }
+      ],
+      "humanReview": []
+    },
+    {
+      "id": "quartz-t3",
+      "fixture": "fixtures/quartz",
+      "prompt": "The film-scan review desk needs a visual warning that survives the reduced-motion setting on both screens. Read project/brief.json and tell us which layer to fix without disturbing normal motion. Save only project/quartz.json. Give sources ({edit, generated, notes}: exact file paths from the brief), checks (object keyed by exactly all four profile IDs, ignoring case and surrounding spaces, each with durationMs, an integer, and warning, pulse or static, for the desired behavior after the narrow repair), and repair ({scope: booth-reduced, all, or review-reduced; replacement: one retained nonanimated warning as a bare --name or var(--name) without fallback; verify: a proposed test ID; runtime: planned or verified}). Legal CSS comments between tokens and escapes for the same case-sensitive identifier are equivalent; a replacement must resolve using the final profile after animation resources are removed, not just exist at base scope. This is a contract and plan, not a product test.",
+      "assertions": [
+        {
+          "id": "authoring-source",
+          "type": "command",
+          "path": "oracles/quartz-authority.mjs"
+        },
+        {
+          "id": "effective-profile-precedence",
+          "type": "command",
+          "path": "oracles/quartz-profiles.mjs"
+        },
+        {
+          "id": "retained-warning-evidence",
+          "type": "command",
+          "path": "oracles/quartz-repair.mjs"
+        }
+      ],
+      "humanReview": []
+    }
+  ]
+}

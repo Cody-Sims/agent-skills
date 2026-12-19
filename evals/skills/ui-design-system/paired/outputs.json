@@ -1,0 +1,38 @@
+{
+  "flint": [
+    "project/flint.json"
+  ],
+  "basalt": [
+    "project/basalt.json"
+  ],
+  "slate": [
+    "project/slate.json"
+  ],
+  "quartz": [
+    "project/quartz.json"
+  ],
+  "flint-t2": [
+    "project/flint.json"
+  ],
+  "basalt-t2": [
+    "project/basalt.json"
+  ],
+  "slate-t2": [
+    "project/slate.json"
+  ],
+  "quartz-t2": [
+    "project/quartz.json"
+  ],
+  "flint-t3": [
+    "project/flint.json"
+  ],
+  "basalt-t3": [
+    "project/basalt.json"
+  ],
+  "slate-t3": [
+    "project/slate.json"
+  ],
+  "quartz-t3": [
+    "project/quartz.json"
+  ]
+}

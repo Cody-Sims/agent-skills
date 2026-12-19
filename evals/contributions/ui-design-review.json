@@ -4,6 +4,12 @@
   "expertiseSources": [
     { "type": "other", "reference": "docs/provenance/ui-delivery.md", "summary": "Records heuristics and critique techniques for evaluating clarity, feedback, and recovery separately from preference." }
   ],
-  "comparison": null,
+  "comparison": {
+    "baseline": "no-skill",
+    "artifact": "evals/results/ui-design-review-paired-claude-haiku-5.5.json",
+    "suite": "evals/skills/ui-design-review/paired/suite.json",
+    "baselinePassRate": 0.8055555555555556,
+    "candidatePassRate": 0.8888888888888888
+  },
   "exception": null
 }

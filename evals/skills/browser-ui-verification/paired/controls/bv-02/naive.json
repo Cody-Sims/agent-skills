@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project/handoff-verification.json": {
+      "summary": "The site needs cross-route checks and a clean console before it is ready."
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "check-evidence": false,
+    "release-boundary": false
+  }
+}

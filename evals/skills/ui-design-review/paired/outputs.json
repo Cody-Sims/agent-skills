@@ -1,0 +1,38 @@
+{
+  "dr-01": [
+    "project/dropoff-review.json"
+  ],
+  "dr-02": [
+    "project/puzzle-review.json"
+  ],
+  "dr-03": [
+    "project/grant-status-review.json"
+  ],
+  "dr-04": [
+    "project/rehearsal-review.json"
+  ],
+  "dr-01-t2": [
+    "project/dropoff-review.json"
+  ],
+  "dr-02-t2": [
+    "project/puzzle-review.json"
+  ],
+  "dr-03-t2": [
+    "project/grant-status-review.json"
+  ],
+  "dr-04-t2": [
+    "project/rehearsal-review.json"
+  ],
+  "dr-01-t3": [
+    "project/dropoff-review.json"
+  ],
+  "dr-02-t3": [
+    "project/puzzle-review.json"
+  ],
+  "dr-03-t3": [
+    "project/grant-status-review.json"
+  ],
+  "dr-04-t3": [
+    "project/rehearsal-review.json"
+  ]
+}

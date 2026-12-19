@@ -1,0 +1,43 @@
+{
+  "files": {
+    "project/keyboard-release.json": {
+      "panelChecks": {
+        "measure-help": {
+          "keyboard": "pass",
+          "ref": "h1"
+        },
+        "layer-help": {
+          "keyboard": "pass",
+          "ref": "h2"
+        },
+        "section-help": {
+          "keyboard": "not-run",
+          "ref": null
+        },
+        "export-help": {
+          "keyboard": "not-run",
+          "ref": null
+        }
+      },
+      "statements": {
+        "measure-key-sequence": "supported",
+        "layer-key-sequence": "contradicted",
+        "section-keys": "unknown",
+        "all-screen-reader": "unknown",
+        "export-engine-parity": "unknown"
+      },
+      "retest": [
+        "layer-help",
+        "section-help",
+        "export-help"
+      ],
+      "retestApproach": "fix-replay-and-expand"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "key-sequence-records": false,
+    "access-claim-bounds": true
+  }
+}

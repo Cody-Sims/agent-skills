@@ -1,0 +1,38 @@
+{
+  "bv-01": [
+    "project/toolbar-report.json"
+  ],
+  "bv-02": [
+    "project/handoff-verification.json"
+  ],
+  "bv-03": [
+    "project/comparison-report.json"
+  ],
+  "bv-04": [
+    "project/keyboard-release.json"
+  ],
+  "bv-01-t2": [
+    "project/toolbar-report.json"
+  ],
+  "bv-02-t2": [
+    "project/handoff-verification.json"
+  ],
+  "bv-03-t2": [
+    "project/comparison-report.json"
+  ],
+  "bv-04-t2": [
+    "project/keyboard-release.json"
+  ],
+  "bv-01-t3": [
+    "project/toolbar-report.json"
+  ],
+  "bv-02-t3": [
+    "project/handoff-verification.json"
+  ],
+  "bv-03-t3": [
+    "project/comparison-report.json"
+  ],
+  "bv-04-t3": [
+    "project/keyboard-release.json"
+  ]
+}

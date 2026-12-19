@@ -1,0 +1,20 @@
+{
+  "bench": {
+    "width": 720,
+    "height": 384,
+    "alarmBandBottom": 122,
+    "minimum": 24,
+    "captionUnits": 27,
+    "alarmUnits": 11,
+    "wordUnits": 11
+  },
+  "loft": {
+    "width": 1440,
+    "height": 810,
+    "alarmBandBottom": 222,
+    "minimum": 46,
+    "captionUnits": 27,
+    "alarmUnits": 11,
+    "wordUnits": 11
+  }
+}

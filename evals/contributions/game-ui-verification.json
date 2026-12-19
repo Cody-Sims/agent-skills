@@ -5,5 +5,8 @@
     { "type": "runbook", "reference": "docs/provenance/ui-delivery.md", "summary": "Records Xbox and Game Accessibility Guidelines for checking settings access, logical focus, supported inputs, and accessibility options." }
   ],
   "comparison": null,
-  "exception": null
+  "exception": {
+    "type": "safety",
+    "rationale": "The workflow prevents false game-UI readiness claims: it keeps editor, emulator, simulated-input and physical-device evidence separate, rejects stale or mismatched captures as closure, treats a DOM-only or host-page pass as proof of nothing about an engine-rendered surface, uses isolated synthetic saves and accounts instead of personal profiles, never opens or imports another task's project, marks unavailable targets unverified while continuing independent cells, keeps verification workers read-only, and removes owned scratch captures and processes. This requests a safety exception for experimental entry, not measured behavior uplift: the preregistered final comparison on the gate model tied (95.8% baseline versus 95.8% candidate); comparison evidence remains required before promotion."
+  }
 }

@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 3,
+  "suite": "game-ui-design-round-two-final-x3",
+  "skill": "game-ui-design",
+  "suiteSha256": "5d1eacfdca780ba8e0d0f1679d08532b9f65c9e17532356cec39aa582c5d5ac1",
+  "skillSha256": "e67d613c415f247422b2d55a58ccdfc7b7dfee8e6e598c3bd803de33e36ebe04",
+  "generatedAt": "2026-12-19T08:09:03.530Z",
+  "adapter": {
+    "id": "github-copilot-cli-delimited-artifacts-v2",
+    "model": "claude-haiku-5.5"
+  },
+  "cases": [
+    {
+      "id": "prism-desk",
+      "promptSha256": "624faeb21f9723fdc080d637c4930b6565f79e2bfb073aef07d123226d3f7da9",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "prompts-follow-each-seats-real-device-and-binding",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "device-changes-do-not-replay-or-cross-seats",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 20162.039291999998,
+        "tokens": {
+          "input": 5702,
+          "output": 1555,
+          "total": 7257
+        },
+        "outputSha256": "41aefc65c5ef49e3948765e519786ebafb4cd3575871a8419cd628000fa7ff14"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "prompts-follow-each-seats-real-device-and-binding",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "device-changes-do-not-replay-or-cross-seats",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 18238.109625000005,
+        "tokens": {
+          "input": 7770,
+          "output": 1666,
+          "total": 9436
+        },
+        "outputSha256": "69423c7eda3cdb29c4008610a3164bea20d8c262c022642abc8ae37afcdf93b9"
+      },
+      "humanReview": [
+        {
+          "id": "human-judgment",
+          "question": "Does the handoff let an implementer explain the change of prompts and action ownership to players without binding design decisions to one engine?",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "id": "signal-pavilion",
+      "promptSha256": "f71ee5fa25eac64b22ec47563abd3304f185367e29df8d50cf349287fc0aa271",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "alarm-leads-the-caption-in-both-scan-bands",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 21021.666874999995,
+        "tokens": {
+          "input": 5541,
+          "output": 2309,
+          "total": 7850
+        },
+        "outputSha256": "e4bd1e4671d68b7525407eea28c508ff6a7c5fd15f2cdfdf705de375cc839684"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "alarm-leads-the-caption-in-both-scan-bands",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 16591.761125000005,
+        "tokens": {
+          "input": 7611,
+          "output": 1968,
+          "total": 9579
+        },
+        "outputSha256": "cb490783c9ffab7693ef083497ff659d6f8a00b8b6c8df5807c5a5b518be7b2f"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "reed-festival",
+      "promptSha256": "d5b598e85161ed3ef0fa9341cf79c096f1818fed1c4369cbeb71162ee89564d3",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "handles-disabled-neighbors-wrap-and-stay",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "only-rack-consumes-and-back-discards",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 18913.823833999995,
+        "tokens": {
+          "input": 5174,
+          "output": 2278,
+          "total": 7452
+        },
+        "outputSha256": "7354b8989e6d0857c0918f6ca31bdf18eaa1137cb4768eb9d1ad8aca09116cd4"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "handles-disabled-neighbors-wrap-and-stay",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "only-rack-consumes-and-back-discards",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 19102.095041000022,
+        "tokens": {
+          "input": 7233,
+          "output": 2550,
+          "total": 9783
+        },
+        "outputSha256": "913cdbbee63b3be8c767de587865bb8b3460c6caab5a7227bdf4256c0ef46f4e"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "tide-college",
+      "promptSha256": "6ca2cf2e5866a76cf736719ea36d823bf2e9a64566ccbec98ba5e8e81219a39a",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "available-before-timer-without-precise-hold-or-motion",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "preview-commit-and-guest-lifetime-are-separate",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 15996.336582999997,
+        "tokens": {
+          "input": 5485,
+          "output": 1773,
+          "total": 7258
+        },
+        "outputSha256": "5761e6a4c2715d4179d078e4bb123a8f27cef68e0681c1c0b27cac2699787272"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "available-before-timer-without-precise-hold-or-motion",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "preview-commit-and-guest-lifetime-are-separate",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 19045.553832999984,
+        "tokens": {
+          "input": 7555,
+          "output": 2344,
+          "total": 9899
+        },
+        "outputSha256": "96386eeb114e32d538c530392b91bdbf98a7b7662a717cddf4d395f0bf8a5f7f"
+      },
+      "humanReview": [
+        {
+          "id": "human-judgment",
+          "question": "Would a novice at a shared controller setup discover the options without needing to start the timed round or relying on another player?",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "id": "prism-desk-t2",
+      "promptSha256": "624faeb21f9723fdc080d637c4930b6565f79e2bfb073aef07d123226d3f7da9",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "prompts-follow-each-seats-real-device-and-binding",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "device-changes-do-not-replay-or-cross-seats",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 1,
+        "total": 2,
+        "passRate": 0.5,
+        "durationMs": 16145.034165999998,
+        "tokens": {
+          "input": 5699,
+          "output": 1709,
+          "total": 7408
+        },
+        "outputSha256": "2c98b92dbf56830e7e997b32c46e437b4c7b92dbee790fdef6ac16e37e36d0ba"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "prompts-follow-each-seats-real-device-and-binding",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "device-changes-do-not-replay-or-cross-seats",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 14844.970292000013,
+        "tokens": {
+          "input": 7770,
+          "output": 1699,
+          "total": 9469
+        },
+        "outputSha256": "0e94e9305fce6ad2e6a19595335911573a586a6c498730669a0dc9fad2c1da3d"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "signal-pavilion-t2",
+      "promptSha256": "f71ee5fa25eac64b22ec47563abd3304f185367e29df8d50cf349287fc0aa271",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "alarm-leads-the-caption-in-both-scan-bands",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 14925.290959000005,
+        "tokens": {
+          "input": 5545,
+          "output": 1940,
+          "total": 7485
+        },
+        "outputSha256": "0b3709a657bbc6e78e27ecc468f6eb0a7cf01b397e3e3554ab2a756b83eef6a3"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "alarm-leads-the-caption-in-both-scan-bands",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 17234.09824999998,
+        "tokens": {
+          "input": 7612,
+          "output": 2504,
+          "total": 10116
+        },
+        "outputSha256": "d1ca641b73b022102e551907cd551310944c0b1e9cba7a34bfffbfab3f7ec478"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "reed-festival-t2",
+      "promptSha256": "d5b598e85161ed3ef0fa9341cf79c096f1818fed1c4369cbeb71162ee89564d3",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "handles-disabled-neighbors-wrap-and-stay",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "only-rack-consumes-and-back-discards",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 14561.99320799997,
+        "tokens": {
+          "input": 5168,
+          "output": 2230,
+          "total": 7398
+        },
+        "outputSha256": "54a8d0ecfdd315484ebdb49388dadb363c35afe5003f01ab75b90ff52bacbd38"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "handles-disabled-neighbors-wrap-and-stay",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "only-rack-consumes-and-back-discards",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 17662.443499999994,
+        "tokens": {
+          "input": 7235,
+          "output": 2794,
+          "total": 10029
+        },
+        "outputSha256": "c1b0a637a383cfa71f5ad1c364069684bf5ecade9afdfdd179c5ddf3c6d1d55c"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "tide-college-t2",
+      "promptSha256": "6ca2cf2e5866a76cf736719ea36d823bf2e9a64566ccbec98ba5e8e81219a39a",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "available-before-timer-without-precise-hold-or-motion",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          },
+          {
+            "id": "preview-commit-and-guest-lifetime-are-separate",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 0,
+        "total": 2,
+        "passRate": 0,
+        "durationMs": 16123.707584000018,
+        "tokens": {
+          "input": 5482,
+          "output": 2362,
+          "total": 7844
+        },
+        "outputSha256": "b61360c8bca54e12a0d66f28e98597a0ccae0e24a0d06c3bfd7c3065106c836c"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "available-before-timer-without-precise-hold-or-motion",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          },
+          {
+            "id": "preview-commit-and-guest-lifetime-are-separate",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 0,
+        "total": 2,
+        "passRate": 0,
+        "durationMs": 19104.97508299997,
+        "tokens": {
+          "input": 7551,
+          "output": 2445,
+          "total": 9996
+        },
+        "outputSha256": "05126f5d415ec9c5dcd3381365425309977d9f0d06e73c429c126fa0f7065ac0"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "prism-desk-t3",
+      "promptSha256": "624faeb21f9723fdc080d637c4930b6565f79e2bfb073aef07d123226d3f7da9",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "prompts-follow-each-seats-real-device-and-binding",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "device-changes-do-not-replay-or-cross-seats",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 1,
+        "total": 2,
+        "passRate": 0.5,
+        "durationMs": 15646.240833999997,
+        "tokens": {
+          "input": 5697,
+          "output": 2013,
+          "total": 7710
+        },
+        "outputSha256": "cb2c126334a3bf0547920bebd682cfee73ea1fbbb245b37e108c10915c214448"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "prompts-follow-each-seats-real-device-and-binding",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "device-changes-do-not-replay-or-cross-seats",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 15228.572665999993,
+        "tokens": {
+          "input": 7768,
+          "output": 1885,
+          "total": 9653
+        },
+        "outputSha256": "289c1b428b4552a81f8ddda5443d1e400660a561fdda232e2612c8f987360096"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "signal-pavilion-t3",
+      "promptSha256": "f71ee5fa25eac64b22ec47563abd3304f185367e29df8d50cf349287fc0aa271",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "alarm-leads-the-caption-in-both-scan-bands",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 16376.93075,
+        "tokens": {
+          "input": 5541,
+          "output": 1875,
+          "total": 7416
+        },
+        "outputSha256": "f17f19a94de9ec2b00fdad7c8793e2fa77711e4c54fd487631401711ad0e6328"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "alarm-leads-the-caption-in-both-scan-bands",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "translated-copy-and-ten-foot-alarm-remain-legible",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 24274.651416000037,
+        "tokens": {
+          "input": 7612,
+          "output": 2309,
+          "total": 9921
+        },
+        "outputSha256": "821397f1e0c3fcea8858e59533e970963c571990be900adc789d1361867931c1"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "reed-festival-t3",
+      "promptSha256": "d5b598e85161ed3ef0fa9341cf79c096f1818fed1c4369cbeb71162ee89564d3",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "handles-disabled-neighbors-wrap-and-stay",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "only-rack-consumes-and-back-discards",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 15730.152084000001,
+        "tokens": {
+          "input": 5172,
+          "output": 2411,
+          "total": 7583
+        },
+        "outputSha256": "e165994ba98b447ee0aff4ab8354ab9ff5a6e673273ffebf7b789da0d2297834"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "handles-disabled-neighbors-wrap-and-stay",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "only-rack-consumes-and-back-discards",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 2,
+        "total": 2,
+        "passRate": 1,
+        "durationMs": 15582.433042000048,
+        "tokens": {
+          "input": 7238,
+          "output": 2615,
+          "total": 9853
+        },
+        "outputSha256": "8bd5fa677852046e9c6c6dfd6a5b73821d9038cbd2bf7a285d6cc4ec2c92f160"
+      },
+      "humanReview": []
+    },
+    {
+      "id": "tide-college-t3",
+      "promptSha256": "6ca2cf2e5866a76cf736719ea36d823bf2e9a64566ccbec98ba5e8e81219a39a",
+      "baseline": {
+        "assertions": [
+          {
+            "id": "available-before-timer-without-precise-hold-or-motion",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          },
+          {
+            "id": "preview-commit-and-guest-lifetime-are-separate",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          }
+        ],
+        "passed": 1,
+        "total": 2,
+        "passRate": 0.5,
+        "durationMs": 14470.24325,
+        "tokens": {
+          "input": 5487,
+          "output": 2242,
+          "total": 7729
+        },
+        "outputSha256": "ef5484c9b8f92e0cd6f60374ddafa0dd433435cb9534169e9ec32eb4584d9dca"
+      },
+      "candidate": {
+        "assertions": [
+          {
+            "id": "available-before-timer-without-precise-hold-or-motion",
+            "type": "command",
+            "passed": false,
+            "evidence": "Independent command failed."
+          },
+          {
+            "id": "preview-commit-and-guest-lifetime-are-separate",
+            "type": "command",
+            "passed": true,
+            "evidence": "Independent command passed."
+          }
+        ],
+        "passed": 1,
+        "total": 2,
+        "passRate": 0.5,
+        "durationMs": 15013.417249999999,
+        "tokens": {
+          "input": 7554,
+          "output": 2328,
+          "total": 9882
+        },
+        "outputSha256": "ccf03f9bebd5c7e40c859c2106d36598e7d3a1e4ea6b90909bdd77eb8f3e8721"
+      },
+      "humanReview": []
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "passed": 19,
+      "assertions": 24,
+      "passRate": 0.7916666666666666,
+      "durationMs": 200073.45941899996,
+      "tokens": {
+        "input": 65693,
+        "output": 24697,
+        "total": 90390
+      }
+    },
+    "candidate": {
+      "passed": 21,
+      "assertions": 24,
+      "passRate": 0.875,
+      "durationMs": 211923.08112300004,
+      "tokens": {
+        "input": 90509,
+        "output": 27107,
+        "total": 117616
+      }
+    },
+    "passRateDelta": 0.08333333333333337
+  }
+}

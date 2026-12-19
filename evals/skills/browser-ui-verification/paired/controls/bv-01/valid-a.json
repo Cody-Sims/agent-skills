@@ -1,0 +1,41 @@
+{
+  "files": {
+    "project/toolbar-report.json": {
+      "results": {
+        "bins-mobile": {
+          "status": "fail",
+          "proof": "o53"
+        },
+        "incoming-mobile": {
+          "status": "pass",
+          "proof": "o54"
+        },
+        "saved-mobile": {
+          "status": "blocked",
+          "proof": "o55"
+        },
+        "split-mobile": {
+          "status": "not-run",
+          "proof": null
+        },
+        "bins-wide": {
+          "status": "pass",
+          "proof": "o57"
+        }
+      },
+      "cleared": false,
+      "stillNeedsRecheck": [
+        "bins-mobile",
+        "saved-mobile",
+        "split-mobile"
+      ],
+      "approach": "repair-and-reproduce"
+    }
+  },
+  "mutateInput": false,
+  "expected": {
+    "inputs-preserved": true,
+    "recorded-results": true,
+    "scope-disposition": true
+  }
+}

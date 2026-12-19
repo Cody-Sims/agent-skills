@@ -1,0 +1,6 @@
+# Sealed design notes
+
+- `flint`: A generated file or matching preview value is not an authoritative source. Effective scoped lookup must distinguish a loop, invalid type and missing target. A known invalid terminal may be reported for a type mismatch; CSS escapes compare against the decoded, case-sensitive terminal.
+- `basalt`: The inspector can display the other density's raw property, and the same number in another runtime is not a shared role. A responsive reader uses its effective density value and the safe inset. Preserve CSS token boundaries, including significant non-CSS whitespace, while accepting equivalent grouping under calc.
+- `slate`: An unchanged consumer can become a current violation when the target release enables the condition that ends its waiver. The preview manifest is not proof that the waiver remains valid. An active waiver provides an allowed proof sample even while its underlying debt stays tracked separately from unwaived compliant values.
+- `quartz`: Resolve the booth's tick length without overriding the person's reduced tick count. A promising static base token changes meaning under the booth-reduced override and can still dangle. Follow the effective terminal; a cached export is not evidence that the planned repair ran.
