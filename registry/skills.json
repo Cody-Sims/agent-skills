@@ -1154,9 +1154,22 @@
       "license": "MIT",
       "tier": "experimental",
       "maturity": {
-        "status": "unverified",
-        "lastEvaluatedAt": null,
-        "evidence": []
+        "status": "verified",
+        "lastEvaluatedAt": "2026-12-19",
+        "evidence": [
+          {
+            "type": "structural-validation",
+            "reference": "evidence/local-session-coordination/validation.json",
+            "sha256": "d69da25e0310698878759499ed87734cf4af9337f900809cb0b2f2aa8f5beac0",
+            "recordedAt": "2026-12-19"
+          },
+          {
+            "type": "maintainer-approval",
+            "reference": "evidence/local-session-coordination/approval.json",
+            "sha256": "c5f2f09a1172bcd4d55ef9ff6ce3b5170fc205fa907416259e8b78ebca135f13",
+            "recordedAt": "2026-12-19"
+          }
+        ]
       },
       "discovery": {
         "category": "delivery",
