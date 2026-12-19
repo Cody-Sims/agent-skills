@@ -68,6 +68,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add 48 invented held-out routing cases (six per skill) to the eight UI skills'
+  `routing.json` suites and record a [Haiku routing baseline](docs/provenance/ui-delivery-routing-baseline.md)
+  (recall 0.94, precision 0.84, no format-invalid replies, 29.3 credits). Most
+  misses were defensible alternatives, so no description changed.
 - Record the separate preregistered `skill-eval-design` repair experiment
   ([record](docs/provenance/ui-delivery-oracle-repair.md)). The repaired oracle
   ran to completion and the Haiku gate tied (52.78% to 52.78%, 24 requests,

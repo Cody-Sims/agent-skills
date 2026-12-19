@@ -51,5 +51,8 @@ look and what to measure. It does not establish a rate, a cause, or an uplift.
 - Whether subagents load skills autonomously.
 - Whether parallel loads waste credits or time.
 - Whether the new guidance reduces recurrence or false completion claims.
-- Whether any description needs to change: a held-out routing measurement is the
-  next step, and a result there must be reported whichever way it falls.
+- Whether any description needs to change. The [held-out routing
+  baseline](ui-delivery-routing-baseline.md) found recall 0.94 and precision
+  0.84 on one model, with most misses being defensible alternatives, so no
+  description was edited; a result on more models or a fresh held-out set
+  would be needed before one is.

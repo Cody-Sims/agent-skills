@@ -37,6 +37,48 @@
       "prompt": "Propose a new visual identity for the public launch. No token inventory or cross-screen standardization yet.",
       "expected": ["ui-design-direction"],
       "excluded": ["ui-design-system"]
+    },
+    {
+      "id": "r3-ui-design-system-positive-terse",
+      "split": "validation",
+      "prompt": "Palette and spacing have drifted between screens. Find out which values are actually used, where they come from, and write down one set of rules.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction", "ui-implementation-standards", "documentation-maintenance"]
+    },
+    {
+      "id": "r3-ui-design-system-positive-rambling",
+      "split": "validation",
+      "prompt": "Four squads have been shipping screens for our field-inspection app all year, and everyone picked their own greys and their own idea of comfortable padding. There is a tokens file, but half the screens ignore it and two still read from a Sass map left over from an old theme, so right now I couldn't tell you what is canonical. Before anything dramatic happens I'd like someone to trace where each color and spacing value really comes from, write it up as a single contract with the exceptions named, and set up a check that flags new hardcoded values without making us rewrite every screen this sprint.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction", "ui-implementation-standards", "refactoring-and-dead-code-removal"]
+    },
+    {
+      "id": "r3-ui-design-system-positive-typos",
+      "split": "validation",
+      "prompt": "can u write down the actual type scale and breakpionts we use across the app. the css has 3 diffrent sets and nobody knows wich one is rite",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-design-direction", "documentation-maintenance"]
+    },
+    {
+      "id": "r3-ui-design-system-nearmiss-single-screen",
+      "split": "validation",
+      "prompt": "The invoices page header looks cramped. Bring it in line with the tokens we already have. Leave the other pages and the token files alone.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-system"]
+    },
+    {
+      "id": "r3-ui-design-system-nearmiss-new-brand",
+      "split": "validation",
+      "prompt": "The co-op is relaunching with a younger audience. Pick the new color story, type personality and tone for the app and explain the reasoning. I don't need a token audit yet.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-design-system"]
+    },
+    {
+      "id": "r3-ui-design-system-handoff-parallel-workers",
+      "split": "validation",
+      "prompt": "I'm about to give the settings, billing and onboarding screens to three workers who will build them in parallel. Left alone, each will invent its own colors and spacing. Before I send them off, pin down the shared tokens and roles they must all use so the screens come back consistent.",
+      "expected": ["ui-design-system"],
+      "excluded": ["ui-implementation-standards", "parallel-worktree-delivery"]
     }
   ]
 }

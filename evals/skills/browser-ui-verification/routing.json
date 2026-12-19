@@ -72,6 +72,48 @@
       "prompt": "The game runs in a browser but the test is for the in-canvas HUD and controller navigation. Play through the scene and verify the actual game UI.",
       "expected": ["game-ui-verification"],
       "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "r3-browser-ui-verification-positive-terse",
+      "split": "validation",
+      "prompt": "Check /pricing and /signup at 390px and 1280px on staging for overflow and console errors. Screenshots please.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-design-review", "verification-before-completion"]
+    },
+    {
+      "id": "r3-browser-ui-verification-positive-rambling",
+      "split": "validation",
+      "prompt": "We shipped the redesigned account area on Friday and support keeps getting messages from people on older phones saying the change-plan dialog is cut off and the page scrolls sideways. I don't want a guess from reading the CSS. Could you start the app locally with the seeded demo account, go through the account pages at a few phone widths and one desktop width, watch the console and the failed requests, try keyboard tabbing inside the dialog, and actually look at the screenshots you take? Delete whatever scratch files you create when you're done.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-implementation-standards", "systematic-debugging", "ui-design-review"]
+    },
+    {
+      "id": "r3-browser-ui-verification-positive-typos",
+      "split": "validation",
+      "prompt": "pls chek the live site on a phone sized viewprot, look for horizntal scroll and any console erors, and tell me wat u see in teh screenshots",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-design-review", "verification-before-completion"]
+    },
+    {
+      "id": "r3-browser-ui-verification-nearmiss-canvas-only",
+      "split": "validation",
+      "prompt": "Our browser game's arena is one big WebGL canvas. I need to know whether the in-canvas score ticker and ability bar stay inside the frame at 4:3, 16:9 and ultrawide, and whether gamepad focus lands on the first ability after a respawn.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "r3-browser-ui-verification-nearmiss-captures-only",
+      "split": "validation",
+      "prompt": "Four screenshots of the new dashboard are attached. Don't open anything or run anything; tell me whether the hierarchy and labels make sense against the brief.",
+      "expected": ["ui-design-review"],
+      "excluded": ["browser-ui-verification"]
+    },
+    {
+      "id": "r3-browser-ui-verification-handoff-verification-worker",
+      "split": "validation",
+      "prompt": "I'm coordinating a repair: one worker fixes the cut-off dialog, and you are the separate checker. Don't edit code. Reproduce the defect at phone width, sweep every page that uses the same dialog, and give me a list of what failed, what was blocked and what you didn't run, so the fixer can recheck exactly those pages and widths.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-implementation-standards", "verification-before-completion"]
     }
   ]
 }
