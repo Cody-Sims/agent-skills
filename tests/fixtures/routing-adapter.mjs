@@ -136,6 +136,9 @@ if (/Reconcile this paused session handoff against live Git branches.*sibling ag
 if (/Dispatch a fresh parallel Git worktree fleet.*merge them one by one/i.test(request.prompt)) {
   selectedSkills = ['parallel-worktree-delivery'];
 }
+if (/independent agent sessions share one local Git repository.*shared test database/i.test(request.prompt)) {
+  selectedSkills = ['local-session-coordination'];
+}
 if (/proposed business PRD.*customer problem/i.test(request.prompt)) {
   selectedSkills = ['product-management'];
 }
