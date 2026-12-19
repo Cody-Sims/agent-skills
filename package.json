@@ -19,6 +19,8 @@
     "registry:check": "node scripts/generate-registry.mjs --check",
     "registry:query": "node scripts/query-registry.mjs",
     "eval": "node scripts/run-evaluations.mjs",
+    "eval:preflight": "node scripts/run-evaluations.mjs --preflight",
+    "eval:report": "node scripts/report-evaluation.mjs",
     "eval:validate": "node scripts/validate-evaluations.mjs",
     "eval:smoke": "node scripts/run-evaluations.mjs --suite evals/evals.json --adapter node --adapter-arg tests/fixtures/evaluation-adapter.mjs --adapter-id deterministic-evaluation-fixture-v1 --model fixture-v1 --out tmp/evaluations/verification-before-completion.json",
     "routing": "node scripts/run-routing-evaluations.mjs",

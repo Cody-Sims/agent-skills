@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Replay labeled eval controls before calling a model, and report paired task
+  wins, losses, repeated wins, and individual assertion regressions.
+
 ### Changed
 
 - Document how to design discriminating paired skill comparisons in `AGENTS.md`,

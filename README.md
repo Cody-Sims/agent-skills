@@ -314,7 +314,9 @@ agent-skills/
 | `npm run drift:detect -- [artifact pairs] --lifecycle <manifest> --as-of <date> [--out <report>]` | Drift detector | Compare behavior, routing, runtime, cost, and lifecycle evidence and emit a sanitized corrective proposal. |
 | `npm run eval:validate` | Evaluation suite validator | Validate behavior/routing suites and fixture, setup, and oracle resources without executing them. |
 | `npm run eval:smoke` | Synthetic evaluation smoke test | Exercise isolation, grading, metrics, and artifact generation. |
-| `npm run eval -- --suite <suite> --adapter <command> --adapter-id <id> --model <version> --out <result>` | Behavior evaluation runner | Compare an identified adapter's outputs with and without a skill, or compare versions using `--baseline-skill-root`. |
+| `npm run eval:preflight -- --suite <suite> --controls <controls>` | Offline grader preflight | Replay labeled outputs through the production grader without a model adapter. |
+| `npm run eval -- --suite <suite> --adapter <command> --adapter-id <id> --model <version> --out <result>` | Behavior evaluation runner | Compare a skill with no skill or `--baseline-skill-root`. Pass `--controls` to require an offline preflight before running the adapter. |
+| `npm run eval:report -- --suite <suite> --result <result>` | Paired evaluation report | Count matched task outcomes and assertion changes separately from repeat trials. |
 | `npm run routing:smoke` | Synthetic routing smoke test | Exercise repeated trials and confusion reporting. |
 | `npm run routing -- --suite <suite> --adapter <command> --adapter-id <id> --model <version> --out <result>` | Routing evaluation runner | Measure activation, precision, recall, collisions, tokens, and duration through an identified adapter. |
 | `npm run pack:validate [-- --result <artifact>]` | Structural pack validator | Run precommit structural validation without claiming source provenance. |

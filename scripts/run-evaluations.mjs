@@ -4,6 +4,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'n
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { replayEvaluationControls } from './lib/evaluation-controls.mjs';
 import {
   runEvaluationSuite,
   validateEvaluationResult,
@@ -35,6 +36,18 @@ function requiredArgument(name) {
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function controlOption(name, takesValue) {
+  const flag = `--${name}`;
+  const occurrences = process.argv.slice(2).filter((value) => value === flag || value.startsWith(`${flag}=`));
+  if (occurrences.length === 0) return undefined;
+  const value = takesValue ? argument(name) : true;
+  if (occurrences.length !== 1 || occurrences[0] !== flag
+      || (takesValue && (!value?.trim() || value.startsWith('--')))) {
+    throw new Error(`${flag} ${takesValue ? 'requires exactly one path argument' : 'must be given at most once without a value'}.`);
+  }
+  return value;
 }
 
 function readBaselineSkill() {
@@ -90,6 +103,26 @@ function createProcessAdapter({ command, args, timeoutMs, environmentNames }) {
 
 async function main() {
   const suitePath = resolve(requiredArgument('suite'));
+  const preflight = controlOption('preflight', false);
+  const controlsPath = controlOption('controls', true);
+  if (preflight && !controlsPath) throw new Error('--preflight requires --controls.');
+
+  const suite = readJson(suitePath);
+  const suiteSchema = readJson(resolve(ROOT, 'schemas/eval-suite.schema.json'));
+  const suiteErrors = validateEvaluationSuite(suiteSchema, suite);
+  if (suiteErrors.length > 0) throw new Error(`Evaluation suite is invalid:\n${suiteErrors.join('\n')}`);
+
+  if (controlsPath) {
+    const report = await replayEvaluationControls({
+      suite, suiteDirectory: dirname(suitePath), manifest: readJson(resolve(controlsPath)),
+    });
+    if (preflight) {
+      console.log(JSON.stringify(report, null, 2));
+      return;
+    }
+    console.log(`offline controls passed (${report.cases.length} case(s), ${report.controlsSha256})`);
+  }
+
   const outputPath = resolve(requiredArgument('out'));
   const adapter = requiredArgument('adapter');
   const adapterId = requiredArgument('adapter-id');
@@ -101,11 +134,6 @@ async function main() {
   const environmentNames = argumentsFor('adapter-env');
   const timeoutMs = Number(argument('timeout-ms') ?? 120_000);
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new Error('--timeout-ms must be a positive number.');
-
-  const suite = readJson(suitePath);
-  const suiteSchema = readJson(resolve(ROOT, 'schemas/eval-suite.schema.json'));
-  const suiteErrors = validateEvaluationSuite(suiteSchema, suite);
-  if (suiteErrors.length > 0) throw new Error(`Evaluation suite is invalid:\n${suiteErrors.join('\n')}`);
 
   const skillRoot = resolve(ROOT, 'skills', suite.skill);
   const skillPath = resolve(skillRoot, 'SKILL.md');
