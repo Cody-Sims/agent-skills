@@ -181,6 +181,13 @@ skill stays experimental under its maintainer exception.
 |---|---:|---:|---:|---:|---:|---:|---|
 | `skill-eval-design` (repair experiment) | 38/72 (52.78%) → 38/72 (52.78%) | 8 / 8 | 5/3/4 | 0.7266 | 0 | 8.0282835 | Tie |
 
+### Round 3: long-form development only
+
+A longer-task comparison of five skills was stopped by the maintainer after its
+development phase: no final request, skill edit, promotion, or approval. Development
+baselines were near ceiling, so finals were likely to tie; all ten first suite
+reviews were NO-GO. See the [Round 3 record](ui-delivery-round3.md).
+
 ### Human review and costs
 
 Cody-Sims reviewed the gate packets blind for `game-ui-design` (2 questions)

@@ -68,6 +68,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Record the long-form round 3 comparison, stopped after its development phase
+  ([record](docs/provenance/ui-delivery-round3.md)): no final request, skill edit,
+  promotion, or approval, and development baselines near ceiling. Document lean
+  staging and spend and an oracle review checklist in `docs/evaluations.md`.
 - Add 48 invented held-out routing cases (six per skill) to the eight UI skills'
   `routing.json` suites and record a [Haiku routing baseline](docs/provenance/ui-delivery-routing-baseline.md)
   (recall 0.94, precision 0.84, no format-invalid replies, 29.3 credits). Most
