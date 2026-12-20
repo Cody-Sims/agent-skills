@@ -72,6 +72,48 @@
       "prompt": "Suggest a visual identity and typographic direction for these pages, but don't produce mockups yet.",
       "expected": ["ui-design-direction"],
       "excluded": ["ui-prototype-exploration"]
+    },
+    {
+      "id": "r3-ui-prototype-exploration-positive-terse",
+      "split": "validation",
+      "prompt": "Mock up a few navigation structures for the admin console that I can click around in: left rail, top tabs, command bar. We'll choose after trying them.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-design-direction", "requirements-and-spec-writing"]
+    },
+    {
+      "id": "r3-ui-prototype-exploration-positive-rambling",
+      "split": "validation",
+      "prompt": "Product keeps changing its mind about how the returns flow should work and I can't tell from wireframes which version is better. Could you put together a few working mockups in plain HTML where I can click through from start to finish with fake orders in them? One should be a single long form, one a stepper, and one something more conversational. Put them behind one page so the team can flip between them in a phone-sized frame and a desktop-sized frame. We'll pick one afterwards and then I'll tell you what to build.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-design-direction", "visual-html-briefing"]
+    },
+    {
+      "id": "r3-ui-prototype-exploration-positive-typos",
+      "split": "validation",
+      "prompt": "can u mock up 3 playble menu flows for the tavern shop screen in our handheld game: buy, sell and compair items. i want to feel the back and confirm paths befor we pick a layout",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["game-ui-design", "ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-prototype-exploration-nearmiss-static-overview-overflow",
+      "split": "validation",
+      "prompt": "The planning sprint produced a single self-contained HTML summary page. Load it in a narrow phone-sized window and tell me whether anything spills past the right edge.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-prototype-exploration", "visual-html-briefing"]
+    },
+    {
+      "id": "r3-ui-prototype-exploration-nearmiss-small-repair",
+      "split": "validation",
+      "prompt": "On the order history page the filter chips should sit under the search bar and the delivery column has to show on phones. It's a small fix; just make the change in the existing page.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-prototype-exploration", "ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-prototype-exploration-handoff-parity-brief",
+      "split": "validation",
+      "prompt": "The team approved the hybrid prototype in the prototypes folder: the stepper layout from option A with the summary panel from option C. I'll have one worker build it in the real app and another check it, so write the brief both of them will use: what has to match at desktop and phone sizes, which deviations are approved, and which scratch variants get deleted afterwards.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-implementation-standards", "browser-ui-verification"]
     }
   ]
 }

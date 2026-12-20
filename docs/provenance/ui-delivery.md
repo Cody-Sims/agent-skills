@@ -148,7 +148,8 @@ framing slip. Both passed 46/46 retained assertions (100%). `skill-eval-design`
 stopped at its first case after two funded requests: a frozen oracle returned
 `undefined` for an unresolved citation. Offline diagnosis identified 16
 affected issue oracles, but not the historical arm or assertion. There is
-no score or rerun. The maintainer chose a separate preregistered repair experiment.
+no score or rerun. The maintainer chose a separate preregistered repair experiment;
+its [result](#follow-up-skill-eval-design-repair-experiment) is below.
 
 | `gpt-6.1-sol` strong | Baseline → candidate | + / − | W/L/T | Voids | Credits |
 |---|---:|---:|---:|---:|---:|
@@ -167,6 +168,25 @@ The five other skills enter experimentally under the maintainer exception:
 three gate ties, one gate regression, and one incomplete run.
 Gate review remained pending for the direction, implementation, and
 prototype rerun records.
+
+### Follow-up: `skill-eval-design` repair experiment
+
+The interrupted `skill-eval-design` final was repeated as a separate
+preregistered experiment on a repaired oracle ([addendum 3](ui-delivery-round2/PREREG-addendum-3.md);
+[record](ui-delivery-oracle-repair.md)). Same runner bytes, models, replicates,
+and decision rule. The Haiku gate tied, so the strong model did not run and the
+skill stays experimental under its maintainer exception.
+
+| `claude-haiku-5.5` gate | Baseline → candidate | + / − | W/L/T | Sign p | Voids | Credits | Result |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `skill-eval-design` (repair experiment) | 38/72 (52.78%) → 38/72 (52.78%) | 8 / 8 | 5/3/4 | 0.7266 | 0 | 8.0282835 | Tie |
+
+### Round 3: long-form development only
+
+A longer-task comparison of five skills was stopped by the maintainer after its
+development phase: no final request, skill edit, promotion, or approval. Development
+baselines were near ceiling, so finals were likely to tie; all ten first suite
+reviews were NO-GO. See the [Round 3 record](ui-delivery-round3.md).
 
 ### Human review and costs
 

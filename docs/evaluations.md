@@ -232,6 +232,76 @@ gate in the live invocation. Record suite, fixture, oracle, and control hashes
 with the preregistration. `--controls` is optional for existing invocations
 that do not have a control manifest.
 
+### Lean staging and spend
+
+Spend and wall time are part of the design. A staged evaluation stops at the first
+stage that answers the question.
+
+1. **Offline first.** Suite validation, control replay, a strict-boolean fuzz of
+   every oracle with per-variant timing, and the replication tool's record check
+   cost nothing. In [round 3](provenance/ui-delivery-round3.md) they found
+   quadratic regexes and unbounded CSS matching in development suites before
+   their first request, and the replication tool rejected the control records of
+   all five final suites before any final request.
+2. **Screen difficulty on the baseline arm.** Run only the no-skill arm of the
+   development cases on the cheap model. As a rule of thumb, a baseline at or
+   above about 0.95 leaves too little headroom to show uplift (harden the task or
+   stop), and one at or below about 0.30 is probably out of reach (soften it).
+   Round 3's cheap-model baselines were 88 to 100% for the four skills with a valid
+   run, so its final suites were likely to tie.
+3. **Gate on one cheap model.** Run the paired arms on the cheapest model whose
+   development replies are format-valid. A run with any format-invalid reply is
+   diagnostic only, so a model that slips on a skill (Haiku did in 5 of 12
+   `ui-design-direction` attempts) cannot gate it cheaply. Do not add models for
+   coverage.
+4. **Strong model last, and only to confirm.** Run it for a gate winner whose
+   strong-model baseline is below ceiling. In round 3 it averaged 5.5 to 18 credits
+   per request against 0.6 to 2.3 on the cheap model, was 88% of development spend,
+   and tied on three of five skills.
+5. **Set the caps before the first request.** Record a credit cap and a wall-time
+   cap, multiply measured per-request cost by planned requests, and stop for a
+   decision when projected spend passes half of the cap. Count every probe and
+   unverified attempt.
+6. **Keep replies short and retain them in development.** Cost and latency scale
+   with output tokens: replies of 8 to 10K output tokens (reasoning included) took
+   41 to 64 s on the cheap model, and three-prototype replies took 3 to 5 minutes on
+   the cheap model and 5 to 6.5 on the strong model. A per-request transport limit
+   shorter than the slowest reply ends the run with no receipt. Persist replies in
+   development runs so diagnosis can read them; the round-2 and round-3 runner keeps
+   only digests.
+7. **One review, one delta check.** Cap independent review at a full review plus a
+   targeted re-check per suite, and use the checklist below so the first review is
+   not the first time the defects are looked for.
+
+### Review oracles before spending
+
+Authors run this checklist against their own suite before asking for review. In
+round 3 all ten first reviews were NO-GO. Most items below come from their Required
+and Critical findings; the last two (invented names, cheap floors) were Optional.
+
+- Accept every answer the prompt permits: equivalent representations, enum values,
+  nullability, `var(--x)` chains, compound and attribute selectors, extra true
+  findings. If the prompt does not define an enum or a rule, the oracle may not
+  require it.
+- Judge evidence by what it shows, not by a fixed list of ids, and test both
+  directions: a legitimate alternative passes, an unrelated or uncited one fails.
+- Fail fabricated and unsupported findings, unbacked rows, locators that match
+  everything, Unicode look-alikes, copying the fixture, and a prompt example that
+  is itself a passing answer.
+- Do not score wording or substrings; judge structure and referential integrity.
+- Evaluate CSS and HTML as an effective result (cascade, media queries, shorthand,
+  entities), not by matching text.
+- Return a strict boolean for every input and never throw. Bound regex and CSS work
+  with a global budget that fails closed, and make every control and fuzz variant
+  grade well under the command timeout (`timeoutMs` 30000): a grader timeout stops a
+  run, and an incomplete run cannot resume.
+- Write a record the replication tool accepts (per-control `observed` verdicts and
+  `artifacts` hashes) and run the tool before review.
+- Check invented names against real products, companies, and packages.
+- Measure the cheap floors: a reply that does nothing, a timid but honest reply, and
+  a keyword-stuffed reply. A floor near the pass line means the suite cannot
+  discriminate.
+
 ### Keep the instrument honest
 
 - Do not put code or JSON-escaped file bodies in a reply format that can fail for

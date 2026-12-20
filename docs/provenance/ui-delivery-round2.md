@@ -15,6 +15,7 @@ they do not confer approval.
 | `ui-delivery-round2/PREREG-addendum-1.md` | Gate-model eligibility amendment; discloses that development results had been seen | `b1979a6bcdfed363ae9e3dc7d5ec6ac5218a734b423567b5ff6d87f3f105799c` |
 | `ui-delivery-round2/PREREG-addendum-2.md` | Replicated finals, symmetric voiding, and the single format-rerun rule | `65ff63c5074ea72387eb91f75ca09187d57b3478d3f0006b4a6ac7ffca90d716` |
 | `ui-delivery-round2/PREREG-addendum-2b.md` | Pre-freeze audits and frozen instrument; no change to the decision rule | `f6c24af9ea5d7b07db104508bcdf8ac2f2f9c545306c40b0e41205c8f294af2a` |
+| `ui-delivery-round2/PREREG-addendum-3.md` | Separate repair experiment for `skill-eval-design`; discloses the post-failure oracle repair and its limits ([record](ui-delivery-oracle-repair.md)) | `56ab750bdf756bf27c774b9087bc30f64f7770436d81f2cec7ea031656a81c47` |
 
 ## Freeze and result records
 

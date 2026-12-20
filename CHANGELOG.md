@@ -68,6 +68,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Record the long-form round 3 comparison, stopped after its development phase
+  ([record](docs/provenance/ui-delivery-round3.md)): no final request, skill edit,
+  promotion, or approval, and development baselines near ceiling. Document lean
+  staging and spend and an oracle review checklist in `docs/evaluations.md`.
+- Add 48 invented held-out routing cases (six per skill) to the eight UI skills'
+  `routing.json` suites and record a [Haiku routing baseline](docs/provenance/ui-delivery-routing-baseline.md)
+  (recall 0.94, precision 0.84, no format-invalid replies, 29.3 credits). Most
+  misses were defensible alternatives, so no description changed.
+- Record the separate preregistered `skill-eval-design` repair experiment
+  ([record](docs/provenance/ui-delivery-oracle-repair.md)). The repaired oracle
+  ran to completion and the Haiku gate tied (52.78% to 52.78%, 24 requests,
+  8.03 credits), so the strong model did not run and the skill stays
+  experimental under its maintainer exception.
+- Document phase routing, worker briefs, and replay-before-claim guidance for
+  the `ui-delivery` pack in `docs/workflow-packs.md`, with an aggregated,
+  anonymized [routing and delegation analysis](docs/provenance/ui-delivery-routing-analysis.md)
+  of recent real sessions. Observational only; no skill changed.
 - Add six experimental UI skills (`1.0.0`) for design direction, design contracts,
   implementation, rendered critique, game UX, and game runtime verification,
   the experimental `skill-eval-design` skill (`1.0.0`) for preregistered,

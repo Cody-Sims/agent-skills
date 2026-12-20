@@ -37,6 +37,48 @@
       "prompt": "Review the React component diff for bad state updates and missing tests. No rendered interface is supplied.",
       "expected": ["code-review"],
       "excluded": ["ui-design-review"]
+    },
+    {
+      "id": "r3-ui-design-review-positive-terse",
+      "split": "validation",
+      "prompt": "Three screenshots of the sleep-diary home screen attached. Does it read clearly at a glance? Critique only, no edits.",
+      "expected": ["ui-design-review"],
+      "excluded": ["browser-ui-verification", "ui-implementation-standards", "ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-design-review-positive-rambling",
+      "split": "validation",
+      "prompt": "We reworked the HUD for our harbor-racing game last sprint and now everyone has an opinion. I have a few captured frames from the build (pre-race, mid-race with the boost on, and the results screen) plus the one-page brief the team agreed on. I'm not asking you to launch the game or touch any scenes or assets. I want a read on whether someone at full speed can actually spot the lap counter and the boost cue, whether the results screen makes the next step obvious, and which gaps are real misses against the brief versus things you would just do differently. Rank what you find.",
+      "expected": ["ui-design-review"],
+      "excluded": ["game-ui-verification", "game-ui-design", "ui-implementation-standards"]
+    },
+    {
+      "id": "r3-ui-design-review-positive-typos",
+      "split": "validation",
+      "prompt": "can u look at teh screnshots of our recipie app's meal planer and tell me whats confusing or hard to read? dont change enything, just feedbak",
+      "expected": ["ui-design-review"],
+      "excluded": ["ui-implementation-standards", "browser-ui-verification"]
+    },
+    {
+      "id": "r3-ui-design-review-nearmiss-live-measurements",
+      "split": "validation",
+      "prompt": "Run the live order-tracking page at phone width and at desktop width and list every place the text gets clipped or a tap target is under 44px. I need measurements and screenshots from the real page, not opinions.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["ui-design-review"]
+    },
+    {
+      "id": "r3-ui-design-review-nearmiss-apply-fixes",
+      "split": "validation",
+      "prompt": "The review of the profile screens flagged low-contrast labels and cramped spacing on the shared form rows. Fix those in the shared form-row component so every screen that uses it gets the change.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-review"]
+    },
+    {
+      "id": "r3-ui-design-review-handoff-independent-critique",
+      "split": "validation",
+      "prompt": "A worker just finished the new library-hold screens and attached its rendered captures. Before anyone merges, I want a second pair of eyes on what a patron would actually see and be able to do. Judge the captures against the brief; don't rerun the app and don't edit anything.",
+      "expected": ["ui-design-review"],
+      "excluded": ["browser-ui-verification", "ui-implementation-standards"]
     }
   ]
 }

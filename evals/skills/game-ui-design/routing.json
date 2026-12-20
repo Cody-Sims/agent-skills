@@ -37,6 +37,48 @@
       "prompt": "Give the game's menus a visual identity grounded in its setting; the focus paths and player flows are already designed.",
       "expected": ["ui-design-direction"],
       "excluded": ["game-ui-design"]
+    },
+    {
+      "id": "r3-game-ui-design-positive-terse",
+      "split": "validation",
+      "prompt": "Design the pause menu flow for gamepad: where focus starts, what back does, what's focused on resume.",
+      "expected": ["game-ui-design"],
+      "excluded": ["game-ui-verification", "ui-design-direction"]
+    },
+    {
+      "id": "r3-game-ui-design-positive-rambling",
+      "split": "validation",
+      "prompt": "We're porting our cozy farming game to a handheld that has a D-pad, two shoulder buttons and a small touch screen, and the inventory was built for a mouse. There are tooltips on hover, a drag-and-drop stack splitter, and a detail panel that opens beside the grid. I need someone to work out how all of that should work with buttons: where focus starts, what the neighbors are, what happens when the selected item gets used up, how a player splits a stack, what the prompts say, and what happens if somebody picks the mouse back up. Nothing is built yet.",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-implementation-standards", "game-ui-verification", "ui-design-direction"]
+    },
+    {
+      "id": "r3-game-ui-design-positive-typos",
+      "split": "validation",
+      "prompt": "need to plan the accesibility settings for our racing game - caption size, colourblind mode, reducing screen shake. wher do they live in the menus and what are the defaluts on first launch",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-design-direction", "ui-design-review"]
+    },
+    {
+      "id": "r3-game-ui-design-nearmiss-check-focus-and-glyphs",
+      "split": "validation",
+      "prompt": "Plug a gamepad into the player build and check that focus order in the settings menu is right and that the on-screen prompts switch to controller icons once I stop touching the keyboard.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design"]
+    },
+    {
+      "id": "r3-game-ui-design-nearmiss-menu-art-direction",
+      "split": "validation",
+      "prompt": "What should the tutorial and menu screens of our lantern-keeper game feel like? Think type personality, ornament, color mood and how much decoration before it turns noisy. Flows and controls are not my question.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["game-ui-design"]
+    },
+    {
+      "id": "r3-game-ui-design-handoff-acceptance-examples",
+      "split": "validation",
+      "prompt": "The player-flow contract for the inventory is done. Hand it off: write the acceptance examples and name the display profiles and inputs that the implementer and the playtester will need, so nothing is left for them to guess.",
+      "expected": ["game-ui-design"],
+      "excluded": ["game-ui-verification", "ui-implementation-standards"]
     }
   ]
 }

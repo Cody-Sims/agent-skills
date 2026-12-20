@@ -37,6 +37,48 @@
       "prompt": "Specify the focus and back paths for the not-yet-built inventory preview.",
       "expected": ["game-ui-design"],
       "excluded": ["game-ui-verification"]
+    },
+    {
+      "id": "r3-game-ui-verification-positive-terse",
+      "split": "validation",
+      "prompt": "Controller pass on the pause menu in the build: focus order, Back, resume. Capture each step.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design", "browser-ui-verification"]
+    },
+    {
+      "id": "r3-game-ui-verification-positive-rambling",
+      "split": "validation",
+      "prompt": "Our tower-defense game ships as a web page. There's a regular HTML header with login and a settings drawer, and under it a big canvas where the game and its HUD are drawn. Someone reported that since the last update the wave counter is clipped inside the canvas at 4:3 and the settings drawer overlaps the footer on phones. I need both looked at properly: run the page in a real browser for the drawer and the layout, and actually play a wave to check the in-canvas HUD and gamepad navigation.",
+      "expected": ["browser-ui-verification", "game-ui-verification"],
+      "excluded": ["ui-design-review", "ui-implementation-standards"]
+    },
+    {
+      "id": "r3-game-ui-verification-positive-typos",
+      "split": "validation",
+      "prompt": "can u run the game on the smallest suported display and check if the helth bar, subtitle captions and minimap go outside the safe area when text size is maxed? send screenshots of eachone",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design", "ui-design-review"]
+    },
+    {
+      "id": "r3-game-ui-verification-nearmiss-dom-only-site",
+      "split": "validation",
+      "prompt": "The game's companion site has a leaderboard table and a beta sign-up form in plain HTML. Check them at phone and desktop widths in a browser for overflow, keyboard tab order and console errors. The game itself isn't part of this.",
+      "expected": ["browser-ui-verification"],
+      "excluded": ["game-ui-verification"]
+    },
+    {
+      "id": "r3-game-ui-verification-nearmiss-expected-behavior-first",
+      "split": "validation",
+      "prompt": "Our test plan for the loadout screen needs the expected controller behavior written first: where focus starts, the neighbors, what Back does from the item picker, and how the confirm preview works. The screen isn't built, so don't launch anything.",
+      "expected": ["game-ui-design"],
+      "excluded": ["game-ui-verification"]
+    },
+    {
+      "id": "r3-game-ui-verification-handoff-verification-worker",
+      "split": "validation",
+      "prompt": "Spin up a verification-only worker for the handheld build. It must stay read-only, bind to the exact build and the narrowest display, drive the real controller path through settings and pause, and report which screens and inputs it couldn't reach so I can hand the failures to whoever fixes them.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["game-ui-design", "ui-implementation-standards"]
     }
   ]
 }

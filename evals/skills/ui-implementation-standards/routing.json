@@ -37,6 +37,48 @@
       "prompt": "Based on the supplied checkout captures, tell me where buyers might hesitate. Do not change any component.",
       "expected": ["ui-design-review"],
       "excluded": ["ui-implementation-standards"]
+    },
+    {
+      "id": "r3-ui-implementation-standards-positive-terse",
+      "split": "validation",
+      "prompt": "Date picker popover clips inside every modal. Fix it once in the shared component.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-review", "ui-prototype-exploration"]
+    },
+    {
+      "id": "r3-ui-implementation-standards-positive-rambling",
+      "split": "validation",
+      "prompt": "Design signed off the new profile page last week and the spec is sitting in the design contract folder. Please build it using our existing form components and theme tokens. It needs real empty, loading and error states, and keyboard focus should land somewhere sensible after the save button is used. Don't invent new components and don't restyle anything outside this page; if the spec and the current code disagree, tell me instead of guessing.",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-design-direction", "ui-design-system", "ui-prototype-exploration"]
+    },
+    {
+      "id": "r3-ui-implementation-standards-positive-typos",
+      "split": "validation",
+      "prompt": "the 2 repeted info cards at the top of the workshop page shuld sit beneth the tab strip insted, and the weekly timtable needs to show on first load. small layout fix, thats all",
+      "expected": ["ui-implementation-standards"],
+      "excluded": ["ui-prototype-exploration", "ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-implementation-standards-nearmiss-plan-controls",
+      "split": "validation",
+      "prompt": "Nothing is built yet. Work out how the crafting menu should respond to the D-pad, which button backs out, and where focus goes after an item is crafted.",
+      "expected": ["game-ui-design"],
+      "excluded": ["ui-implementation-standards"]
+    },
+    {
+      "id": "r3-ui-implementation-standards-nearmiss-verify-only",
+      "split": "validation",
+      "prompt": "The fix has landed in the build. Don't touch any code. Play through the settings menu on the handheld profile and tell me whether anything clips or focus gets lost.",
+      "expected": ["game-ui-verification"],
+      "excluded": ["ui-implementation-standards", "game-ui-design"]
+    },
+    {
+      "id": "r3-ui-implementation-standards-handoff-fix-then-verify",
+      "split": "validation",
+      "prompt": "Customers on phones are locked out: when the on-screen keyboard opens, the Sign in button slides behind it and the form won't scroll. Repair it, then show at phone size, using a test account, that a person can actually get signed in.",
+      "expected": ["ui-implementation-standards", "browser-ui-verification"],
+      "excluded": ["ui-design-review", "ui-prototype-exploration"]
     }
   ]
 }

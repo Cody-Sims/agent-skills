@@ -37,6 +37,48 @@
       "prompt": "Specify D-pad focus neighbors and what gets focus when the inventory compare modal closes. Keep the look unchanged.",
       "expected": ["game-ui-design"],
       "excluded": ["ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-design-direction-positive-terse",
+      "split": "validation",
+      "prompt": "Need a look and feel for a community tool-library site. Friendly, sturdy, not startup-generic. Brief only.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-prototype-exploration", "ui-design-system", "ui-implementation-standards"]
+    },
+    {
+      "id": "r3-ui-design-direction-positive-rambling",
+      "split": "validation",
+      "prompt": "Last quarter someone put together an HTML mock of the volunteer sign-up page and the team loved how it felt. The page in our app today is a mess, and my instruction is to bring it up to the standard of that mock. I honestly can't tell whether that means keeping the current layout and polishing it, or throwing it out and rebuilding around the mock. Before anyone starts moving boxes around, can you work out what we are really being asked for, what the page should communicate, and how far it should change?",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-prototype-exploration", "ui-implementation-standards"]
+    },
+    {
+      "id": "r3-ui-design-direction-positive-typos",
+      "split": "validation",
+      "prompt": "whats the right visual hirarchy for our trail-guide pages? what shoud hikers notice first on the map, the trail list and the detail page. just the brief pls, no code",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-implementation-standards", "ui-prototype-exploration"]
+    },
+    {
+      "id": "r3-ui-design-direction-nearmiss-compare-flows",
+      "split": "validation",
+      "prompt": "The look is settled. Now I need three genuinely different clickable ways to organize the swim-club lane booking pages (tabs, a calendar-first view, and a list with a side panel) that I can try with sample bookings.",
+      "expected": ["ui-prototype-exploration"],
+      "excluded": ["ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-design-direction-nearmiss-review-only",
+      "split": "validation",
+      "prompt": "Here are rendered screens of the new lending-library app. Tell me where they fall short of the brief and which problems matter most. I'm not asking for a new look.",
+      "expected": ["ui-design-review"],
+      "excluded": ["ui-design-direction"]
+    },
+    {
+      "id": "r3-ui-design-direction-handoff-brief-for-implementers",
+      "split": "validation",
+      "prompt": "The direction for the planetarium ticketing site has been signed off. Write it up so the implementers can build from it without guessing: what visitors should notice first, the tone, the type and color roles, and what would tell us the direction isn't working. Stop at the brief. No code and no prototypes yet.",
+      "expected": ["ui-design-direction"],
+      "excluded": ["ui-implementation-standards", "ui-prototype-exploration"]
     }
   ]
 }

@@ -73,6 +73,51 @@ for engine-rendered surfaces, or both for a hybrid change. The runtime
 verifiers have tool prerequisites and are not installed with the pack.
 Neither verifier is replaced by `ui-design-review`.
 
+### Phases and worker briefs
+
+Re-check routing whenever the work changes phase, even if the request does not
+repeat a skill name. Match the deliverable, not the project:
+
+| Deliverable | Skill |
+|---|---|
+| Critique of existing rendered UI, no edits | `ui-design-review` |
+| Shared tokens, breakpoints, type scale, design contract | `ui-design-system` |
+| Differentiated directions for a new surface | `ui-design-direction` |
+| Structural alternatives to compare before choosing | `ui-prototype-exploration` (`game-ui-design` for game flows) |
+| Approved layout or component repair | `ui-implementation-standards` |
+| Rendered DOM evidence in a browser | `browser-ui-verification` |
+| Engine input, focus, and frame evidence | `game-ui-verification` |
+| Completion claim | `verification-before-completion` |
+
+For a request to repair or polish an existing screen, record preserve versus
+redesign first. Build alternatives only when the user asks for structural
+options; confirm scope when it is ambiguous and exploring would fan out work.
+
+Subagents run in isolated contexts and do not inherit the parent's skills.
+Each worker brief states:
+
+```text
+Phase: audit | implement | verify
+Domain skill: <exact skill name>; load it in your own context and report
+  loaded, unavailable, or already present
+Scope: <owned routes and files; no-write boundaries>
+Required evidence: <served revision and environment, viewport or profile,
+  screenshot inspected with one observation, console and failed-request
+  result, pass, fail, blocked, or not-run per requested state>
+Return: <matched conditions, failures, untested states>
+The coordinator verifies the integrated result; do not claim it.
+```
+
+Name the skill only for workers whose phase needs it, and inspect the returned
+evidence rather than the name. Load a skill once per context and revision;
+reload in a new worker, after compaction, or after a version change.
+
+Before reporting a UI issue fixed or live, replay the original failing action
+on the exact build and environment, including already-persisted state, and keep
+local, hosted, and authenticated results separate. If that check did not run,
+report the change as deployed, not verified. The
+[routing analysis](provenance/ui-delivery-routing-analysis.md) records why.
+
 ## Transaction boundary
 
 Each target is fully preflighted before writes. Existing files may be replaced
